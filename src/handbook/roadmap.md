@@ -1,37 +1,61 @@
 # Roadmap
 
-Where PureDarwin is going. The near goal is a release, and everything after that's
-grouped by theme with no dates.
+Where PureDarwin is going. The near goal is the next monthly release, and everything
+after that's grouped by theme with no dates.
 
-## The Next Release
+## PureDarwin 2026.12
 
-The next release is about making what exists ready to hand to someone who isn't a
-developer. That means fixing bugs, closing the gaps that make the system awkward to use,
-and getting the main targets into a dependable state.
+The first release in about 8 years is PureDarwin 2026.12, on Darwin 25.5. Its job is to
+make what exists ready to hand to someone who isn't a developer: fix bugs, close the gaps
+that make the system awkward to use, and get the main targets into a dependable state.
+It ships as fully installed disk images, not an installer.
 
-Where the targets stand today:
+Where the targets stand:
 
 * x86_64 boots to the Argon desktop on real hardware, with AMD, Intel and NVIDIA GPU
-  drivers. It's the release target.
-* arm64 boots to a shell in QEMU. The Jetson TX1 has booted to the desktop, the Orange Pi Zero 3
-  and Zero 4 have board support but haven't been tested on hardware yet, and more boards
-  are being brought up.
+  drivers. It's the main release target.
+* The Lenovo ThinkPad X13s (arm64) boots from USB with Wi-Fi and the Argon desktop.
+* arm64 boots to a shell in QEMU, and that image is part of the release.
+* The Orange Pi Zero 3 and Zero 4 have board support but haven't been tested on hardware
+  yet, and they have no release images. The Jetson TX1 has booted to the desktop, and
+  more boards are being brought up.
 * armv6 (the Raspberry Pi Zero) isn't part of the release.
 
-See [Status](status.md) for the detail.
+See [Status](status.md) for the detail, and the
+[2026.12 release notes](release-notes/2026.12.md) for what's on the images.
 
-Work for the release happens on `main`, like everything else.
+## After 2026.12
 
-## After the Release
+Releases come every month from now on, with maintenance releases in between. The next
+monthly release is 2027.1, and 2026.12.1 to 2026.12.4 fix bugs in 2026.12 until then.
+[Releases](releases.md) explains the scheme.
+
+Work for every release happens on `main`, like everything else.
+
+## Longer Term
 
 Each item says where it stands.
 
 ### Wi-Fi Through FreeBSD Drivers: In Progress
 
 USB and PCIe Wi-Fi run on FreeBSD's drivers through PureDarwin's driver compatibility
-layer. The Realtek RTL8192EU, RTL8852B and RTL8852C join WPA2 networks. Next are the
-Ralink RT3572 on FreeBSD's driver, the RTL8811AU, and MediaTek's MT7921 and MT7922. The
-aim is one Wi-Fi stack for every adapter, so the older OpenBSD-based one can go.
+layer. The Realtek RTL8192EU, RTL8852B and RTL8852C join WPA2 networks. On the
+ThinkPad X13s, the Qualcomm WCN6855 works through its own driver. Fixes for the RTL8852
+family are being prepared: its power states, and not joining open networks by itself.
+Next are the Ralink RT3572 on FreeBSD's driver, the RTL8811AU, and MediaTek's MT7921 and
+MT7922. The aim is one Wi-Fi stack for every adapter, so the older OpenBSD-based one can
+go.
+
+### Network Time: In Progress
+
+The system doesn't set its clock from the network yet. The plan is Apple's own `ntpd`
+and `sntp`.
+
+### GPUs on arm64 Boards: In Progress
+
+The Adreno 690 on the X13s drives the panel, and 3D on it is being brought up. The
+Orange Pi Zero 3 has a Mali-G31 driver that is off by default, and the Zero 4 has a
+PowerVR driver.
 
 ### FreeBSD Drivers on Every Architecture: In Progress
 
@@ -81,15 +105,22 @@ pdpkgs would be a package set that works like nixpkgs and falls back to nixpkgs 
 it doesn't need to differ. Much of `nix/` would move into it over time.
 `nix/image-contents.nix` is already a hand-made first draft of the idea.
 
-This comes well after the release. It's months of work, and doing it first would mean
+This comes well after 2026.12. It's months of work, and doing it first would mean
 rebuilding the build while trying to stabilise the system it builds.
 
-### Application Packaging with Disk Images: Planned
+### Application Packaging with Disk Images: In Progress
 
 pdpkgs covers how the system is put together. Shipping an application to a user who
 doesn't build from source is a separate question, and on Darwin the usual answer is a
-disk image file, a DMG. The build already makes DMGs for the HFS+ image, so some of the
-pieces exist.
+disk image file, a DMG. The pieces are arriving: the images carry `hdiutil`,
+`installer` and `pkgutil`, and `AppInstall` copies an app into `/Applications` once an
+administrator approves. It also expands signed `.xip` archives and checks them.
+
+### Updating an Installed System: Planned
+
+Every image records the files it installed in `/var/db/pd-install`, with their owners,
+modes and checksums. That list is what lets a future updater tell system files from your
+own. There's no updater yet. Moving to a new release means writing the new image.
 
 ### Building on a Mac: Planned
 

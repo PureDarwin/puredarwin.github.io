@@ -11,7 +11,11 @@ rule. This page is a summary, plus practical detail about working in the tree.
 
 Work happens on `main`, so open pull requests against `main`. Releases are built from
 `main`, and each release image is named after the commit it was built from, so there's
-no separate release branch.
+no separate release branch. [Releases](releases.md) explains how often releases come out
+and what goes into each kind.
+
+A fix meant for a maintenance release, such as 2026.12.1, still goes to `main` first.
+Say in the pull request that it fixes a bug in a release, and which one.
 
 ## Where New Contributors Start
 
@@ -57,6 +61,25 @@ work based on watching how real hardware behaves. The line is between interface
 knowledge and implementation. Knowing what a register does, or what a protocol looks
 like on the wire, is interface knowledge, and you may write from it. Reading someone's
 closed implementation and writing code from what you saw is copying.
+
+### Licences of New Files
+
+Every new source file starts with a copyright line and an `SPDX-License-Identifier`
+line, and that header decides the file's licence. For example:
+
+```
+// Copyright (c) 2026 The PureDarwin Project, SPDX-License-Identifier: MPL-2.0 OR BSD-2-Clause
+```
+
+* New PureDarwin code is `MPL-2.0 OR BSD-2-Clause`.
+* A new file in an existing framework or project takes the licence its neighbours use.
+* New files in Foundation (`src/Frameworks/Foundation`) are `MPL-2.0` only.
+
+`LICENSES/` in the repository holds the full text of every licence an SPDX line names.
+The people who wrote PureDarwin are listed in `AUTHORS`, which is made from the git
+history.
+
+### Naming Your Sources
 
 Name your sources in the commit message or a comment, the way the LAN78xx driver names
 its datasheet. If you're unsure which side of the line you're on, say so in the pull
@@ -143,7 +166,24 @@ build, or you'll test the old tree.
 
 ## Reporting a Bug
 
-Write the report yourself. Include the target, the image, whether it ran in QEMU or on
-real hardware, the boot arguments, and the console output as text where you can. For
-hardware, add the machine model and firmware settings. A boot that stops with no output
-is very hard to act on, so [Debugging](debugging.md) explains how to get a console first.
+Write the report yourself. Include:
+
+* the release, such as 2026.12 or 2026.12.1, and the full image file name. If you built
+  the image yourself, the commit instead.
+* the target and the image, such as `wayland` on x86_64.
+* whether it ran in QEMU or on real hardware. For hardware, the machine model and its
+  firmware settings.
+* the boot arguments.
+* the console output, as text where you can.
+* after a kernel panic on x86_64, the panic log from `\EFI\PureDarwin\Panics` on the EFI
+  partition. [Debugging](debugging.md#after-a-panic) explains where it comes from.
+* after a program crash, its `.ips` report from `Library/Logs/DiagnosticReports`.
+
+A boot that stops with no output is very hard to act on, so [Debugging](debugging.md)
+explains how to get a console first.
+
+Don't put passwords, Wi-Fi network names or keys in a report. Cut them out of logs
+before you paste them.
+
+If you can, check whether the bug is still there in the newest unstable build. It may
+already be fixed.

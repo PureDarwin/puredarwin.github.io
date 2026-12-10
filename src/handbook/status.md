@@ -1,25 +1,34 @@
 # Status
 
 What works today. This page changes often, and it covers facts while the
-[Roadmap](roadmap.md) covers plans.
+[Roadmap](roadmap.md) covers plans. It describes `main` at the time of
+[PureDarwin 2026.12](release-notes/2026.12.md). The release notes say what's on the
+release images.
 
 In the tables, **yes** means it works and **partial** means it works with limits or known
 bugs. **no** means it's not there yet, and **-** means it doesn't apply to this target.
 
 ## Core System
 
-| | x86_64 | arm64 virt | Pi Zero |
+| | x86_64 | arm64 virt | ThinkPad X13s |
 | --- | --- | --- | --- |
 | Kernel builds | yes | yes | yes |
-| Boots to a shell | yes | yes | not yet, reaches `dyld` |
+| Boots to a shell | yes | yes | yes |
 | ext4 root | yes | yes | yes |
-| launchd and XPC | yes | yes | not yet |
-| Runs on real hardware | yes | - | partial |
+| launchd and XPC | yes | yes | yes |
+| Desktop | yes | yes, built locally | partial, Argon is in the image, the GPU isn't used for 3D |
+| Release image | yes | `arm64-virt-minimal` | yes, not built by Hydra yet |
+| Runs on real hardware | yes | - | yes |
 
-On real arm64 hardware, the Jetson TX1 has booted to the desktop. The Orange Pi Zero 3
-and Zero 4 have board support but haven't been tested on hardware yet, and other boards
-are being brought up. See [Targets](targets.md). The Raspberry Pi 3 and the
-iPad 6 booted on PureDarwin's older Darwin 20.5 tree only.
+The kernel is Darwin 25.5.0, built from Apple's XNU 12377 sources.
+
+On other arm64 hardware, the Jetson TX1 has booted to the desktop. The Orange Pi Zero 3
+and Zero 4 have board support but haven't been tested on hardware yet, and they have no
+release images. Other boards are being brought up. See [Targets](targets.md). The
+Raspberry Pi 3 and the iPad 6 booted on PureDarwin's older Darwin 20.5 tree only.
+
+The Raspberry Pi Zero (armv6) builds a kernel, but isn't part of the release. Its SD card
+driver was taken out of the tree until the origin of its code is confirmed.
 
 ## Booting
 
@@ -51,21 +60,25 @@ iPad 6 booted on PureDarwin's older Darwin 20.5 tree only.
 | Intel I225 and I226 (FreeBSD `igc`) | builds, not yet tested on hardware |
 | Realtek RTL8111/8168 | yes |
 | Realtek RTL8125 and RTL8126 (FreeBSD `rge`) | builds, not yet tested on hardware |
-| Wi-Fi, Realtek RTL8852B and RTL8852C (FreeBSD `rtw89`) | yes |
+| Wi-Fi, Realtek RTL8852B and RTL8852C (FreeBSD `rtw89`) | yes. Fixes for power states and for joining open networks by itself are not on `main` yet |
+| Wi-Fi, Qualcomm WCN6855 (`PDQwx`, ThinkPad X13s) | yes |
 | Wi-Fi, Realtek RTL8192EU USB (FreeBSD `rtwn`) | yes, joins WPA2 networks with DHCP |
 | Wi-Fi, Ralink RT3572 USB | yes with the OpenBSD `run` driver. The FreeBSD `run` driver attaches and scans, joining is in progress |
+| USB Ethernet, CDC NCM and ECM (`PDUSBNCM`) | yes, including the ASIX AX88179A |
+| Network time (ntpd, sntp) | no, not on `main` yet |
 | LAN78xx (Pi 3, older Darwin 20.5 tree) | partial |
 
 The FreeBSD drivers run on `fbsdkpi`, PureDarwin's driver compatibility layer, which is
 built on Haiku's FreeBSD compatibility code.
-Wi-Fi is managed with `wifiutil` and from the menu bar.
+Wi-Fi is managed with `wifiutil` and from the menu bar. `pd_wlan_debug` turns on the
+Wi-Fi stack's tracing, see [Debugging](debugging.md#wi-fi).
 
 ## Graphics and Desktop (x86_64)
 
 | | Status |
 | --- | --- |
 | Argon desktop | yes. The `neuswc` Wayland compositor with the menu bar, Dock, Files, Terminal, Settings and other built-in apps |
-| AMD GPUs (amdgpu through drm-kmod) | yes on the RX 7800 XT and RX 7900 XTX, with `radeonsi` OpenGL |
+| AMD GPUs (amdgpu through drm-kmod) | yes on the RX 7800 XT and RX 7900 XTX, with `radeonsi` OpenGL. Polaris (RX 400 and 500) starts without the PSP, not yet confirmed on hardware |
 | Intel GPUs (i915 through drm-kmod) | partial. Gen9 and Gemini Lake work, newer generations vary |
 | NVIDIA GPUs (nouveau through drm-kmod) | yes on the Quadro 410, Quadro K620, GeForce 9500 GT and GeForce 7900 GS, with OpenGL |
 | NVIDIA GPUs (NVIDIA's 580 driver) | yes on Maxwell, Pascal and Volta cards, with `image-nvidia` |
@@ -73,6 +86,8 @@ Wi-Fi is managed with `wifiutil` and from the menu bar.
 | virgl and Venus in VMs | yes |
 | Mesa llvmpipe | yes |
 | Multiple displays | partial, extended desktop in VMs, real GPUs in progress |
+| USB display adapters (MacroSilicon MS9133) | driver in the tree, not yet tested |
+| Adreno 690 (ThinkPad X13s) | partial. The panel works through the display controller, 3D doesn't work yet |
 | Xorg | yes |
 | GTK3 | yes |
 | WebKitGTK | yes |
@@ -88,6 +103,13 @@ Wi-Fi is managed with `wifiutil` and from the menu bar.
 | Nix inside PureDarwin | partial, a port builds derivations in the guest |
 | Audio (Intel HDA) | yes |
 | Input (PS/2, USB) | yes |
+| MacBook SPI keyboard and trackpad (`PDAppleSPITopcase`) | driver in the tree, not yet tested on hardware |
+| USB cameras (`PDUSBVideo`) | in the tree, not yet tested for the release |
+| Bluetooth LE keyboards and mice (`pdbluetoothd`) | experimental, not yet tested for the release |
+| Fingerprint login (Broadcom ControlVault) | in the tree, not yet tested for the release |
+| sudo | yes, for members of `admin` |
+| Crash reports | yes, `.ips` files in `Library/Logs/DiagnosticReports` |
+| Installing apps into `/Applications` | yes, with an administrator's approval |
 
 ## Frameworks
 
@@ -104,7 +126,9 @@ Wi-Fi is managed with `wifiutil` and from the menu bar.
 | DiskArbitration | yes |
 | IOKit | yes, the real IOKit.framework built from IOKitUser |
 | CoreGraphics, Onyx2D, CoreText | partial, started from Cocotron |
-| Swift | partial |
+| Swift | partial, with swift-foundation and the AppKit overlay |
+| Sandbox | yes, profiles are enforced |
+| Metal | partial, on Vulkan through `airjitd` |
 
 Per-machine detail, including which Intel and AMD platforms have been tried, is in
 [Running on Real Hardware](images/hardware.md).
@@ -114,3 +138,6 @@ Per-machine detail, including which Intel and AMD platforms have been tried, is 
 * The boot kernel collection is close to the 64 MiB limit the loader allows. New drivers
   that aren't needed to mount root go into the auxiliary kernel collection.
 * A Mac can't build images, kernel collections or the QEMU scripts.
+* The system doesn't set its clock from the network yet.
+* The full list for the release is in the
+  [2026.12 release notes](release-notes/2026.12.md#known-issues).
