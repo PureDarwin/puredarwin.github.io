@@ -37,7 +37,7 @@ driver was taken out of the tree until the origin of its code is confirmed.
 | UEFI, 64-bit | yes, through xnu-loader |
 | UEFI, 32-bit | partial, reaches the root mount in QEMU. The full image carries `BOOTIA32.EFI` next to `BOOTX64.EFI` |
 | BIOS | yes, with the full `image` |
-| Secure Boot | yes, with `image-sb`, built locally until the build server has a signing service, which has no date yet. It boots through a shim signed by Microsoft and a loader signed with the PureDarwin key, which you enroll once |
+| Secure Boot | boots, with `image-sb`: a shim signed by Microsoft, then a loader signed with the PureDarwin key, which you enroll once. The loader does not check the kernel or its other files yet, see [Secure Boot](images/secure-boot.md#what-secure-boot-checks-today) |
 | Started by another bootloader | yes, the loader also starts from GRUB and from QEMU's `-kernel` |
 
 ## Filesystems

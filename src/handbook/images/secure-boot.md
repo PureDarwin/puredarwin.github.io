@@ -8,11 +8,37 @@ signed PureDarwin images like any other operating system.
 If you would rather turn Secure Boot off, the ordinary images work too. Nothing on this
 page is needed in that case.
 
+## What Secure Boot Checks Today
+
+Read this before you rely on Secure Boot for security. In 2026.12 the chain stops at the loader:
+
+* **Checked:** the shim (by your firmware, against Microsoft's CA) and the PureDarwin loader
+  (by the shim, against the PureDarwin certificate you enroll).
+* **Not checked yet:** everything the loader reads after that. The kernel, the ramdisk,
+  `trustcache.bin`, `board.dtb` and `boot-args.txt` are loaded without a signature or hash check.
+
+What that means in practice:
+
+* Someone who can write to the EFI partition can replace the kernel or turn System Integrity
+  Protection off with `csr-active-config` in `boot-args.txt`, and the machine still boots with
+  Secure Boot showing as on.
+* The loader also looks for `boot-args.txt` and the kernel on other disks. A USB stick with
+  `EFI/BOOT/boot-args.txt` on it changes the kernel command line of the next boot.
+* Holding **S** at power-on starts single-user mode, which is a root shell without a password.
+
+So in 2026.12, Secure Boot lets PureDarwin boot on machines where Secure Boot has to stay on,
+for example next to Windows, without turning it off. It does not yet protect the system from
+someone with physical access or write access to the EFI partition.
+
+The fix is planned for 2026.12.1 or the next release: a list of the files' SHA-256 hashes,
+signed with the same key as the loader and checked by the loader through the shim, and under
+Secure Boot no lookups on other disks, no network fallback and no single-user key.
+
 ## What You Need
 
-* A Secure Boot image, built with `nix build .#image-sb`. Signed images will
-  be published for download once the build server has a signing service, which has no
-  date yet.
+* A Secure Boot image: the `puredarwin-sb` download, or one you build yourself with
+  `nix build .#image-sb` and your own key (see `nix/secureboot/no-key/README`). An image you
+  build with your own key needs your certificate enrolled, not the PureDarwin one.
 * Firmware that trusts Microsoft's third-party UEFI CA. Most PCs do by default, but some laptops ship with it turned off. The setting is usually called "Allow Microsoft 3rd
   Party UEFI CA" or similar, under the Secure Boot menu. Turn it on.
 * A USB keyboard or the built-in keyboard. MokManager runs before any PureDarwin driver.
