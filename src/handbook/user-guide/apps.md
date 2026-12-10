@@ -153,7 +153,30 @@ all. When an app fails:
    /Applications/MyApp.app/Contents/MacOS/MyApp
    ```
 2. Look for a crash report in `~/Library/Logs/DiagnosticReports`.
-3. Report it (see [Troubleshooting](troubleshooting.md#reporting-a-bug)) with the
-   app's name and version and what it printed.
+3. Report it, as below.
 
 Xcode and other large Apple apps haven't been tested in this guide.
+
+### Reporting an App That Doesn't Work
+
+App compatibility problems go to
+[GitHub Issues](https://github.com/PureDarwin/PureDarwin/issues/new?labels=app-compat&template=app-compat.yml)
+with the `app-compat` label. The link opens a form with the label already set. One issue
+per app, please. Search the open `app-compat` issues first, someone may have reported it
+already, and a comment there with your details helps just as much.
+
+A good report has:
+
+* **The app:** its name, version and where you got it (a download link is best).
+* **The architecture:** Intel, Apple silicon or universal, and which PureDarwin you ran it on,
+  x86_64 or arm64.
+* **The release:** the PureDarwin version and the full image file name, and whether it ran in
+  a virtual machine or on hardware.
+* **What happens:** it doesn't start, it starts and crashes, or it runs but something is wrong.
+  A screenshot helps for anything you can see.
+* **What it printed** when run from Terminal, as text.
+* **The crash report**, if there is one: the `.ips` file from
+  `~/Library/Logs/DiagnosticReports`.
+
+Apps that work are worth reporting too. Use the same form and say it works, so the list of
+known-good apps grows.
