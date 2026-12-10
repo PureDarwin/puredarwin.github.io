@@ -122,13 +122,19 @@ gets `-dirty` after the commit, and is never a release.
 
 **A checksum for each image**, in a file with the same name plus `.sha256`.
 
+**`SHA256SUMS` and `SHA256SUMS.sig`.** One file listing every checksum of the release, and its
+signature. See [How Releases Are Signed](#how-releases-are-signed).
+
+**A Secure Boot image**, `puredarwin-sb-...`, for machines that keep Secure Boot on. See
+[Secure Boot](images/secure-boot.md) for what it does and doesn't check.
+
 **The sources tarball**, `puredarwin-<release>-sources.tar.zst`, with its own `.sha256`.
 It holds the exact source and patches of every GPL and LGPL component on all the release
 images, each component once. A release doesn't go out without it.
 
 **Release notes**, under [Release Notes](release-notes.md).
 
-The release targets Hydra builds are:
+The release targets are:
 
 | Target | Built from | Arch |
 | --- | --- | --- |
@@ -137,9 +143,33 @@ The release targets Hydra builds are:
 | `wayland` | `image-wayland` | x86_64 |
 | `nvidia-580` | `image-nvidia` | x86_64 |
 | `arm64-virt-minimal` | `image-arm64-virt-minimal` | arm64 |
+| `arm64-x13s` | `image-arm64-sc8280xp` | arm64 |
 
-Board images, such as the one for the ThinkPad X13s, are not Hydra jobs yet. See the
-release notes for how each release provides them.
+They are the `hydraJobs.release` jobs in `flake.nix`. A release is built from those jobs on a
+maintainer's machine and kept private until it is announced, so nothing appears in a public
+build cache early.
+
+## How Releases Are Signed
+
+Every release is signed with keys that live on hardware keys, never in a file:
+
+* **The git tag and `SHA256SUMS`** are signed with a release signer's SSH key. The keys allowed
+  to sign are in [`tools/release/allowed_signers`](https://github.com/PureDarwin/PureDarwin/blob/main/tools/release/allowed_signers).
+* **The Secure Boot loaders** are signed with the key behind the certificate you enroll,
+  `PUREDARWIN.cer`.
+
+The maintainer signs with [pdkey](https://github.com/PureDarwin/pdkey), a small RP2350 signing
+key PureDarwin wrote so every part of the chain can be audited. Other release signers may use a
+YubiKey or a TPM. Either way you check a release the same way:
+
+```
+ssh-keygen -Y verify -n puredarwin-release -f allowed_signers -I release@puredarwin.org -s SHA256SUMS.sig < SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
+```
+
+The first command must print `Good "puredarwin-release" signature`. The release notes walk
+through it step by step. For maintainers, `tools/release/README.md` describes how a release is
+built and signed.
 
 ## Building a Release File Yourself
 
