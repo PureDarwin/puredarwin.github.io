@@ -22,9 +22,9 @@ bugs. **no** means it's not there yet, and **-** means it doesn't apply to this 
 
 The kernel is Darwin 25.5.0, built from Apple's XNU 12377 sources.
 
-On other arm64 hardware, the Jetson TX1 has booted to the desktop. The Orange Pi Zero 3
-and Zero 4 have board support but haven't been tested on hardware yet, and they have no
-release images. Other boards are being brought up. See [Targets](targets.md). The
+On other arm64 hardware, the Jetson TX1 has booted to the desktop. The Orange Pi Zero 4
+boots to a shell from USB on hardware, and the Zero 3 has board support but hasn't been tested
+on hardware yet. Neither has release images yet, those come in 2026.12.1. Other boards are being brought up. See [Targets](targets.md). The
 Raspberry Pi 3 and the iPad 6 booted on PureDarwin's older Darwin 20.5 tree only.
 
 The Raspberry Pi Zero (armv6) builds a kernel, but isn't part of the release. Its SD card
@@ -138,6 +138,5 @@ Per-machine detail, including which Intel and AMD platforms have been tried, is 
 * The boot kernel collection is close to the 64 MiB limit the loader allows. New drivers
   that aren't needed to mount root go into the auxiliary kernel collection.
 * A Mac can't build images, kernel collections or the QEMU scripts.
-* The system doesn't set its clock from the network yet.
 * The full list for the release is in the
   [2026.12 release notes](release-notes/2026.12.md#known-issues).
