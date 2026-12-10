@@ -98,6 +98,30 @@ newest builds are the unstable channel. They have the newest work and the newest
 Use them to test a fix before it reaches a release, or to see whether a bug is already
 fixed. Don't use them for a machine you depend on.
 
+To get one, download it from Hydra. The newest successful build of each release target is
+always at the same address:
+
+```
+https://hydra.lab004.dev/job/puredarwin/ci-hydra/release.<target>/latest/download/1
+```
+
+`download/1` is the image and `download/2` its `.sha256`. For example,
+[`release.wayland`](https://hydra.lab004.dev/job/puredarwin/ci-hydra/release.wayland/latest/download/1)
+is the desktop. The build's page,
+[`release.wayland/latest`](https://hydra.lab004.dev/job/puredarwin/ci-hydra/release.wayland/latest),
+shows the commit it was built from.
+
+With Nix, you can build its release file from `main` instead. Hydra has already built it, so Nix
+downloads it from Hydra's binary cache rather than building it:
+
+```
+nix build github:PureDarwin/PureDarwin#hydraJobs.release.wayland
+```
+
+The other targets work the same way, see the table under
+[What a Release Contains](#what-a-release-contains). The file lands in `result/`, named like a
+release file, with the commit it was built from.
+
 Unstable builds are not signed. Pull requests are reviewed before they're merged, but an
 unstable build doesn't go through what a full release does: the automated tests, and
 fuzzing of the security-sensitive paths. A release signature means the maintainer ran all
