@@ -68,6 +68,9 @@
 - [Contributing](handbook/contributing.md)
 - [Roadmap](handbook/roadmap.md)
 - [Status](handbook/status.md)
+- [Releases](handbook/releases.md)
+- [Release Notes](handbook/release-notes.md)
+	- [PureDarwin 2026.12](handbook/release-notes/2026.12.md)
 
 # Archive
 
