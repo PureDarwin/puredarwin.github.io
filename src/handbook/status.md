@@ -16,7 +16,7 @@ bugs. **no** means it's not there yet, and **-** means it doesn't apply to this 
 | Boots to a shell | yes | yes | yes |
 | ext4 root | yes | yes | yes |
 | launchd and XPC | yes | yes | yes |
-| Desktop | yes | yes, built locally | partial, Argon is in the image, the GPU isn't used for 3D |
+| Desktop | yes | yes, built locally | partial, Argon is in the image, apps get OpenGL and Vulkan on the GPU |
 | Release image | yes | `arm64-virt-minimal` | yes, not built by Hydra yet |
 | Runs on real hardware | yes | - | yes |
 
@@ -87,7 +87,7 @@ Wi-Fi stack's tracing, see [Debugging](debugging.md#wi-fi).
 | Mesa llvmpipe | yes |
 | Multiple displays | partial, extended desktop in VMs, real GPUs in progress |
 | USB display adapters (MacroSilicon MS9133) | driver in the tree, not yet tested |
-| Adreno 690 (ThinkPad X13s) | partial. The panel works through the display controller, 3D doesn't work yet |
+| Adreno 690 (ThinkPad X13s) | yes, the panel through the display controller, OpenGL through freedreno and Vulkan through turnip |
 | Xorg | yes |
 | GTK3 | yes |
 | WebKitGTK | yes |
