@@ -103,14 +103,23 @@
           We combine and extend existing open source projects, and write our own code where nothing exists,
           to provide a bootloader, drivers, frameworks, a desktop and the build that puts them together.
         </p>
+        <p class="mt-4 leading-relaxed">
+          PureDarwin 2026.12 is our first release in about 8 years. It's built on Darwin 25.5, the kernel
+          behind macOS 26.5, and runs on x86_64 PCs, in QEMU, and on the Lenovo ThinkPad X13s.
+        </p>
         <div class="mt-7 flex flex-wrap gap-3">
-        <details id="download-menu" class="group relative">
-              <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full bg-pd-accent px-5 py-2 text-sm font-medium text-white shadow-card hover:brightness-110 marker:hidden [&::-webkit-details-marker]:hidden">
-                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>
-                Download a developer preview
+        <div class="relative inline-flex rounded-full shadow-card">
+          <a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="inline-flex items-center gap-2 rounded-l-full bg-pd-accent py-2 pr-4 pl-5 text-sm font-medium text-white hover:brightness-110">
+            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>
+            Download PureDarwin 2026.12
+          </a>
+          <details id="download-menu" class="group flex">
+              <summary class="inline-flex h-full cursor-pointer list-none items-center rounded-r-full border-l border-white/30 bg-pd-accent py-2 pr-4 pl-3 text-white hover:brightness-110 marker:hidden [&::-webkit-details-marker]:hidden"
+                aria-label="Unstable builds">
                 <svg class="h-4 w-4 transition-transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
               </summary>
-              <ul class="absolute left-0 z-20 mt-2 w-72 overflow-hidden rounded-card border border-pd-border bg-pd-surface py-1 shadow-card">
+              <ul class="absolute left-0 top-full z-20 mt-2 w-72 overflow-hidden rounded-card border border-pd-border bg-pd-surface py-1 shadow-card">
+                <li class="px-4 pt-2 pb-1 text-xs text-pd-muted">Unstable builds of <code class="font-mono">main</code> from Hydra. Not signed, and not for a machine you depend on.</li>
                 <!-- pdimages:menu -->
                 <li><a href="https://hydra.lab004.dev/job/puredarwin/ci-hydra/release.wayland/latest/download/1" class="block px-4 py-2 hover:bg-pd-canvas">
                   <span class="block text-sm font-medium text-pd-ink">Desktop (Argon, Wayland)</span>
@@ -125,9 +134,10 @@
                   <span class="block text-sm font-medium text-pd-ink">arm64 VM (shell only)</span>
                   <span class="block font-mono text-xs text-pd-muted">latest release.arm64-virt-minimal, .img.zst</span></a></li>
                 <!-- /pdimages:menu -->
-                <li class="border-t border-pd-border"><a href="#get-it" class="block px-4 py-2 text-sm text-pd-blue hover:bg-pd-canvas">All downloads and checksums</a></li>
+                <li class="border-t border-pd-border"><a href="#get-it" class="block px-4 py-2 text-sm text-pd-blue hover:bg-pd-canvas">All downloads and how to check them</a></li>
               </ul>
             </details>
+        </div>
         <a href="/news/_News.html" class="inline-flex items-center gap-2 rounded-full border border-pd-border bg-pd-surface px-5 py-2 text-sm font-medium text-pd-ink shadow-card hover:text-pd-blue">
               <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" /></svg>
               View the latest news
@@ -141,13 +151,17 @@
               Check the Repo
             </a>
         </div>
-        <p class="mt-3 text-sm text-pd-muted">Test builds from the current code, for a VM or spare hardware. No installer yet.</p>
+        <p class="mt-3 text-sm text-pd-muted">
+          Each image is a fully installed system, not an installer. Write it to a disk or boot it in a virtual
+          machine. The release is signed with a key that lives on a hardware key. The arrow next to the button
+          has unstable builds of the current code, which are not signed.
+        </p>
       </div>
       <figure class="mx-auto w-full max-w-xl lg:max-w-none">
         <img src="/img/homepage/screenshot-hexley-2026.png" width="1803" height="1057"
           alt="Hexley in front of the Argon desktop" class="block w-full">
         <figcaption class="mt-3 text-sm text-pd-muted">
-            Hexley in front of PureDarwin 26.5 on the Argon desktop, with Terminal, Settings, System Information and
+            Hexley in front of PureDarwin on the Argon desktop, with Terminal, Settings, System Information and
             Calculator. Running in QEMU, with OpenGL through virgl on the host's Radeon RX 7800 XT.
           </figcaption>
       </figure>
@@ -177,8 +191,8 @@
       <section>
         <h2 class="flex items-center gap-2 text-base font-semibold"><svg class="h-5 w-5 text-pd-ink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>Documentation</h2>
         <p class="mt-2 text-sm">
-          How the build works, what lives where, how an image is assembled, per-target status, a porting guide and a
-          debugging guide.
+          A user guide, the release notes, per-target status, how the build works and how an image is assembled,
+          and guides to porting and debugging.
         </p>
         <a href="/handbook/_Handbook.html" class="mt-4 inline-block text-sm font-medium text-pd-blue hover:underline">
           Handbook
@@ -261,36 +275,101 @@
       <h2 class="text-2xl">What works today</h2>
       <div class="mt-3 max-w-3xl space-y-3 leading-relaxed">
         <p>
-          On a PC, PureDarwin boots to its own desktop, Argon, in QEMU or on real hardware. It has drivers for AMD,
-          Intel and NVIDIA graphics, wired and Wi-Fi networking, and ext4 disks. There's a terminal, a file manager,
-          settings, a text editor, an image viewer and a few other apps, Wine for Windows programs, and a compiler
-          that runs on PureDarwin itself.
+          <strong class="text-pd-ink">PCs (x86_64)</strong> are the main release target. PureDarwin boots from
+          64-bit UEFI or a legacy BIOS to Argon, our desktop on the neuswc Wayland compositor. AMD cards run through
+          amdgpu, tested on the RX 7800 XT and RX 7900 XTX. Intel graphics run through i915, where Gen9 and Gemini
+          Lake work and newer generations vary. Older NVIDIA cards run through nouveau, and Maxwell, Pascal and Volta
+          cards on NVIDIA's own 580 driver. Wired Intel and Realtek cards, USB Ethernet adapters, Intel HD audio,
+          and Wi-Fi on the Realtek RTL8852B, RTL8852C and RTL8192EU work. The system disk is ext4, and FAT, HFS+
+          and APFS volumes mount when you plug them in.
         </p>
         <p>
-          On arm64 it boots to a shell in QEMU, and there's a QEMU image with a Wayland desktop too. Real arm64
-          boards are earlier along. The NVIDIA Jetson TX1 has booted to the desktop, the Orange Pi Zero 3 and Zero 4
-          have board support but haven't been tested on hardware yet, and more boards are in bring-up.
+          <strong class="text-pd-ink">QEMU</strong> runs the same x86_64 images, with OpenGL through virgl and
+          Vulkan through Venus. An arm64 image for QEMU's virt machine boots to a shell.
         </p>
         <p>
-          PCs can boot it from UEFI or a legacy BIOS. Secure Boot works with an image you build yourself, because
-          signed downloads aren't published yet.
+          <strong class="text-pd-ink">The Lenovo ThinkPad X13s</strong> (arm64) boots from USB, with the Argon
+          desktop on the image. Its Adreno 690 drives the panel and runs OpenGL through freedreno and Vulkan through
+          turnip, and Wi-Fi works. There's no audio or Bluetooth yet.
+        </p>
+        <p>
+          <strong class="text-pd-ink">Other arm64 boards</strong> are further behind. The Orange Pi Zero 3 and
+          Zero 4 have board support, and their images are planned for 2026.12.1. The NVIDIA Jetson TX1 has booted to
+          the desktop, and more boards are in bring-up.
+        </p>
+        <p>
+          The desktop comes with Finder, Terminal, Settings, a text editor and a handful of other apps we wrote,
+          Web, a small browser on WebKitGTK, and Wine for Windows programs. clang, cmake and rustc run on
+          PureDarwin itself. A select few unmodified macOS apps run, Firefox and Chrome among them, so Web is
+          mostly there to download a full browser. Native ports of Ladybird and Firefox are planned for 2027.1.
+          If a Mac app doesn't work,
+          <a href="/handbook/user-guide/apps.html#reporting-an-app-that-doesnt-work" class="text-pd-blue hover:underline">tell us</a>.
+        </p>
+        <p>
+          What doesn't work yet: Secure Boot checks the loader but not yet the kernel and its files, so it
+          isn't a security boundary yet (<a href="/handbook/images/secure-boot.html#what-secure-boot-checks-today" class="text-pd-blue hover:underline">details</a>).
+          Multiple displays work in virtual machines but not yet on real GPUs. 32-bit UEFI reaches the root mount in
+          QEMU only. Hardware video decoding is planned for 2026.12.1.
         </p>
       </div>
-      <a href="/handbook/status.html" class="mt-5 inline-block text-sm font-medium text-pd-blue hover:underline">
-        Full status for each target
-      </a>
+      <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+        <a href="/handbook/status.html" class="inline-block text-sm font-medium text-pd-blue hover:underline">
+          Full status for each target
+        </a>
+        <a href="/handbook/release-notes/2026.12.html#known-issues" class="inline-block text-sm font-medium text-pd-blue hover:underline">
+          Known issues in 2026.12
+        </a>
+      </div>
       </div>
     </section>
 
     <section id="get-it" class="mt-10 scroll-mt-24 overflow-hidden rounded-card border border-pd-border bg-pd-surface shadow-card">
       <div class="p-7 sm:p-9">
-      <h2 class="flex items-center gap-2.5 text-2xl"><svg class="h-6 w-6 text-pd-ink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></svg>Download a developer preview</h2>
+      <h2 class="flex items-center gap-2.5 text-2xl"><svg class="h-6 w-6 text-pd-ink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></svg>Download</h2>
 
-      <div class="mt-4 rounded border-l-4 border-amber-500 bg-amber-50 px-4 py-3 dark:bg-amber-500/10">
+      <h3 class="mt-6 text-lg">PureDarwin 2026.12</h3>
+      <p class="mt-2 max-w-3xl">
+        Every image is a fully installed system, compressed with zstd. Unpack it with
+        <code class="font-mono text-xs">zstd -d</code>, then write it to a disk or boot it in a virtual machine.
+        The <a href="/handbook/release-notes/2026.12.html#getting-the-images" class="text-pd-blue hover:underline">release notes</a>
+        help you pick one:
+      </p>
+      <ul class="mt-3 max-w-3xl list-disc space-y-1 pl-5 text-sm">
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">wayland</code></a>: the desktop, with the AMD, Intel and nouveau GPU drivers. Start here.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">nvidia-580</code></a>: the desktop on NVIDIA's 580 driver, for Maxwell, Pascal and Volta cards.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">full</code></a>: the full image, which also boots from BIOS, and from 32-bit UEFI in QEMU.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">sb</code></a>: the full image for machines that keep Secure Boot on. Read <a href="/handbook/images/secure-boot.html" class="text-pd-blue hover:underline">Secure Boot</a> first.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">minimal</code></a>: a small x86_64 image with a shell, for boot testing.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">arm64-x13s</code></a>: the Lenovo ThinkPad X13s.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">arm64-virt-minimal</code></a>: a small arm64 image for QEMU.</li>
+      </ul>
+      <p class="mt-3 max-w-3xl text-sm text-pd-muted">
+        The release page also has the sources of every GPL and LGPL component on the images. Each file has a
+        <code class="font-mono text-xs">.sha256</code> file next to it, and <code class="font-mono text-xs">SHA256SUMS</code>
+        lists them all, signed with our release key, which lives on
+        <a href="https://github.com/PureDarwin/pdkey" class="text-pd-blue hover:underline">pdkey</a>, our own hardware signing key.
+        Check the signature before you use an image,
+        <a href="/handbook/release-notes/2026.12.html#verifying-the-images" class="text-pd-blue hover:underline">Verifying the Images</a>
+        says how.
+      </p>
+      <a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="mt-4 inline-flex items-center gap-2 rounded-full bg-pd-accent px-5 py-2 text-sm font-medium text-white shadow-card hover:brightness-110">
+        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>
+        The 2026.12 release page
+      </a>
+      <p class="mt-3 max-w-3xl text-sm text-pd-muted">
+        We make a release every month, a maintenance release with fixes every 1 to 2 weeks, and an emergency
+        release when a fix can't wait. <a href="/handbook/releases.html" class="text-pd-blue hover:underline">Releases</a>
+        explains the version numbers.
+      </p>
+
+      <h3 class="mt-8 text-lg">Unstable builds</h3>
+      <div class="mt-3 rounded border-l-4 border-amber-500 bg-amber-50 px-4 py-3 dark:bg-amber-500/10">
         <p class="text-sm">
-          These are test images built from the current code. They boot straight into PureDarwin and are meant for
-          trying it out in a VM or on spare hardware. There's no installer download yet, and things will break. See the
-          <a href="/handbook/roadmap.html" class="text-pd-blue hover:underline">roadmap</a> for what comes next.
+          These are the newest builds of <code class="font-mono text-xs">main</code> from our Hydra build server. They
+          have the newest work and the newest bugs, and they are not signed. Use them to test a fix before it
+          reaches a release, not on a machine you depend on.
+          <a href="/handbook/releases.html#unstable" class="text-pd-blue hover:underline">Unstable builds</a> explains
+          what that means.
         </p>
       </div>
 
@@ -301,7 +380,7 @@
           <div class="min-w-0">
           <a href="https://hydra.lab004.dev/job/puredarwin/ci-hydra/release.wayland/latest/download/1"
             class="font-medium text-pd-blue hover:underline">Desktop (Argon, Wayland)</a>
-          <span class="block text-sm text-pd-muted">The Argon desktop on Wayland, with AMD, Intel and NVIDIA (nouveau) GPU drivers, Wi-Fi, the built-in apps and Wine. Boots from UEFI, including 32-bit UEFI.</span>
+          <span class="block text-sm text-pd-muted">The Argon desktop on Wayland, with AMD, Intel and NVIDIA (nouveau) GPU drivers, Wi-Fi, the built-in apps, the Web browser and Wine. Boots from 64-bit UEFI.</span>
           <span class="mt-1 block font-mono text-xs text-pd-muted">latest build of release.wayland, .img.zst, <a href="https://hydra.lab004.dev/job/puredarwin/ci-hydra/release.wayland/latest/download/2" class="text-pd-blue hover:underline">sha256</a></span>
           </div>
         </li>
@@ -345,13 +424,11 @@
       </ul>
 
       <p class="mt-4 max-w-3xl text-sm text-pd-muted">
-        The images are the latest successful builds from our
-        <a href="https://hydra.lab004.dev/jobset/puredarwin/ci-hydra" class="text-pd-blue hover:underline">Hydra</a>
-        build server, compressed with zstd, and each one has its own sha256 file next to it.
-      </p>
-      <p class="mt-3 max-w-3xl text-sm text-pd-muted">
-        Check the download with <code class="font-mono text-xs">sha256sum -c</code>, then unpack it with
-        <code class="font-mono text-xs">zstd -d</code> before you write it to a disk. The recording's checksum is in
+        Each link is the latest successful build of that job on
+        <a href="https://hydra.lab004.dev/jobset/puredarwin/ci-hydra" class="text-pd-blue hover:underline">Hydra</a>,
+        and its sha256 is Hydra's own. Check the download with <code class="font-mono text-xs">sha256sum -c</code>,
+        then unpack it with <code class="font-mono text-xs">zstd -d</code>. The X13s image isn't built by Hydra yet.
+        The recording is from our older Darwin 20.5 tree, and its checksum is in
         <a href="/SHA256SUMS" class="text-pd-blue hover:underline">SHA256SUMS</a>.
       </p>
 
@@ -364,8 +441,8 @@ cd PureDarwin
 nix build .#image-minimal
 nix run .#vm</code></pre>
       <p class="mt-3 max-w-3xl text-sm text-pd-muted">
-        The build assembles its own SDK from open source headers, so no Apple files are needed and the
-        repository and Nix are all it takes.
+        The build makes its own SDK from open source headers, so no files from Apple are needed. To build a
+        release file instead, run <code class="font-mono text-xs">nix build .#hydraJobs.release.wayland</code>.
       </p>
       <a href="/handbook/getting-started.html" class="mt-4 inline-block text-sm font-medium text-pd-blue hover:underline">
         Getting Started, in full
@@ -398,7 +475,7 @@ nix run .#vm</code></pre>
           <div class="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed">
             <p>PureDarwin is a community project that turns Apple's Darwin releases into an operating system you can boot.</p>
             <p>We combine and extend existing open source projects, and write our own code, such as the bootloader and the desktop, where nothing exists. The <a href="/handbook/credits.html" class="text-pd-blue hover:underline">Credits page</a> says what came from where.</p>
-            <p>PureDarwin isn't affiliated with or endorsed by Apple, and our images contain no proprietary Apple binaries.</p>
+            <p>PureDarwin isn't affiliated with or endorsed by Apple. The build makes its own SDK from open source headers and needs no files from Apple.</p>
           </div>
         </details>
 
@@ -408,9 +485,9 @@ nix run .#vm</code></pre>
             <svg class="h-4 w-4 shrink-0 text-pd-muted transition-transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </summary>
           <div class="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed">
-            <p>It's a system for developers and the curious, and it isn't ready to be a daily driver yet. Today you can:</p>
-            <ul class="list-disc space-y-1 pl-5"><li>boot a real Darwin system in QEMU or on hardware</li><li>use the Argon desktop and its apps</li><li>run Windows programs through Wine</li><li>compile software with the compilers that run on PureDarwin itself</li><li>explore how the XNU kernel works outside Apple's systems</li></ul>
-            <p>See <a href="/handbook/status.html" class="text-pd-blue hover:underline">what works today</a> for the details.</p>
+            <p>It's a system for developers and the curious. With 2026.12 you can:</p>
+            <ul class="list-disc space-y-1 pl-5"><li>boot a real Darwin system on a PC, in QEMU or on a ThinkPad X13s</li><li>use the Argon desktop and its apps</li><li>get online with Web, and download Firefox or Chrome for macOS from there</li><li>run Windows programs through Wine</li><li>compile software with clang, cmake and rustc on PureDarwin itself</li><li>explore how the XNU kernel works outside Apple's systems</li></ul>
+            <p>See <a href="/handbook/status.html" class="text-pd-blue hover:underline">what works today</a> for the details, and the <a href="/handbook/release-notes/2026.12.html#known-issues" class="text-pd-blue hover:underline">known issues</a> before you start.</p>
           </div>
         </details>
 
@@ -420,10 +497,10 @@ nix run .#vm</code></pre>
             <svg class="h-4 w-4 shrink-0 text-pd-muted transition-transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </summary>
           <div class="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed">
-            <p>Some macOS apps, and the list is growing.</p>
-            <p>Graphical Mac apps rely on frameworks Apple has never published as source, such as AppKit and Metal, so we provide our own. Our AppKit started from Cocotron and we've extended it a lot. It runs the apps that come with PureDarwin, and a growing set of unmodified Mac apps start and run, including Firefox and TextMate.</p>
-            <p>Plenty of Mac apps still don't run, usually because they need a framework or interface we haven't written yet.</p>
-            <p>Command-line Darwin software and most open source software build and run, and Wine runs Windows programs on the desktop.</p>
+            <p>A select few macOS apps run unmodified, Firefox and Chrome among them. Most don't yet.</p>
+            <p>Graphical Mac apps rely on frameworks Apple has never published as source, such as AppKit and Metal, so we provide our own. Our AppKit started from Cocotron and we've extended it a lot. It runs the apps that come with PureDarwin. Many of macOS's frameworks are there, some only in part, so a larger app may start and then fail, or not start at all.</p>
+            <p>An app has to be built for the same CPU: an Intel app needs x86_64 PureDarwin, an Apple silicon app needs arm64, and a universal app runs on both. If one doesn't work, <a href="/handbook/user-guide/apps.html#reporting-an-app-that-doesnt-work" class="text-pd-blue hover:underline">report it</a> with the <code class="font-mono text-xs">app-compat</code> label.</p>
+            <p>Command-line Darwin software builds and runs. clang, cmake, meson and rustc run on PureDarwin itself, and Wine runs Windows programs on the desktop.</p>
           </div>
         </details>
 
