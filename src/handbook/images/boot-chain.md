@@ -35,6 +35,37 @@ The loader reads `boot-args.txt` by its long file name, so if you edit the file 
 `BOOT-A~1.TXT` loses the long name, and the loader quietly falls back to its built-in
 defaults.
 
+### The Device Tree on arm64
+
+On arm64 the loader also reads `\EFI\BOOT\board.dtb`, if the ESP has one, and hands it to the
+kernel in place of the firmware's device tree. That's how boards whose firmware has no usable
+device tree boot, such as the ThinkPad X13s, whose firmware describes the machine in ACPI.
+
+An image gets one through `image.nix`'s `boardDtb` argument. It takes a directory holding
+`board.dtb`, a `SOURCE` note and `licenses/`, and the image installs them as
+`EFI/BOOT/board.dtb` and `EFI/BOOT/board-dtb/`. `nix/pkgs/boot/linux-dtb.nix` builds such a
+directory from a Linux kernel tarball, so no `.dts` file enters the PureDarwin tree:
+
+```nix
+dtbSc8280xpX13s = callPackage ../pkgs/boot/linux-dtb.nix {
+  linuxSrc = self.linux614Src;
+  dts = "qcom/sc8280xp-lenovo-thinkpad-x13s.dts";   # below arch/arm64/boot/dts
+  xz = pkgs.xz;
+};
+```
+
+`fixups` changes properties after the build, for example
+`{ node = "/gpu@57000000"; prop = "status"; value = "okay"; }`, and each change is listed in
+`SOURCE`. Then pass the package to the image, as the X13s image does in
+`nix/image-contents.nix`:
+
+```nix
+boardDtb = x13sDtb;
+```
+
+`nix build .#pd.x86_64.dtbSc8280xpX13s` builds the X13s's on its own, and
+`nix build .#pd.x86_64.dtbTegra210P2371_2180` the Jetson TX1's.
+
 The framebuffer handoff is a common source of trouble. On x86 with no serial port, a
 loader that sets `v_display` to a graphics mode disables the kernel's framebuffer text
 console, and you get no output at all. `disable_serial_output` needs `debug=0x8`. On
