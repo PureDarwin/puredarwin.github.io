@@ -28,7 +28,7 @@ kernel extensions, or kexts. Kexts are Darwin's drivers and kernel modules, and 
   with `PDDRMDri`, which provides `/dev/dri`. NVIDIA's own driver is loaded by
   `PDNVLoader`.
 * **Network.** `IONetworkingFamily`, `IO80211Family`, `IOVirtIONet`, `PDE1000`,
-  `PDRealtek8111`, `PDRalinkUSB`, and the FreeBSD drivers whose names start with
+  `PDRealtek8111`, `PDFBSDrun` (Ralink USB Wi-Fi), and the FreeBSD drivers whose names start with
   `PDFBSD`.
 * **Input, USB and audio.** `IOHIDFamily`, `ApplePS2Controller`, `IOUSBFamily`,
   `RavynXHCIPort`, `IOAudioFamily` and `RavynHDAudio`.
