@@ -65,7 +65,7 @@ driver was taken out of the tree until the origin of its code is confirmed.
 | Wi-Fi, Realtek RTL8192EU USB (FreeBSD `rtwn`) | yes, joins WPA2 networks with DHCP |
 | Wi-Fi, Ralink RT3572 USB | yes with the OpenBSD `run` driver. The FreeBSD `run` driver attaches and scans, joining is in progress |
 | USB Ethernet, CDC NCM and ECM (`PDUSBNCM`) | yes, including the ASIX AX88179A |
-| Network time (ntpd, sntp) | no, not on `main` yet |
+| Network time (ntpd, sntp) | yes: sntp steps the clock at boot, ntpd keeps it in step |
 | LAN78xx (Pi 3, older Darwin 20.5 tree) | partial |
 
 The FreeBSD drivers run on `fbsdkpi`, PureDarwin's driver compatibility layer, which is
