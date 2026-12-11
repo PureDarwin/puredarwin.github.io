@@ -81,7 +81,7 @@ Wi-Fi stack's tracing, see [Debugging](debugging.md#wi-fi).
 | AMD GPUs (amdgpu through drm-kmod) | yes on the RX 7800 XT and RX 7900 XTX, with `radeonsi` OpenGL. Polaris (RX 400 and 500) starts without the PSP, not yet confirmed on hardware |
 | Intel GPUs (i915 through drm-kmod) | partial. Gen9 and Gemini Lake work, newer generations vary |
 | NVIDIA GPUs (nouveau through drm-kmod) | yes on the Quadro 410, Quadro K620, GeForce 9500 GT and GeForce 7900 GS, with OpenGL |
-| NVIDIA GPUs (NVIDIA's 580 driver) | yes on Maxwell, Pascal and Volta cards, with `image-nvidia` |
+| NVIDIA GPUs (NVIDIA's 580 driver) | yes on a Quadro K620 (Maxwell) and a Tesla P100 (Pascal), with `image-nvidia`. GeForce cards need retesting, see [#241](https://github.com/PureDarwin/PureDarwin/issues/241) |
 | Firmware framebuffer | yes, the fallback on every machine |
 | virgl and Venus in VMs | yes |
 | Mesa llvmpipe | yes |
