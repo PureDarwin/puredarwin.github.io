@@ -30,7 +30,8 @@ See [Status](status.md) for the detail, and the
 ## After 2026.12
 
 Releases come every month from now on, with maintenance releases in between. The next
-monthly release is 2027.1, and 2026.12.1 to 2026.12.4 fix bugs in 2026.12 until then.
+monthly release is 2027.1, and until then maintenance releases (2026.12.1, 2026.12.2 and so
+on) fix bugs in 2026.12 as they are needed.
 [Releases](releases.md) explains the scheme.
 
 ### Planned for 2026.12.1
