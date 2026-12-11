@@ -15,8 +15,7 @@ every item here before `main` is fast-forwarded to it. Delete this file in the s
 - [ ] The date: drafted as December 13th. Set it to the actual release day (`_News.md` and the
       byline line in the post).
 - [ ] Line ~89: the Snapdragon X Elite status at publication.
-- [ ] A cover image. None is set yet (the draft suggested the desktop with icons, Finder and
-      Settings).
+- [ ] A cover image. Joe makes it from the release build, Kev adds Hexley in the bottom right.
 
 ## "How We Shipped PureDarwin 2026.12" (`src/news/How-We-Shipped-PureDarwin-2026-12.md`)
 
