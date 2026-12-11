@@ -2,6 +2,14 @@
 
 This category contains the latest news and an archive of old news.
 
+### [How We Shipped PureDarwin 2026.12](/news/How-We-Shipped-PureDarwin-2026-12.md)
+December 15, 2026 - "How the release was built, signed and tested, and why it had to be right."
+
+
+### [PureDarwin 2026.12: A Fresh Start](/news/PureDarwin-2026-12-A-Fresh-Start.md)
+December 13, 2026 - "Our first release in eight years, on Darwin 25.5."
+
+
 ### [The Road to 20.5.0](/news/The-Road-to-20-5-0.md)
 August 23, 2026 - "The first release in eight years, and the first graphical desktop since Xmas in 2007 - this time with no binary blobs."
 
