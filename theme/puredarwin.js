@@ -112,6 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["Handbook", root + "handbook/_Handbook.html"],
     ["News", root + "news/_News.html"],
     ["Get it", root + "index.html#get-it"],
+    ["Compatibility", "https://cdn.lab004.dev/compat/"],
     ["GitHub", "https://github.com/PureDarwin/PureDarwin"],
     ["Archive", root + "archive/_Archive.html"],
   ];

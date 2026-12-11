@@ -157,6 +157,12 @@ all. When an app fails:
 
 Xcode and other large Apple apps haven't been tested in this guide.
 
+### Which Apps Work
+
+The [compatibility site](https://cdn.lab004.dev/compat/) lists the apps we test automatically on each build, with
+their status, a screenshot and the log of every run, plus which macOS frameworks PureDarwin
+covers. Check it before you report an app, it may be known already.
+
 ### Reporting an App That Doesn't Work
 
 App compatibility problems go to
