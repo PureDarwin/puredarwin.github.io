@@ -15,8 +15,9 @@ You won't need any files from Apple. The build makes its own SDK, the set
 of headers programs are compiled against, from open source headers. See
 [The SDK](building/apple-sdk.md).
 
-A Mac can build some parts, such as the kernel and libSystem, but not disk images. Only
-Linux builds a whole system today.
+Linux is the build host we test every release on. Macs work too: a full image has been
+built on an Intel Mac Pro, and PureDarwin has been built on Apple silicon, but Mac builds
+aren't tested as regularly and may need fixes along the way.
 
 ## Build an Image
 

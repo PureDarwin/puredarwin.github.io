@@ -162,7 +162,8 @@ Every image records the files it installed in `/var/db/pd-install`, with their o
 modes and checksums. That list is what lets a future updater tell system files from your
 own. There's no updater yet. Moving to a new release means writing the new image.
 
-### Building on a Mac: Planned
+### Building on a Mac: In Progress
 
-A Mac can build the kernel and libSystem, but not images, kernel collections or the
-QEMU scripts. The aim is a Mac that can build the whole system.
+A full image has been built on an Intel Mac Pro, and PureDarwin has been built on Apple
+silicon. Neither is tested regularly the way Linux builds are, so a Mac build may need
+fixes along the way. The aim is a Mac that builds the whole system as reliably as Linux.
