@@ -1,7 +1,9 @@
 # Roadmap
 
-Where PureDarwin is going. The near goal is the next monthly release, and everything
-after that's grouped by theme with no dates.
+Where PureDarwin is going: what each upcoming release is planned to bring, what was
+moved out of 2026.12, and the longer-term work grouped by theme with no dates. Plans
+aren't promises: something ships in a release when it works, and otherwise it moves to
+the next one.
 
 ## PureDarwin 2026.12
 
@@ -13,7 +15,8 @@ It ships as fully installed disk images, not an installer.
 Where the targets stand:
 
 * x86_64 boots to the Argon desktop on real hardware, with AMD, Intel and NVIDIA GPU
-  drivers. It's the main release target.
+  drivers. It has the widest hardware support today. arm64 is a first-class target, not
+  a port, it simply has fewer machines brought up so far.
 * The Lenovo ThinkPad X13s (arm64) boots from USB with Wi-Fi and the Argon desktop.
 * arm64 boots to a shell in QEMU, and that image is part of the release.
 * The Orange Pi Zero 3 and Zero 4 have board support but haven't been tested on hardware
@@ -29,6 +32,23 @@ See [Status](status.md) for the detail, and the
 Releases come every month from now on, with maintenance releases in between. The next
 monthly release is 2027.1, and 2026.12.1 to 2026.12.4 fix bugs in 2026.12 until then.
 [Releases](releases.md) explains the scheme.
+
+### Planned for 2026.12.1
+
+* Hardware video decode.
+* Images for the Orange Pi Zero 3 and Zero 4.
+* Work that was in progress at the 2026.12 freeze and didn't make it, once it works:
+  see Moved Out of 2026.12 below.
+
+### Planned for 2027.1
+
+* Native ports of full browsers, Ladybird and Firefox. Until then, the built-in Web app
+  is enough to browse and to download Firefox or Chrome for macOS.
+
+### Moved Out of 2026.12
+
+[Filled in at release: the items that missed the freeze, such as video playback, the
+JavaScript JIT or XWayland, whichever didn't make it.]
 
 Work for every release happens on `main`, like everything else.
 
@@ -46,14 +66,15 @@ Next are the Ralink RT3572 on FreeBSD's driver, the RTL8811AU, and MediaTek's MT
 MT7922. The aim is one Wi-Fi stack for every adapter, so the older OpenBSD-based one can
 go.
 
-### Network Time: In Progress
+### Network Time: Done
 
-The system doesn't set its clock from the network yet. The plan is Apple's own `ntpd`
-and `sntp`.
+Done in 2026.12: at boot `sntp` sets the clock as soon as a server answers, and `ntpd`
+keeps it in step after that.
 
 ### GPUs on arm64 Boards: In Progress
 
-The Adreno 690 on the X13s drives the panel, and 3D on it is being brought up. The
+The Adreno 690 on the X13s drives the panel and runs OpenGL through freedreno and
+Vulkan through turnip. The
 Orange Pi Zero 3 has a Mali-G31 driver that is off by default, and the Zero 4 has a
 PowerVR driver.
 

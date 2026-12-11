@@ -277,7 +277,7 @@
       <h2 class="text-2xl">What works today</h2>
       <div class="mt-3 max-w-3xl space-y-3 leading-relaxed">
         <p>
-          <strong class="text-pd-ink">PCs (x86_64)</strong> are the main release target. PureDarwin boots from
+          <strong class="text-pd-ink">PCs (x86_64)</strong> have the widest hardware support today. PureDarwin boots from
           64-bit UEFI or a legacy BIOS to Argon, our desktop on the neuswc Wayland compositor. AMD cards run through
           amdgpu, tested on the RX 7800 XT and RX 7900 XTX. Intel graphics run through i915, where Gen9 and Gemini
           Lake work and newer generations vary. Older NVIDIA cards run through nouveau, and Maxwell, Pascal and Volta
@@ -298,6 +298,7 @@
           <strong class="text-pd-ink">Other arm64 boards</strong> are further behind. The Orange Pi Zero 3 and
           Zero 4 have board support, and their images are planned for 2026.12.1. The NVIDIA Jetson TX1 has booted to
           the desktop, and more boards are in bring-up.
+          The <a href="/handbook/roadmap.html" class="text-pd-blue hover:underline">roadmap</a> lists what is planned for each release.
         </p>
         <p>
           The desktop comes with Finder, Terminal, Settings, a text editor and a handful of other apps we wrote,
@@ -502,7 +503,7 @@ nix run .#vm</code></pre>
           <div class="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed">
             <p>A select few macOS apps run unmodified, Firefox and Chrome among them. Most don't yet.</p>
             <p>Graphical Mac apps rely on frameworks Apple has never published as source, such as AppKit and Metal, so we provide our own. Our AppKit started from Cocotron and we've extended it a lot. It runs the apps that come with PureDarwin. Many of macOS's frameworks are there, some only in part, so a larger app may start and then fail, or not start at all.</p>
-            <p>An app has to be built for the same CPU: an Intel app needs x86_64 PureDarwin, an Apple silicon app needs arm64, and a universal app runs on both. If one doesn't work, <a href="/handbook/user-guide/apps.html#reporting-an-app-that-doesnt-work" class="text-pd-blue hover:underline">report it</a> with the <code class="font-mono text-xs">app-compat</code> label.</p>
+            <p>An app has to be built for the same CPU: an Intel app needs x86_64 PureDarwin, an Apple silicon app needs arm64, and a universal app can be tried on either. The right architecture only gets an app through the door, though: whether it runs still depends on the frameworks it uses. If one doesn't work, <a href="/handbook/user-guide/apps.html#reporting-an-app-that-doesnt-work" class="text-pd-blue hover:underline">report it</a> with the <code class="font-mono text-xs">app-compat</code> label.</p>
             <p>Command-line Darwin software builds and runs. clang, cmake, meson and rustc run on PureDarwin itself, and Wine runs Windows programs on the desktop.</p>
           </div>
         </details>
