@@ -38,6 +38,8 @@ on) fix bugs in 2026.12 as they are needed.
 
 * Hardware video decode.
 * Images for the Orange Pi Zero 3 and Zero 4.
+* The MacroSilicon MS9133 USB display adapter on arm64, for boards with no display of
+  their own.
 * Faster window resizing on older machines. On an Ivy Bridge laptop with HD 4000
   graphics, resizing a window is sluggish.
 * Work that was in progress at the 2026.12 freeze and didn't make it, once it works:
@@ -45,6 +47,8 @@ on) fix bugs in 2026.12 as they are needed.
 
 ### Planned for 2027.1
 
+* Fingerprint login on real hardware. It's off by default in 2026.12: it worked in virtual
+  machines, but on a Dell laptop the ControlVault reader never answered.
 * Native ports of full browsers, Ladybird and Firefox. Until then, the built-in Web app
   is enough to browse and to download Firefox or Chrome for macOS.
 
@@ -85,7 +89,9 @@ PowerVR driver.
 
 The FreeBSD network drivers build for arm64, and the Intel e1000 driver gets a network
 address on the arm64 virtual machine. The aim is the same drivers on the arm64 boards,
-then on riscv64.
+then on riscv64. What's left is the USB part of the shared driver layer, which was never
+ported to arm64, so USB Wi-Fi adapters such as the Realtek ones work on x86_64 only for now.
+USB Ethernet is not affected: PureDarwin's own USB network driver works on both.
 
 ### Multiple Displays: In Progress
 
