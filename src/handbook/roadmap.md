@@ -40,6 +40,8 @@ on) fix bugs in 2026.12 as they are needed.
 * Images for the Orange Pi Zero 3 and Zero 4.
 * The MacroSilicon MS9133 USB display adapter on arm64, for boards with no display of
   their own.
+* Shutdown and restart messages on screen. Once the desktop has started, the screen keeps
+  its last frame during shutdown instead of handing the display back to the text console.
 * Faster window resizing on older machines. On an Ivy Bridge laptop with HD 4000
   graphics, resizing a window is sluggish.
 * Work that was in progress at the 2026.12 freeze and didn't make it, once it works:
