@@ -113,6 +113,10 @@ yet, here is where it stops" counted as a good report.
 
 ## AI-Assisted, With Someone Accountable
 
+By AI-assisted I don't mean vibe-coded. None of PureDarwin was written on vibes: I still
+review everything by hand, nothing lands that someone didn't design, read and test, and the
+tooling can't push anything at all. Every push is mine.
+
 We use AI assistance a lot more than we used to. On December 9th I said 60/40, meaning 60% by
 hand and 40% AI-assisted, counting the commits up to then that involved AI in some way, and that
 number overstates the AI share. None of those
