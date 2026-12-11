@@ -99,6 +99,12 @@ App compatibility testing is x86_64 only for now, so an arm64 Mac app hasn't bee
 same checks. [Results summary.] The x86_64 app results are public on the
 [compatibility site](https://cdn.lab004.dev/compat/), and it updates after every test run.
 
+**A $40 bet that paid off.** In November, operz offered $40 to move DTrace up the list. I'd put it
+near the bottom, since I'd never really needed it. Two days before release, apps launched from the
+Dock opened no window on real hardware. After an hour of chasing the GPU drivers, one DTrace script
+found the cause in under a minute: every app the Dock started inherited hundreds of its open files
+and hit the limit before drawing anything. Thanks, operz. You were right.
+
 ## What Didn't Make the Cut
 
 The release had a date, and that date did its job: it stopped the scope from growing forever.
