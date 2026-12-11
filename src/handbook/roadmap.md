@@ -38,6 +38,8 @@ on) fix bugs in 2026.12 as they are needed.
 
 * Hardware video decode.
 * Images for the Orange Pi Zero 3 and Zero 4.
+* Faster window resizing on older machines. On an Ivy Bridge laptop with HD 4000
+  graphics, resizing a window is sluggish.
 * Work that was in progress at the 2026.12 freeze and didn't make it, once it works:
   see Moved Out of 2026.12 below.
 
