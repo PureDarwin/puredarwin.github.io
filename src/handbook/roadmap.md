@@ -49,6 +49,9 @@ on) fix bugs in 2026.12 as they are needed.
 
 ### Planned for 2027.1
 
+* Keyboards that report each key on several USB interfaces typing it twice, and the empty
+  menu bar on the Pentium Silver J5005. Either may land in a 2026.12 maintenance release
+  first.
 * Fingerprint login on real hardware. It's off by default in 2026.12: it worked in virtual
   machines, but on a Dell laptop the ControlVault reader never answered.
 * Native ports of full browsers, Ladybird and Firefox. Until then, the built-in Web app
