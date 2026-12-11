@@ -51,7 +51,7 @@ Terminal runs your login shell, `zsh`. Its shortcuts:
 
 Logs shows the system's logs in one window, and adds new lines as they arrive. The
 sidebar lists the kernel buffer, each file in `/var/log`, and crash reports. Warnings and
-errors are highlighted. It's the easiest way to see what a service is doing; see
+errors are highlighted. It's the easiest way to see what a service is doing. See
 [Troubleshooting](troubleshooting.md).
 
 ## Installing Apps
