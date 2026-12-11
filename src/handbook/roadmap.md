@@ -59,8 +59,13 @@ on) fix bugs in 2026.12 as they are needed.
 
 ### Moved Out of 2026.12
 
-[Filled in at release: the items that missed the freeze, such as video playback, the
-JavaScript JIT or XWayland, whichever didn't make it.]
+These were in progress at the 2026.12 freeze and come in later releases, in this order:
+
+* Video in Web, decoded on the CPU through GStreamer and FFmpeg. It builds, but hasn't
+  run on PureDarwin yet. It comes first, and hardware decode follows it.
+* XWayland, to run X11 programs on the Wayland desktop. Most of it worked in test builds,
+  and what's left is putting it on the images. It's planned for a maintenance release.
+* The JavaScript JIT in Web. It should make pages faster, which still has to be measured.
 
 Work for every release happens on `main`, like everything else.
 
