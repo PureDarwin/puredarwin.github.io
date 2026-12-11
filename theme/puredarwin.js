@@ -228,3 +228,85 @@ document.addEventListener("DOMContentLoaded", () => {
   home.textContent = title.textContent;
   title.replaceWith(home);
 });
+
+// Image galleries: a <div class="pd-gallery"> holding <img> elements becomes one image at a time with left
+// and right buttons, the arrow keys while it has focus, and swiping on touch screens. The caption is the
+// image's data-caption, or its alt text. Without this script the images simply show one under another.
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".pd-gallery").forEach((gallery) => {
+    const images = Array.from(gallery.querySelectorAll("img"));
+
+    if (images.length < 2) {
+      return;
+    }
+
+    const stage = document.createElement("div");
+    const prev = document.createElement("button");
+    const next = document.createElement("button");
+    const caption = document.createElement("p");
+    const counter = document.createElement("span");
+    let current = 0;
+
+    stage.className = "pd-gallery-stage";
+    prev.className = "pd-gallery-prev";
+    next.className = "pd-gallery-next";
+    prev.type = next.type = "button";
+    prev.setAttribute("aria-label", "Previous image");
+    next.setAttribute("aria-label", "Next image");
+    prev.textContent = "‹";
+    next.textContent = "›";
+    caption.className = "pd-gallery-caption";
+    counter.className = "pd-gallery-counter";
+    caption.setAttribute("aria-live", "polite");
+
+    images.forEach((image) => stage.appendChild(image));
+    stage.append(prev, next);
+    gallery.replaceChildren(stage, caption);
+    gallery.classList.add("pd-gallery-ready");
+    gallery.tabIndex = 0;
+    gallery.setAttribute("role", "region");
+    gallery.setAttribute("aria-roledescription", "gallery");
+
+    const show = (index) => {
+      current = (index + images.length) % images.length;
+      images.forEach((image, i) => {
+        image.hidden = i !== current;
+      });
+      const text = images[current].dataset.caption || images[current].alt || "";
+
+      counter.textContent = `${current + 1} / ${images.length}`;
+      caption.replaceChildren(counter, document.createTextNode(text ? `  ${text}` : ""));
+    };
+
+    prev.addEventListener("click", () => show(current - 1));
+    next.addEventListener("click", () => show(current + 1));
+    gallery.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        show(current - 1);
+        event.preventDefault();
+      } else if (event.key === "ArrowRight") {
+        show(current + 1);
+        event.preventDefault();
+      }
+    });
+
+    let touchX = null;
+
+    stage.addEventListener("touchstart", (event) => {
+      touchX = event.touches[0].clientX;
+    }, { passive: true });
+    stage.addEventListener("touchend", (event) => {
+      if (touchX === null) {
+        return;
+      }
+      const dx = event.changedTouches[0].clientX - touchX;
+
+      touchX = null;
+      if (Math.abs(dx) > 40) {
+        show(current + (dx < 0 ? 1 : -1));
+      }
+    });
+
+    show(0);
+  });
+});

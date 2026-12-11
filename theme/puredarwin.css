@@ -572,3 +572,82 @@ a.menu-title:focus-visible {
     display: none;
   }
 }
+
+/* Image galleries, see puredarwin.js. Without the script the images stack, with it one shows at a time */
+.pd-gallery {
+  margin: 1.5em 0;
+}
+
+.pd-gallery img {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto 1em;
+}
+
+.pd-gallery-ready {
+  outline: none;
+}
+
+.pd-gallery-ready:focus-visible .pd-gallery-stage {
+  box-shadow: 0 0 0 2px var(--pd-link);
+}
+
+.pd-gallery-stage {
+  position: relative;
+  border: 1px solid var(--pd-border);
+  border-radius: 8px;
+  background: var(--pd-canvas);
+  overflow: hidden;
+}
+
+.pd-gallery-ready img {
+  margin: 0 auto;
+}
+
+/* the display rule above would otherwise override the hidden attribute */
+.pd-gallery-ready img[hidden] {
+  display: none;
+}
+
+.pd-gallery-prev,
+.pd-gallery-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5em;
+  height: 2.5em;
+  border: 1px solid var(--pd-border);
+  border-radius: 50%;
+  background: var(--pd-surface);
+  color: var(--pd-heading);
+  font-size: 1.2em;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.85;
+  box-shadow: var(--pd-shadow);
+}
+
+.pd-gallery-prev:hover,
+.pd-gallery-next:hover {
+  opacity: 1;
+  color: var(--pd-link);
+}
+
+.pd-gallery-prev {
+  left: 0.6em;
+}
+
+.pd-gallery-next {
+  right: 0.6em;
+}
+
+.pd-gallery-caption {
+  margin: 0.5em 0 0;
+  color: var(--pd-muted);
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.pd-gallery-counter {
+  font-variant-numeric: tabular-nums;
+}
