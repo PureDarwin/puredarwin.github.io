@@ -11,7 +11,7 @@ under this scheme is **PureDarwin 2026.12**.
 | Kind | Example | What it is |
 | --- | --- | --- |
 | Monthly release | `2026.12`, `2027.1` | A new release, built from `main` |
-| Maintenance release | `2026.12.1`, `2026.12.2`, ... | Fixes on top of a monthly release |
+| Maintenance release | `2026.12.1`, `2026.12.2`, ... | Mostly fixes on top of a monthly release |
 | Emergency release | `2026.12.N` | A maintenance release made out of turn, for a critical fix |
 | Unstable | no number | Whatever `main` is today, built by Hydra |
 
@@ -82,8 +82,8 @@ and the sources tarball are built.
 
 Between monthly releases come maintenance releases, usually every 1 to 2 weeks, when there
 are fixes to ship. They are numbered in order, 2026.12.1, then 2026.12.2 and so on, and
-there is no set number of them. They carry fixes for bugs found in the monthly release,
-and they don't carry new features.
+there is no set number of them. They are mostly fixes for bugs found in the monthly release,
+and sometimes carry small features, such as work that just missed the monthly release.
 
 ### Emergency Releases
 
