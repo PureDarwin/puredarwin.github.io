@@ -2,6 +2,7 @@
 
 December 13, 2026 - [Vali](https://github.com/Vali0004)
 
+![PureDarwin 2026.12 on a ThinkPad X13s running SuperTuxKart, with an Intel ThinkCentre on an ultrawide monitor behind it](/img/news/2026/news-cover-2026-12-fresh-start.jpg)
 
 In August, [The Road to 20.5.0](/news/The-Road-to-20-5-0.md) described a system getting
 ready for its first release in eight years. A lot has changed since then, starting with
