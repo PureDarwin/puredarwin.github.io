@@ -190,14 +190,17 @@ Microsoft and a loader signed with the PureDarwin key, which you enroll once. It
 locally for now, until the build server has a signing service. Besides ext4, the root can
 be HFS+ or APFS, with `image-hfs` and `image-apfs`.
 
-Downloads now come from Hydra, the build server. Every push to `main` gets built, and a
-while later Hydra publishes the new images, each with Hydra's own checksum. So the
-download is always the latest build of its release job, never far behind the tree.
+There are now two ways to get images. Releases are signed and published on GitHub, heavily
+compressed, with a signed `SHA256SUMS`. Unstable builds come from Hydra, the build server:
+every push to `main` gets built, and a while later Hydra publishes the new images, each with
+Hydra's own checksum. Those are always close to the tree, but they aren't signed or put through
+the full release testing.
 
 ### Boards
 
 The NVIDIA Jetson TX1 has booted to the desktop, and its GPU work continues. The Orange
-Pi Zero 3 and Zero 4 have board support but haven't been tested on hardware yet. The
+Pi Zero 4 has booted to a desktop on hardware, and the Zero 3 runs OpenGL on hardware, though
+a desktop hasn't been tested on it yet. The
 Google Pixel 3a is in bring-up. The Snapdragon 410 (MSM8916) USB stick has working
 Wi-Fi, among other things. riscv64 builds and is being brought up in QEMU.
 
