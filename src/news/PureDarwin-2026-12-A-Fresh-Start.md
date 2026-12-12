@@ -2,13 +2,14 @@
 
 December 13, 2026 - [Vali](https://github.com/Vali0004)
 
-![PureDarwin 2026.12 on a ThinkPad X13s running SuperTuxKart, with an Intel ThinkCentre on an ultrawide monitor behind it](/img/news/2026/news-cover-2026-12-fresh-start.jpg)
+![PureDarwin 2026.12 on a ThinkPad X13s running SuperTuxKart, with an Intel ThinkCentre on an
+ultrawide monitor behind it](/img/news/2026/news-cover-2026-12-fresh-start.jpg)
 
-In August, [The Road to 20.5.0](/news/The-Road-to-20-5-0.md) described a system getting
-ready for its first release in eight years. A lot has changed since then, starting with
-the version number. PureDarwin's kernel is now based on Apple's current XNU release, and
-the system reports itself as Darwin 25.5, the kernel behind macOS 26.5. This post covers how we got here, who helped,
-and what comes next.
+In August, [The Road to 20.5.0](/news/The-Road-to-20-5-0.md) described a system getting ready for
+its first release in eight years. A lot has changed since then, starting with the version number.
+PureDarwin's kernel is now based on Apple's current XNU release, and the system reports itself as
+Darwin 25.5, the kernel behind macOS 26.5. This post covers how we got here, who helped, and what
+comes next.
 
 ## What Happened to 20.5
 
@@ -168,12 +169,11 @@ Brackish is written in Zig, replaces launchd and
 does a lot of things differently. We ended up working together, and each
 runtime has improved the other.
 
-Each project takes its own approach. pdlinux is closer to Waydroid: the whole system,
-launchd and all, runs on the host's kernel, the way Waydroid runs a whole Android
-system. Brackish is closer to Wine. Darling handles it differently again, by running
-XNU's code in userspace instead of in the kernel. None of them work like xnulinux, which
-bolts XNU onto Linux. In my opinion that isn't really running a Mac system on Linux, it's attaching one
-kernel to another.
+Each project takes its own approach. pdlinux is closer to Waydroid: the whole system, launchd and
+all, runs on the host's kernel, the way Waydroid runs a whole Android system. Brackish is closer to
+Wine. Darling handles it differently again, by running XNU's code in userspace instead of in the
+kernel. None of them work like xnulinux, which bolts XNU onto Linux. In my opinion that isn't really
+running a Mac system on Linux, it's attaching one kernel to another.
 
 ### Running Darwin Software
 
@@ -201,9 +201,9 @@ Pi Zero 3 and Zero 4 have board support but haven't been tested on hardware yet.
 Google Pixel 3a is in bring-up. The Snapdragon 410 (MSM8916) USB stick has working
 Wi-Fi, among other things. riscv64 builds and is being brought up in QEMU.
 
-The Lenovo ThinkPad X13s now has its own port, maintained by Joseph Diragi, with Wi-Fi
-working and GPU acceleration on its Adreno 690: OpenGL through freedreno and Vulkan through
-turnip. The driver grew out of the MSM8916 one, and Snapdragon X Elite machines are next. [Check the X Elite status at
+The Lenovo ThinkPad X13s now has its own port, maintained by Joseph Diragi, with Wi-Fi working and
+GPU acceleration on its Adreno 690: OpenGL through freedreno and Vulkan through turnip. The driver
+grew out of the MSM8916 one, and Snapdragon X Elite machines are next. [Check the X Elite status at
 publication.] The Qualcomm QCM2290 is the newest port and boots to a serial shell.
 
 ## What's Next
@@ -231,10 +231,10 @@ to answer.]
 
 ## How to Help
 
-Grab an image and boot it. On a Linux machine with Nix, `nix build .#image-wayland`
-builds the desktop, and `nix run .#kvm` boots it with KVM, which is much faster than
-plain emulation. [Getting Started](/handbook/getting-started.md) has the full version. If it doesn't boot on your hardware, that's worth a bug report.
-Real machines are where the interesting problems still live.
+Grab an image and boot it. On a Linux machine with Nix, `nix build .#image-wayland` builds the
+desktop, and `nix run .#kvm` boots it with KVM, which is much faster than plain emulation. [Getting
+Started](/handbook/getting-started.md) has the full version. If it doesn't boot on your hardware,
+that's worth a bug report. Real machines are where the interesting problems still live.
 
 If your skills aren't in kernels, that's fine. Packaging is still the most useful thing a
 new contributor can do, and [Contributing](/handbook/contributing.md) explains where to
