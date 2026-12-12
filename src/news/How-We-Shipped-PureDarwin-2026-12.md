@@ -29,8 +29,8 @@ enough to check at a glance. Two examples:
   gap of silence. Three periods of slack fixed it for every app, not just the browser.
 
 Bigger work, like video playback in the browser and JavaScriptCore's JIT, stayed on branches.
-If it genuinely works in time, it ships. If not, it goes into 2026.12.1, and that's fine.
-[Update with what made it in.]
+If it genuinely worked in time, it would ship. Neither was ready, so both are still on their
+branches, and that's fine.
 
 ## Built Where Nobody Could See It
 
@@ -113,7 +113,21 @@ and hit the limit before drawing anything. Thanks, operz. You were right.
 
 The release had a date, and that date did its job: it stopped the scope from growing forever.
 What it didn't do was decide whether unfinished work went in. Features that weren't done by the
-freeze moved to 2026.12.1 instead of being rushed to make it. [List what moved.]
+freeze moved to a later release instead of being rushed to make it: video in the browser, the
+JavaScript JIT, audio on AMD machines and fullscreen for apps among them. The
+[tracker](https://puredarwin.org/tracker) has the full list.
+
+The other half of that rule showed up two days before release. Testing Firefox on a laptop booted
+from a USB stick, the whole desktop froze for up to a second at a time, mouse included, while
+Firefox set up its profile. One app writing small files was stalling every other app on the same
+disk, because the ext4 driver held its filesystem lock for the whole time a journal commit took to
+reach the disk. That isn't a feature that can wait for the next release. A system that freezes when
+one app is busy isn't releasable, so the release waited for the fix. The journal now commits on
+its own thread, file lookups don't wait on writers at all, and on the same stick the worst stall
+went from a third of a second to under a millisecond. The fix came with a crash test that throws
+away and reorders unflushed disk writes at random, which the old code failed up to one time in
+eight and the new code passes every time. A late showstopper isn't scope creep. It changes what
+counts as releasable.
 
 That's a rule I'll keep: a release has a deadline, the work inside it doesn't. When a date
 matters more than the result, people and tools alike start cutting corners, with stubs that
@@ -145,7 +159,7 @@ Historically, my commits have been somewhere between entirely by hand and about 
 infrastructure, docs and some new components, such as pdkey's firmware and the built-in browser,
 were largely AI-written under
 my design, review and testing. For those recent commits I can only give a rough ballpark, not a
-figure I'd stand behind, so I won't pretend otherwise.
+figure I'd stand behind.
 
 Most of the growth is in the work around the system rather than in its core: builds, test runs,
 porting chores, release tooling and docs. Those are the repetitive parts, and handing them off is
@@ -216,5 +230,6 @@ you're busy and have a life. You've been a huge help, and I don't think this rel
 happened without
 you and your help.
 
-2026.12.1 is next. Hardware video decode is planned as its headline, and native Ladybird and
-Firefox ports are planned for 2027.1. Like everything else here, they ship when they work.
+2026.12.1 is next, with fixes for what 2026.12 left open, and 2027.1 is set to be the usability
+and accessibility release, along with native Ladybird and Firefox ports. Like everything else here,
+they ship when they work.
