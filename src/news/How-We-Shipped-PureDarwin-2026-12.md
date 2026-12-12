@@ -230,6 +230,6 @@ you're busy and have a life. You've been a huge help, and I don't think this rel
 happened without
 you and your help.
 
-2026.12.1 is next, with fixes for what 2026.12 left open, and 2027.1 is set to be the usability
-and accessibility release, along with native Ladybird and Firefox ports. Like everything else here,
+2026.12.1 is next, with fixes for what 2026.12 left open, and 2027.1 is likely to be the
+usability and accessibility release, along with native Ladybird and Firefox ports. Like everything else here,
 they ship when they work.
