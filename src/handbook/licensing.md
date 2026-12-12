@@ -6,8 +6,9 @@ LLVM and other projects, plus the code we've written ourselves. That's normal fo
 system built this way, but it means there's no one answer to "what licence is PureDarwin
 under", and anyone who packages or shares it needs the detail.
 
-This page is a guide and isn't legal advice. The licence of a file is the one stated in that
-file, in its SPDX line and copyright notice. `NOTICE` in the repository describes the whole tree, and nothing on this page changes the licence of any file.
+This page is a guide and isn't legal advice. The licence of a file is the one stated in that file,
+in its SPDX line and copyright notice. `NOTICE` in the repository describes the whole tree, and
+nothing on this page changes the licence of any file.
 
 ## PureDarwin's Own Code
 
@@ -70,8 +71,9 @@ Some source Apple has published carries no usable licence. The pattern is a repo
 where only some files have a licence header and there's no licence for the repository
 as a whole. The files without a header then have no licence at all.
 
-CommonCrypto is one example. Nearly all of Apple's published CommonCrypto carries the
-APSL, but a few files had no licence. We rewrote those from their public interfaces. Apple's libDER had the same gap, so we wrote our own libDER.
+CommonCrypto is one example. Nearly all of Apple's published CommonCrypto carries the APSL, but a
+few files had no licence. We rewrote those from their public interfaces. Apple's libDER had the same
+gap, so we wrote our own libDER.
 
 Check licences file by file before you build a port around an Apple component. Finding
 out late is expensive, because by then somebody has read the code.
@@ -92,5 +94,6 @@ for forks is in [Contributing](contributing.md#forks-and-credit).
 ## Contributing Code
 
 What the project can accept, and the rules for writing drivers from datasheets, are in
-[Contributing](contributing.md#provenance) and in `CONTRIBUTING.md`. Every contribution has to be yours to give under a compatible licence, and code whose licence is
-unknown can't be accepted or even looked at.
+[Contributing](contributing.md#provenance) and in `CONTRIBUTING.md`. Every contribution has to be
+yours to give under a compatible licence, and code whose licence is unknown can't be accepted or
+even looked at.

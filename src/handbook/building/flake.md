@@ -1,7 +1,7 @@
 # The Nix Flake
 
-`flake.nix` is where every build starts. It's large and written by hand, so this page is a map and the file itself is the
-reference.
+`flake.nix` is where every build starts. It's large and written by hand, so this page is a map and
+the file itself is the reference.
 
 ## Inputs
 
@@ -64,5 +64,6 @@ and `.#arm64-uboot` are the common ones. See [Running in QEMU](../images/running
 
 ## The Development Shell
 
-`nix develop` gives you the cross compiler, the linker, `migcom` and `unifdef`, and
-points CMake at the toolchain file. It's for working on one component at a time and doesn't build a whole system. See [The CMake Tree](cmake.md).
+`nix develop` gives you the cross compiler, the linker, `migcom` and `unifdef`, and points CMake at
+the toolchain file. It's for working on one component at a time and doesn't build a whole system.
+See [The CMake Tree](cmake.md).

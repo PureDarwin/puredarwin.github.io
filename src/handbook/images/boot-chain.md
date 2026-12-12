@@ -87,9 +87,9 @@ loaded. See [Kernel Collections](kernel-collections.md).
 
 ## 4. launchd
 
-The kernel runs launchd as PID 1. Our launchd and XPC live in `src/Libraries/XPC`. Apple's last open source launchd was the one from Mac OS X 10.9,
-far behind the Darwin version PureDarwin targets, so this is our own
-implementation.
+The kernel runs launchd as PID 1. Our launchd and XPC live in `src/Libraries/XPC`. Apple's last open
+source launchd was the one from Mac OS X 10.9, far behind the Darwin version PureDarwin targets, so
+this is our own implementation.
 
 launchd starts the jobs in `/System/Library/LaunchDaemons`. On a standard image these
 include:

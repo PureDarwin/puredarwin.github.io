@@ -20,18 +20,19 @@ page).
 
 ## The First PureDarwin
 
-PureDarwin started out on Darwin 9 sources (see
-[PureDarwin Core](../archive/developers/PureDarwin%20Core.md)), with
+PureDarwin started out on Darwin 9 sources (see [PureDarwin
+Core](../archive/developers/PureDarwin%20Core.md)), with
 [DarwinBuild](../archive/developers/Using%20DarwinBuild/DarwinBuild.md) and
-[MacPorts](../archive/developers/Using%20MacPorts/Using-MacPorts.md) as its main tools. In December 2008 we released PureDarwin Xmas, a developer preview that ran as a
-virtual machine, and it got a warm welcome
+[MacPorts](../archive/developers/Using%20MacPorts/Using-MacPorts.md) as its main tools. In December
+2008 we released PureDarwin Xmas, a developer preview that ran as a virtual machine, and it got a
+warm welcome
 ([news](../archive/news/PureDarwin%20Xmas%20Developer%20Preview%20receives%20warm%20welcome.md)).
-[PureDarwin Nano](../archive/users/PureDarwin-Nano.md), a minimal Darwin 9 system that
-boots to a shell, followed in December
-2009 ([news](../archive/news/PureDarwin%20Nano%2020091226%20available%20for%20download.md)).
-Along the way contributors such as Rafirafi replaced the remaining closed binaries of
-Darwin 9 with open ones, including a new
-[generic platform expert](../archive/news/Generic%20platform%20kext%20for%20PureDarwin.md)
+[PureDarwin Nano](../archive/users/PureDarwin-Nano.md), a minimal Darwin 9 system that boots to a
+shell, followed in December 2009
+([news](../archive/news/PureDarwin%20Nano%2020091226%20available%20for%20download.md)). Along the
+way contributors such as Rafirafi replaced the remaining closed binaries of Darwin 9 with open ones,
+including a new [generic platform
+expert](../archive/news/Generic%20platform%20kext%20for%20PureDarwin.md)
 ([news](../archive/news/New%20PureDarwin%201.3%20beta%20release.md)).
 
 All of that work is kept in the [Archive](../archive/_Archive.md), along with the

@@ -19,13 +19,14 @@ On x86_64 without a serial port, watch for one problem described in
 [Boot Chain](images/boot-chain.md). If the loader hands the kernel a screen in graphics
 mode, the kernel's text console turns itself off and you see nothing.
 
-For very early boot, or when the console is dead, the kernel can draw progress bars
-straight onto the screen. There's also a tracer that writes into a ring buffer in memory, and it keeps working later in boot than the early serial output does.
+For very early boot, or when the console is dead, the kernel can draw progress bars straight onto
+the screen. There's also a tracer that writes into a ring buffer in memory, and it keeps working
+later in boot than the early serial output does.
 
-Early logging can mislead you both ways. In early userspace, meaning launchd and the
-first daemons, the logging helpers hold output in a buffer. A message that never appears may have come from code that ran fine, and writing straight to the console with
-`write(2)` avoids the buffer. In kernel code, `IOLog` and `kprintf` don't reach the same
-places at the same times.
+Early logging can mislead you both ways. In early userspace, meaning launchd and the first daemons,
+the logging helpers hold output in a buffer. A message that never appears may have come from code
+that ran fine, and writing straight to the console with `write(2)` avoids the buffer. In kernel
+code, `IOLog` and `kprintf` don't reach the same places at the same times.
 
 ## Useful Boot Arguments
 
@@ -55,8 +56,9 @@ places at the same times.
 | `drm_debug=0x6 fbsdkpi_debug=1` | GPU driver and driver-layer logging |
 | `gen9_debug=1`, `ahci_debug=1`, `vgpu_debug=1` | Logging for one subsystem |
 
-Boot arguments live in `\EFI\BOOT\boot-args.txt` on the EFI partition, and you can change them without rebuilding the image. If you edit the file with `mtools`, keep its long
-file name, or the loader falls back to its defaults.
+Boot arguments live in `\EFI\BOOT\boot-args.txt` on the EFI partition, and you can change them
+without rebuilding the image. If you edit the file with `mtools`, keep its long file name, or the
+loader falls back to its defaults.
 
 Verbose logging over a slow serial line slows the whole system down. A boot that seems
 to hang with every log turned on may just be waiting for the serial port.
@@ -228,8 +230,7 @@ collection. `kc-tools` cuts a `<dict>` short after an XML comment, and the kext 
 
 ## When It Is the Filesystem
 
-ext4 is our own code, and it has caused a long list of bugs that looked like
-something else: launchd races, files going back to an old version after a reboot, and
-what looked like memory damage. If a failure looks like damage and you can't pin it
-down, boot `image-hfs`. It's the same system on Apple's HFS+ driver, so if the problem goes away, you've your
-answer.
+ext4 is our own code, and it has caused a long list of bugs that looked like something else: launchd
+races, files going back to an old version after a reboot, and what looked like memory damage. If a
+failure looks like damage and you can't pin it down, boot `image-hfs`. It's the same system on
+Apple's HFS+ driver, so if the problem goes away, you have your answer.

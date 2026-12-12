@@ -39,8 +39,9 @@ Secure Boot no lookups on other disks, no network fallback and no single-user ke
 * A Secure Boot image: the `puredarwin-sb` download, or one you build yourself with
   `nix build .#image-sb` and your own key (see `nix/secureboot/no-key/README`). An image you
   build with your own key needs your certificate enrolled, not the PureDarwin one.
-* Firmware that trusts Microsoft's third-party UEFI CA. Most PCs do by default, but some laptops ship with it turned off. The setting is usually called "Allow Microsoft 3rd
-  Party UEFI CA" or similar, under the Secure Boot menu. Turn it on.
+* Firmware that trusts Microsoft's third-party UEFI CA. Most PCs do by default, but some laptops
+  ship with it turned off. The setting is usually called "Allow Microsoft 3rd Party UEFI CA" or
+  similar, under the Secure Boot menu. Turn it on.
 * A USB keyboard or the built-in keyboard. MokManager runs before any PureDarwin driver.
 
 ## Enroll the PureDarwin Certificate
@@ -50,8 +51,8 @@ across new images.
 
 1. Write the Secure Boot image to a USB stick, and run `sync` before you unplug it.
 2. Boot from the stick with Secure Boot on.
-3. The shim reports that it can't verify the loader, usually as
-   `Verification failed: (0x1A) Security Violation`. That's expected on the first boot. Press Enter and MokManager opens.
+3. The shim reports that it can't verify the loader, usually as `Verification failed: (0x1A)
+   Security Violation`. That's expected on the first boot. Press Enter and MokManager opens.
 4. Choose **Enroll key from disk**.
 5. Pick the stick's EFI partition, then `EFI`, then `BOOT`, then `PUREDARWIN.cer`.
 6. Choose **Continue**, then **Yes** to enroll it.

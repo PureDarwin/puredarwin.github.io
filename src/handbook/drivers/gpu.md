@@ -69,8 +69,9 @@ begin with one of these two-digit prefixes:
 `01`, `04`, `0a`, `0c`, `0d`, `0f`, `16`, `19`, `1a`, `22`, `31`, `3e`, `45`, `46`, `4c`,
 `4e`, `59`, `5a`, `7d`, `87`, `8a`, `9a`, `9b`, `a7`, `b6`.
 
-A matching prefix isn't enough, because not every ID under a prefix is listed. For an exact answer, search the file for your device ID. Find your device ID with
-`ioreg -r -c IOPCIDevice`, then build the match string device first, vendor second:
+A matching prefix isn't enough, because not every ID under a prefix is listed. For an exact answer,
+search the file for your device ID. Find your device ID with `ioreg -r -c IOPCIDevice`, then build
+the match string device first, vendor second:
 
 ```
 grep -i 0x9a498086 src/Kernel/Extensions/PDDRMi915/Info.plist

@@ -5,7 +5,8 @@ project's harder problems have been found.
 
 ## Writing an Image
 
-Build an image, copy it out of the Nix store and write it to a disk. Check the device name twice, because `dd` to the wrong device wipes it.
+Build an image, copy it out of the Nix store and write it to a disk. Check the device name twice,
+because `dd` to the wrong device wipes it.
 
 ```
 nix build .#image-wayland
@@ -82,9 +83,9 @@ If you change it and the guest stops booting, suspect the CPU model before your 
 
 ## Known Machine-Specific Issues
 
-**AMD Ryzen PFM64 window.** Boot-time PCI reallocation used to shrink the window that
-holds the EFI framebuffer, and the display disappeared. Old notes may mention `pci=0x4000000` as a workaround, but it's fixed now and the boot
-argument isn't needed.
+**AMD Ryzen PFM64 window.** Boot-time PCI reallocation used to shrink the window that holds the EFI
+framebuffer, and the display disappeared. Old notes may mention `pci=0x4000000` as a workaround, but
+it's fixed now and the boot argument isn't needed.
 
 **Devices behind a closed PCI bridge window.** If firmware leaves a bridge window closed,
 a device behind it reads back all `0xff` over MMIO. This is what made an RTL8168 look

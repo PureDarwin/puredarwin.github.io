@@ -123,14 +123,14 @@ The other targets work the same way, see the table under
 [What a Release Contains](#what-a-release-contains). The file lands in `result/`, named like a
 release file, with the commit it was built from.
 
-Unstable builds are not signed. Pull requests are reviewed before they're merged, but an
-unstable build doesn't go through what a full release does: the automated tests, and
-fuzzing of the security-sensitive paths. A release signature means the maintainer ran all
-of that and stands behind the release. So there's no `SHA256SUMS.sig` and no signed Secure Boot image for them,
-and `allowed_signers` never vouches for one. If a file claims to be a signed release, check
-it as [How Releases Are Signed](#how-releases-are-signed) describes. Hydra's binary cache
-still signs what it serves with its own key, `hydra.lab004.dev-1`, so Nix checks that a
-download came from Hydra, but that says where it came from, not that anyone reviewed it.
+Unstable builds are not signed. Pull requests are reviewed before they're merged, but an unstable
+build doesn't go through what a full release does: the automated tests, and fuzzing of the
+security-sensitive paths. A release signature means the maintainer ran all of that and stands behind
+the release. So there's no `SHA256SUMS.sig` and no signed Secure Boot image for them, and
+`allowed_signers` never vouches for one. If a file claims to be a signed release, check it as [How
+Releases Are Signed](#how-releases-are-signed) describes. Hydra's binary cache still signs what it
+serves with its own key, `hydra.lab004.dev-1`, so Nix checks that a download came from Hydra, but
+that says where it came from, not that anyone reviewed it.
 
 ## What a Release Contains
 

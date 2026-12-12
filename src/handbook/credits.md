@@ -12,8 +12,8 @@ record of that.
 
 Most parts of PureDarwin fall into one of three groups.
 
-* Some parts were **taken from another project and changed**. The original authors keep their copyright
-  and licence, and we make our changes in place, in the same files.
+* Some parts were **taken from another project and changed**. The original authors keep their
+  copyright and licence, and we make our changes in place, in the same files.
 * Some **started from another project and have since grown**. The original code is still there,
   with a lot of new code beside it, and we name both below.
 * Some were **written for PureDarwin**, and their files carry "The PureDarwin Project" in their
@@ -45,8 +45,8 @@ our changes in place. These are the Apple components.
   libresolv, Libinfo, Libnotify, syslog and bootp.
 * We use **the IOKit families** for storage, ATA, PCI, SCSI, networking, graphics, audio, HID,
   serial, ACPI and optical discs, along with drivers such as AppleIntelPIIXATA.
-* Our **filesystems** include Apple's HFS+ and msdosfs, and cd9660, which we ported from an older XNU
-  release that still had it.
+* Our **filesystems** include Apple's HFS+ and msdosfs, and cd9660, which we ported from an older
+  XNU release that still had it.
 * We use Apple's **commands and tools** such as DTrace, network_cmds (netstat and ping), system_cmds
   and msdos_cmds, and cctools and ld64 for building.
 * **mDNSResponder** is Apple's service discovery daemon, which Apple releases under the
@@ -74,8 +74,9 @@ Several of our graphical frameworks started from Cocotron. They came to us in Se
 2026 through the copies [ravynOS](https://github.com/ravynsoft/ravynos) carries, so some
 files carry ravynOS's notices too. The Cocotron notices are all still in place.
 
-The counts below are the source files in each framework that still carry a Cocotron
-copyright notice, out of its source files today. They show where the code came from, not how much work went into it, because a file keeps its original notice however much it has changed since:
+The counts below are the source files in each framework that still carry a Cocotron copyright
+notice, out of its source files today. They show where the code came from, not how much work went
+into it, because a file keeps its original notice however much it has changed since:
 
 | Framework | What it does | Cocotron files |
 | --- | --- | --- |
@@ -127,8 +128,8 @@ We use three things from it.
 
 ## ravynOS
 
-[ravynOS](https://github.com/ravynsoft/ravynos), led by Zoe Knox, is an operating system
-that also carries Cocotron's frameworks and several Darwin drivers. This is what we use from ravynOS.
+[ravynOS](https://github.com/ravynsoft/ravynos), led by Zoe Knox, is an operating system that also
+carries Cocotron's frameworks and several Darwin drivers. This is what we use from ravynOS.
 
 * We took the Cocotron frameworks listed above.
 * We took **QuartzCore**, the layer and animation framework, and we've extended it so
@@ -205,8 +206,8 @@ granted. This is how we use them.
   which is MIT-licensed.
 * <a id="nextbsd"></a>Our XPC is built on libxpc from **NextBSD**, by iXsystems, which
   is BSD-2-Clause.
-* <a id="corefoundation"></a>Our CoreFoundation is **Swift's CoreFoundation**, the portable one Apple publishes
-  with Swift under the Apache 2.0 licence.
+* <a id="corefoundation"></a>Our CoreFoundation is **Swift's CoreFoundation**, the portable one
+  Apple publishes with Swift under the Apache 2.0 licence.
 * <a id="openssl"></a>Security.framework uses **OpenSSL** for TLS and certificates. The
   Nix build builds it, and it isn't stored in the tree.
 * <a id="wayland"></a>The display stack under the desktop is **Wayland,

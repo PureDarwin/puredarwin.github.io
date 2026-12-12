@@ -10,9 +10,9 @@ lists the exact Apple release for each Apple directory.
 
 ## src/Kernel
 
-`src/Kernel/xnu` is the kernel, PureDarwin's version of Apple's XNU. Beside it are
-`libkmod`, `libfirehose_kernel`, `fbsdkpi` and `src/Kernel/Extensions`, which holds the
-kernel extensions, or kexts. Kexts are Darwin's drivers and kernel modules, and they fall into groups:
+`src/Kernel/xnu` is the kernel, PureDarwin's version of Apple's XNU. Beside it are `libkmod`,
+`libfirehose_kernel`, `fbsdkpi` and `src/Kernel/Extensions`, which holds the kernel extensions, or
+kexts. Kexts are Darwin's drivers and kernel modules, and they fall into groups:
 
 * **Platform.** The code that describes the machine to the kernel. `PDACPIPlatform`
   (built on uACPI), `AppleI386GenericPlatform`, `AppleAPIC`, `AppleI386PCI`,
@@ -42,8 +42,9 @@ Wi-Fi stack and its Linux compatibility layer. The kexts whose names start with
 The `corecrypto` kext is built from the MPL 2.0 fork in `external/corecrypto`, which
 started from NeoDarwin's corecrypto.
 
-The ext4 driver deserves a mention. Darwin has no ext4, and we use it as our root filesystem, so it's all our own code. It has caused a long list of subtle
-bugs over time (see [Debugging](debugging.md)).
+The ext4 driver deserves a mention. Darwin has no ext4, and we use it as our root filesystem, so
+it's all our own code. It has caused a long list of subtle bugs over time (see
+[Debugging](debugging.md)).
 
 ## src/Libraries
 

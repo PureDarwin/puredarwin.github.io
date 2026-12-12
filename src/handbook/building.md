@@ -9,10 +9,10 @@ nix build .#image-minimal
 nix run .#vm
 ```
 
-There are two layers. Nix decides what to build, with which compiler, and how the pieces
-fit into an image. Under it, the Darwin sources are compiled with CMake. Apple ships
-these sources as Xcode projects, which only build on a Mac, so they had to be moved to
-some other build system, and CMake is the one chosen. Nix drives CMake, and running CMake by hand isn't supported.
+There are two layers. Nix decides what to build, with which compiler, and how the pieces fit into an
+image. Under it, the Darwin sources are compiled with CMake. Apple ships these sources as Xcode
+projects, which only build on a Mac, so they had to be moved to some other build system, and CMake
+is the one chosen. Nix drives CMake, and running CMake by hand isn't supported.
 
 Both layers use cross compilers we build ourselves, and an SDK we put together
 from open source headers. Each of these has its own page:
