@@ -84,10 +84,13 @@ Wi-Fi and Ethernet. See [Networking](networking.md).
 The output device, the output volume and mute, and the input device. The same output
 controls are in the sound menu of the menu bar.
 
+Sound works on Intel HD Audio. AMD machines, and any other HD Audio controller that isn't
+Intel's, have no sound yet. That's planned for 2026.12.1.
+
 ### Power
 
-The battery's charge, if there is a battery, and **Sleep after**, the idle time before the
-computer sleeps, or **Never**.
+The battery's charge, if there is a battery. **Sleep after** always shows **Never** for now:
+PureDarwin can't sleep yet. Laptop sleep is planned for 2027.1.
 
 ### Mouse & Keyboard
 

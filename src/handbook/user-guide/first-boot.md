@@ -127,6 +127,14 @@ If the computer has a fingerprint reader that PureDarwin has a driver for, you c
 with a finger. Today one kind of reader is supported: the Broadcom ControlVault reader
 used in some Dell laptops. Other readers show no fingerprint option.
 
+Fingerprint login is off by default in 2026.12. On a Dell laptop whose reader never answered,
+the fingerprint service kept retrying it and the mouse froze. It's planned to be fixed in
+2027.1. To try it anyway, turn the service on:
+
+```
+sudo launchctl load -w /System/Library/LaunchDaemons/org.puredarwin.fingerprintd.plist
+```
+
 `fingerprintd` is the service that talks to the reader. It keeps its records in
 `/var/db/fingerprintd` and logs to `/var/log/fingerprintd.log`.
 

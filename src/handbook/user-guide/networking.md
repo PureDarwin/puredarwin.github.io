@@ -15,7 +15,7 @@ ping -c 3 example.com
 ```
 
 `netstat -in` lists the interfaces and their addresses, and `netstat -rn` the routes,
-including the default gateway. The desktop image has no `ifconfig`.
+including the default gateway. `ifconfig` works too.
 
 The **Network** pane in [Settings](settings.md) shows the Ethernet link under
 **Ethernet**, or "No cable connected".

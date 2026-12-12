@@ -18,7 +18,8 @@ From left to right the menu bar has:
 
 * **The system menu**, at the far left. It holds **About PureDarwin**,
   **Settings...**, **Terminal**, **Sleep**, **Restart...**,
-  **Shut Down...** and **Log Out** (named after your account).
+  **Shut Down...** and **Log Out** (named after your account). **Sleep** is greyed out:
+  PureDarwin can't sleep yet.
 * **The menus of the app in front.** The first one is named after the app and shown in
   bold, as on macOS. When you click another window, the menus change to its app's.
 * **Status items** at the right: Wi-Fi, sound, search, and the clock.
@@ -56,12 +57,13 @@ whether the date shows in the menu bar.
 ## The Dock
 
 The Dock shows a fixed set of tiles, then any other app that is running, then the
-Trash. Click a tile to open the app, or bring it forward if it's already open. The
+Trash. Click a tile to open the app. Clicking the tile of an app that's already open doesn't
+bring its window to the front yet, so click the window itself. The
 fixed tiles are Files (Finder), Web, Calculator, Maps, Settings, Terminal, Text Editor,
 Activity, Logs, Image Viewer, Screenshot and Disks.
 
-The Web and Maps tiles open `/Applications/Web.app` and `/Applications/Maps.app`. The
-desktop image doesn't build these apps today, so those tiles may do nothing.
+The Web tile opens `/Applications/Web.app`, the built-in browser. The Maps tile opens
+`/Applications/Maps.app`, which isn't built yet, so that tile does nothing.
 
 The Dock's size and whether its icons grow under the pointer are set in
 [Settings](settings.md#appearance).
@@ -143,6 +145,12 @@ can read.
 Apps draw their own window frames and title bars, as on macOS, and the compositor adds no
 border of its own. Most apps have **Minimize** (Command-M) and **Zoom** in their
 Window menu. The compositor starts with rounded, shadowed windows.
+
+Full screen doesn't work yet, for the built-in apps or for others such as Firefox.
+
+When you log in, a Terminal window opens by itself. That's on purpose in 2026.12, so there's
+always a way in from the keyboard on machines where the mouse misbehaves. It goes away in
+2027.1 at the latest.
 
 To quit an app, use Command-Q or the Quit item in its app menu. An app that crashes or
 is killed takes its menus with it.

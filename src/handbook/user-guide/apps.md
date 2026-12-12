@@ -44,7 +44,7 @@ Terminal runs your login shell, `zsh`. Its shortcuts:
 | Command-C, Command-V | Copy, Paste |
 | Command-K | Clear to Start (clears the scrollback) |
 | Command-+, Command--, Command-0 | Bigger, Smaller, Default Size |
-| Command-F | Enter Full Screen |
+| Command-F | Enter Full Screen (doesn't work yet) |
 | Command-Q | Quit Terminal |
 
 ### Logs
