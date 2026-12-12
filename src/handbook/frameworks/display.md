@@ -96,7 +96,7 @@ indium-pd                 Indium's interface, put on the GPU by us
   |
   |   shader source? --> mtlcompilerd --> mslc --> AIR (a .metallib)
   |
-airjitd                   runs the AIR: CPU, Vulkan, OpenGL or WebGPU
+airjitd                   runs the AIR: Vulkan first, then the CPU
   |
 Vulkan driver, or the CPU
 ```
@@ -116,15 +116,20 @@ subsurface from the window server.
 * **Nix package:** `nix/pkgs/gpu/airjitd.nix`
 
 `airjitd` is our own clean-room shader executor. It takes AIR, the LLVM bitcode inside a
-`.metallib`, and runs it. It has several backends:
+`.metallib`, and runs it. It uses Vulkan whenever Vulkan comes up, a software Vulkan
+included, and the CPU otherwise. The OpenGL backend runs only when forced with
+`AIRJITD_OPENGL=1` or `AIRJITD_BACKEND=gl`, because it isn't on par with Vulkan yet in
+correctness, features or speed. `AIRJITD_BACKEND=vk`, `gl` or `cpu` forces one backend. The
+backends:
 
 * **CPU.** LLVM compiles the AIR to native code, which runs once per element for compute,
   with a rasteriser (`raster.c`), blending (`blend.c`) and textures (`texture.c`) for
   drawing.
 * **Vulkan.** `vulkan/vk.c` turns the work into Vulkan, with shaders converted from AIR to
   SPIR-V by the decoders shared with `air2spv`.
-* **OpenGL.** `opengl/` turns the shaders into GLSL.
-* **WebGPU.** `webgpu/` goes from SPIR-V to WGSL.
+* **OpenGL.** `opengl/` turns the shaders into GLSL. Only when forced, see above.
+* **WebGPU.** `webgpu/` goes from SPIR-V to WGSL. It's built for the WebAssembly build only,
+  not on PureDarwin.
 
 On PureDarwin, `airjitd` gets its work from the kernel. It opens the `PDShaderBridge`
 service that `PDIOSurface` publishes. The bridge is kept apart from the Metal GPU clients on
@@ -138,13 +143,15 @@ metallibs on Linux. It's useful for testing `airjitd` away from PureDarwin.
 * **Where:** `src/Tools/mslc`
 
 Programs can hand Metal shader source to `newLibraryWithSource:` at run time. `mslc`
-compiles it. It's a prototype made of a clang plugin for the Metal Shading Language
+compiles it. It builds ANGLE's Metal shader library, which Firefox uses for WebGL and its
+compositor. It's made of a clang plugin for the Metal Shading Language
 attributes, our own `metal_stdlib`, and `airify`, which writes the AIR entry functions,
 metadata and intrinsics.
 
 A sandboxed process may not be allowed to start a compiler. `mtlcompilerd` does it for
 them: it runs `mslc` on request and keeps the metallibs it builds, one directory per `mslc`
-build. The desktop images keep clang installed for this reason.
+build. The desktop images keep clang installed for this reason. Firefox's sandboxed GPU process
+compiles its shaders this way.
 
 ### Trying Metal
 
@@ -159,7 +166,8 @@ metal-pd cube
 metal-pd cube --cpu
 ```
 
-`--cpu` forces the CPU executor. `--copy` and `--lavapipe` pick other paths. If the
+`--cpu` forces the CPU executor, and `--opengl` the OpenGL one, which isn't on par yet.
+`--copy` and `--lavapipe` pick other paths. If the
 Vulkan run looks wrong but `--cpu` looks right, the bug is in the Vulkan translation, not
 in the shader. That split is what `vkreplay`, built with `air2spv`, is for: it replays a
 captured `airjitd` job through the Vulkan executor and compares the result with the CPU

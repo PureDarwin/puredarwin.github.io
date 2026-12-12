@@ -141,8 +141,8 @@ without understanding it.
 ## Pull Requests
 
 * One logical change per pull request.
-* Commit messages are a subject line, with only trailers such as `Signed-off-by:` below
-  it. Put anything longer in the pull request description.
+* Commit messages are a subject line, with only trailers such as `Assisted-by:` below
+  it, never `Co-authored-by:`. Put anything longer in the pull request description.
 * Say what you tested, on which target, and how. For hardware changes, say which
   machine.
 

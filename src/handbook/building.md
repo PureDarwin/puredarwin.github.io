@@ -77,8 +77,8 @@ puredarwin-wayland-2026.12.20261118.0629.591d1f137-x86_64.img.zst
 puredarwin-wayland-2026.12.20261118.0629.591d1f137-x86_64.img.zst.sha256
 ```
 
-The release targets are `full`, `minimal`, `wayland`, `nvidia-580` and
-`arm64-virt-minimal`. Two more jobs go with them:
+The release targets are `full`, `minimal`, `wayland`, `nvidia-580`, `arm64-virt-minimal` and
+`arm64-x13s`. Two more jobs go with them:
 
 ```
 nix build .#hydraJobs.sources-tarball   # the GPL and LGPL sources of all release images

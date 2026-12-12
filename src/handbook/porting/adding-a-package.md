@@ -55,7 +55,8 @@ targetTriple = "arm64-apple-darwin20.4";
 the clang target. Don't also set `-target` in the package's own flags. An explicit one
 overrides the wrapper's and silently produces objects for the wrong architecture.
 
-Register the variant in the arm64 package set so it appears as `<name>-arm64`.
+Register the variant in the arm64 package set. Inside `nix/` it's named `<name>-arm64`, and you
+build it as `.#pd.arm64.<name>`.
 
 ## Getting It Into an Image
 
@@ -70,6 +71,6 @@ from `image-wayland` with no error.
 
 ## Before You Start
 
-Check whether the thing you need is already there. `nix flake show` lists several
-hundred packages, and near misses are common. A library may exist as a static build when
+Check whether the thing you need is already there. `nix flake show --legacy` lists
+several hundred packages, and near misses are common. A library may exist as a static build when
 you need a shared one, or as an `-arm64` variant only.

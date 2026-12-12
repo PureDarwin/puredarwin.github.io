@@ -83,5 +83,4 @@ guest C headers under `pd-guest-headers/`, which `image.nix` later moves to
 | `crosscompile.cmake` | Cross-compilation plumbing |
 | `nix-toolchain.cmake` | The toolchain file the Nix derivations and dev shell point at |
 | `prebuilt_libsystem.cmake` | Wires an external libSystem in place of building one |
-| `circular.cmake` | Handles the circular dependencies between libSystem components |
 | `install_helpers.cmake`, `bundle_resources.cmake`, `asm.cmake`, `suppress_warnings.cmake` | Supporting utilities |

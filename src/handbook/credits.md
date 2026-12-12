@@ -118,7 +118,7 @@ We use three things from it.
   about 12 KB in all, with only 3 of them holding code. It had the start-up hook that
   sets up CoreFoundation, a basic NSObject and NSZone, and short headers for strings,
   ranges, values and errors. Nearly all of today's Foundation was written for
-  PureDarwin on top of that start. It now has about 250 source files and 46,000 lines
+  PureDarwin on top of that start. It now has about 250 source files and 41,000 lines
   covering collections, strings, dates, run loops, threads, archiving, key-value coding,
   predicates, file handling and more. Cocotron's AppKit runs on it, and Samuel
   Zormeister's notice is still on the files that came from his version.
@@ -240,7 +240,7 @@ Everything in this list was written for PureDarwin, and its files carry our noti
   [neuswc compositor and Wayland](#wayland).
 * **elftrans**, which runs Linux programs on XNU, is ours.
 * **airjitd** is our shader daemon. It compiles the GPU code Metal programs ship in
-  Apple's shader format, AIR, so it runs on the GPU through Vulkan. We wrote it by
+  Apple's shader format, AIR, so it runs on the GPU through Vulkan, or on the CPU when there's no Vulkan. We wrote it by
   clean-room engineering, from the observed behaviour of Apple's software. Its files
   carry our notice, and one includes Yann Collet's xxHash under its own BSD licence.
 * **The Nix build** is ours, along with every image it produces. So is the way the

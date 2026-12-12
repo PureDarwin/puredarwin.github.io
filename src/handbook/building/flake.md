@@ -13,6 +13,7 @@ A flake names the other repositories it builds from. These are PureDarwin's:
 | `iig-tools` | `iig`, the tool that turns IOKit interface files into C++, needed for newer kexts |
 | `kc-tools` | The tools that link the kernel and its extensions into one file |
 | `xnu-loader` | PureDarwin's bootloader |
+| `corecrypto-src` | The interim corecrypto fork, the submodule at `external/corecrypto` |
 | `pd-sb-key` | The key that signs Secure Boot images. By default it's a placeholder with no key, and builds that sign replace it |
 
 `iig-tools`, `kc-tools` and `xnu-loader` are PureDarwin repositories. If you change one
@@ -38,7 +39,8 @@ Everything else is under a group name:
 | `runners` | The QEMU scripts behind the apps below | |
 | `tests` | Test images and checks | |
 
-`nix flake show` prints the full list.
+Everything but the images is under `legacyPackages`, which plain `nix flake show` leaves out.
+`nix flake show --legacy` prints the full list.
 
 A name ending in `-debug` is built against the kernel's development configuration,
 which has extra checks and logging.
