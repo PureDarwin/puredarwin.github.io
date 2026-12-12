@@ -3,8 +3,9 @@
 The Orange Pi Zero 4 (Z4) has an Allwinner A733: 2 Cortex-A76 cores, 6 Cortex-A55 cores
 and a PowerVR BXM-4-64 GPU. PureDarwin calls this SoC `sun60i`.
 
-This port is in bringup. It has booted to a desktop on hardware, but it isn't tested
-continuously. The drivers below are in the tree. Images are planned for 2026.12.1. The flake builds a kernel
+This port is in bringup. It has booted to a desktop on hardware from a setup put together
+by hand, and it isn't tested continuously. The drivers below are in the tree. Images are planned
+for 2026.12.1. The flake builds a kernel
 collection for it, but no image or ramdisk yet, so you put the boot files together by
 hand.
 

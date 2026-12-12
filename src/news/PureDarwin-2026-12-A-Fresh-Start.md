@@ -47,7 +47,8 @@ You can find a copy of 20.5 with the OSS SDK and changes to work with the XNU-12
 it's still the only version with "proper" arm32 support, and RPi3 + iPad 6.
 It holds some ports I'm proud of, but don't have the time to do again.
 
-You can find it in the main repo at this [branch](https://github.com/PureDarwin/PureDarwin/tree/20-5-oss)
+You can find it in the main repo at this
+[branch](https://github.com/PureDarwin/PureDarwin/tree/20-5-oss)
 
 ## What Happens to 26.5
 
@@ -199,7 +200,8 @@ the full release testing.
 ### Boards
 
 The NVIDIA Jetson TX1 has booted to the desktop, and its GPU work continues. The Orange
-Pi Zero 4 has booted to a desktop on hardware, and the Zero 3 runs OpenGL on hardware, though
+Pi Zero 4 has booted to a desktop on hardware from a hand-built setup, and the Zero 3 runs OpenGL
+on hardware, though
 a desktop hasn't been tested on it yet. The
 Google Pixel 3a is in bring-up. The Snapdragon 410 (MSM8916) USB stick has working
 Wi-Fi, among other things. riscv64 builds and is being brought up in QEMU.
