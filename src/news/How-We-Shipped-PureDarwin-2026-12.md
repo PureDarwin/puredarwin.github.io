@@ -7,6 +7,10 @@ PureDarwin 2026.12 is out, and it's our first release in about eight years. This
 the part you don't see in the release notes: how it was built, signed and checked, and why
 we spent so much of the last weeks on that instead of on features.
 
+The goal of 2026.12 was a baseline: what PureDarwin's first release should be, and how we move
+forward from it. It's still developer oriented, but a much more user-friendly machine. An everyday
+user can probably use it, just not do as much as they should be able to yet.
+
 ## Why It Had to Be Right
 
 The last time PureDarwin shipped something, the project was a different project. A first
