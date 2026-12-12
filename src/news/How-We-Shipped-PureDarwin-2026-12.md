@@ -40,7 +40,8 @@ built locally, from one pinned commit on our private staging repository. The rel
 the signed tag and the draft GitHub release all stayed private until the release announcement
 went up. Then one command pushed the tag and published the release.
 
-[Exact commit and build time.]
+The release was built from commit `24f00589e`, on December 12th, from 14:46 to 16:03 Eastern
+time, on one machine. The `20261212.1945` in the file names is the commit's own time, in UTC.
 
 ## Signing With Firmware We Wrote Ourselves
 
@@ -99,7 +100,12 @@ On arm64:
 * [Anything else that ran on arm64.]
 
 App compatibility testing is x86_64 only for now, so an arm64 Mac app hasn't been through the
-same checks. [Results summary.] The x86_64 app results are public on the
+same checks. On x86_64, every image booted, the Secure Boot image refused to start unsigned and started with
+Secure Boot off, pd-selftest passed with no failures and all 11 built-in apps launching, and 12
+of the 16 apps in the compatibility test ran, the same as before. The four that don't need things
+we don't have yet: SwiftUI, AppIntents, a VideoToolbox encoder, and JavaFX. Two of our own build
+checks, `web-check` and `web-check-gl`, fail on a WebAssembly copy of Foundation that no image
+uses. We shipped with that noted rather than rebuild and retest everything for it. The x86_64 app results are public on the
 [compatibility site](https://cdn.lab004.dev/compat/), and it updates after every test run.
 
 **A $40 bet that paid off.** In November, [operz](https://github.com/mamccollum) offered $40 to

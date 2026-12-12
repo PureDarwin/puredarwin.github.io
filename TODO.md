@@ -6,8 +6,8 @@ every item here before `main` is fast-forwarded to it. Delete this file in the s
 ## Release notes (`src/handbook/release-notes/2026.12.md`)
 
 - [ ] Line 7: the exact release date.
-- [ ] Line ~121: the sha256 checksums, one line per file, from the signed `SHA256SUMS`.
-- [ ] The file names in the download table, if the final pinned commit differs from the one they
+- [x] Line ~121: the sha256 checksums, one line per file, from the signed `SHA256SUMS`. Filled from the build, the `puredarwin-sb` line is still to add.
+- [x] The file names in the download table, if the final pinned commit differs from the one they
       were written for (the names carry the commit's date, time and short hash).
 
 ## "PureDarwin 2026.12: A Fresh Start" (`src/news/PureDarwin-2026-12-A-Fresh-Start.md`)
@@ -21,9 +21,9 @@ every item here before `main` is fast-forwarded to it. Delete this file in the s
 
 - [ ] The date: drafted as December 15th, planned for two days after the release, or the 15th.
 - [ ] Line ~30: what made it in from the video, audio, codecs, JIT and XWayland work.
-- [ ] Line ~40: the exact pinned commit and build time.
+- [x] Line ~40: the exact pinned commit and build time.
 - [ ] Line ~96: anything else that ran on arm64 in the release tests.
-- [ ] Line ~99: the release test results, with actual counts, failures and known limitations.
+- [x] Line ~99: the release test results, with actual counts, failures and known limitations.
 - [ ] Line ~106: the list of what moved to 2026.12.1.
 - [ ] Joe's thanks mentions rebasing his loader work onto the cleanup: keep it only if that landed.
 - [ ] A cover image, if wanted.
