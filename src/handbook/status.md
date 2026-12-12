@@ -138,6 +138,7 @@ Per-machine detail, including which Intel and AMD platforms have been tried, is 
 
 * The boot kernel collection is close to the 64 MiB limit the loader allows. New drivers
   that aren't needed to mount root go into the auxiliary kernel collection.
-* A Mac can't build images, kernel collections or the QEMU scripts.
+* Building on a Mac works, and a full image has been built on an Intel Mac Pro, but it's very
+  slow and isn't tested regularly. Linux is the build host every release is tested on.
 * The full list for the release is in the
   [2026.12 release notes](release-notes/2026.12.md#known-issues).
