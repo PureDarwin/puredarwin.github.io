@@ -34,5 +34,5 @@ every item here before `main` is fast-forwarded to it. Delete this file in the s
       `https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12`, which returns 404 until the
       release is published. Check they work after `publish`.
 - [ ] `cdn.lab004.dev/compat/` has content (the first `site.py` run after the release tests).
-- [ ] The front page's Wine and XWayland wording matches what actually shipped on the `wayland`
+- [x] The front page's Wine and XWayland wording matches what actually shipped on the `wayland`
       image.

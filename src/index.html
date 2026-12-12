@@ -302,8 +302,8 @@
         </p>
         <p>
           The desktop comes with Finder, Terminal, Settings, a text editor and a handful of other apps we wrote,
-          Web, a small browser on WebKitGTK, and Wine for Windows programs. clang, cmake and rustc run on
-          PureDarwin itself. A select few unmodified macOS apps run, Firefox and Chrome among them, so Web is
+          Web, a small browser on WebKitGTK, and Wine for Windows programs. clang and cmake run on
+          PureDarwin itself, and so does rustc, installed with Rust's own bootstrap. A select few unmodified macOS apps run, Firefox among them, so Web is
           mostly there to download a full browser. Native ports of Ladybird and Firefox are planned for 2027.1.
           The <a href="https://cdn.lab004.dev/compat/" class="text-pd-blue hover:underline">compatibility site</a>
           shows which apps our automated tests run. If a Mac app doesn't work,
@@ -490,7 +490,7 @@ nix run .#vm</code></pre>
           </summary>
           <div class="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed">
             <p>It's a system for developers and the curious. With 2026.12 you can:</p>
-            <ul class="list-disc space-y-1 pl-5"><li>boot a real Darwin system on a PC, in QEMU or on a ThinkPad X13s</li><li>use the Argon desktop and its apps</li><li>get online with Web, and download Firefox or Chrome for macOS from there</li><li>run Windows programs through Wine</li><li>compile software with clang, cmake and rustc on PureDarwin itself</li><li>explore how the XNU kernel works outside Apple's systems</li></ul>
+            <ul class="list-disc space-y-1 pl-5"><li>boot a real Darwin system on a PC, in QEMU or on a ThinkPad X13s</li><li>use the Argon desktop and its apps</li><li>get online with Web, and download Firefox for macOS from there</li><li>run Windows programs through Wine</li><li>compile software with clang, cmake and rustc on PureDarwin itself</li><li>explore how the XNU kernel works outside Apple's systems</li></ul>
             <p>See <a href="/handbook/status.html" class="text-pd-blue hover:underline">what works today</a> for the details, and the <a href="/handbook/release-notes/2026.12.html#known-issues" class="text-pd-blue hover:underline">known issues</a> before you start.</p>
           </div>
         </details>
@@ -501,10 +501,10 @@ nix run .#vm</code></pre>
             <svg class="h-4 w-4 shrink-0 text-pd-muted transition-transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </summary>
           <div class="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed">
-            <p>A select few macOS apps run unmodified, Firefox and Chrome among them. Most don't yet.</p>
+            <p>A select few macOS apps run unmodified, Firefox among them. Most don't yet. Chrome 158 ran, but the current Chrome needs a VideoToolbox constant PureDarwin doesn't have yet.</p>
             <p>Graphical Mac apps rely on frameworks Apple has never published as source, such as AppKit and Metal, so we provide our own. Our AppKit started from Cocotron and we've extended it a lot. It runs the apps that come with PureDarwin. Many of macOS's frameworks are there, some only in part, so a larger app may start and then fail, or not start at all.</p>
             <p>An app has to be built for the same CPU: an Intel app needs x86_64 PureDarwin, an Apple silicon app needs arm64, and a universal app can be tried on either. The right architecture only gets an app through the door, though: whether it runs still depends on the frameworks it uses. If one doesn't work, <a href="/handbook/user-guide/apps.html#reporting-an-app-that-doesnt-work" class="text-pd-blue hover:underline">report it</a> with the <code class="font-mono text-xs">app-compat</code> label.</p>
-            <p>Command-line Darwin software builds and runs. clang, cmake, meson and rustc run on PureDarwin itself, and Wine runs Windows programs on the desktop.</p>
+            <p>Command-line Darwin software builds and runs. clang, cmake and meson run on PureDarwin itself, and so does rustc, installed with Rust's own bootstrap, and Wine runs Windows programs on the desktop.</p>
           </div>
         </details>
 

@@ -58,7 +58,7 @@ on) fix bugs in 2026.12 as they are needed.
 * Fingerprint login on real hardware. It's off by default in 2026.12: it worked in virtual
   machines, but on a Dell laptop the ControlVault reader never answered.
 * Native ports of full browsers, Ladybird and Firefox. Until then, the built-in Web app
-  is enough to browse and to download Firefox or Chrome for macOS.
+  is enough to browse and to download Firefox for macOS.
 
 ### Moved Out of 2026.12
 
