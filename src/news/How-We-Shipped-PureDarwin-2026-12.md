@@ -2,7 +2,6 @@
 
 December 15, 2026 - Jonathan McAvin ([Vali](https://github.com/Vali0004))
 
-
 PureDarwin 2026.12 is out, and it's our first release in about eight years. This post is about
 the part you don't see in the release notes: how it was built, signed and checked, and why
 we spent so much of the last weeks on that instead of on features.
@@ -38,8 +37,8 @@ If it genuinely works in time, it ships. If not, it goes into 2026.12.1, and tha
 Our Hydra server builds every push, and its binary cache is public. That's great for testing
 and bad for a release, because the images would be out before the announcement. So 2026.12 was
 built locally, from one pinned commit on our private staging repository. The release files,
-the signed tag and the draft GitHub release all stayed private until the release announcement went up. Then
-one command pushed the tag and published the release.
+the signed tag and the draft GitHub release all stayed private until the release announcement
+went up. Then one command pushed the tag and published the release.
 
 [Exact commit and build time.]
 
@@ -103,8 +102,9 @@ App compatibility testing is x86_64 only for now, so an arm64 Mac app hasn't bee
 same checks. [Results summary.] The x86_64 app results are public on the
 [compatibility site](https://cdn.lab004.dev/compat/), and it updates after every test run.
 
-**A $40 bet that paid off.** In November, [operz](https://github.com/mamccollum) offered $40 to move DTrace up the list. I'd put it
-near the bottom, since I'd never really needed it. Two days before release, apps launched from the
+**A $40 bet that paid off.** In November, [operz](https://github.com/mamccollum) offered $40 to
+move DTrace up the list. I'd put it near the bottom, since I'd never really needed it. Two days
+before release, apps launched from the
 Dock opened no window on real hardware. After an hour of chasing the GPU drivers, one DTrace script
 found the cause in under a minute: every app the Dock started inherited hundreds of its open files
 and hit the limit before drawing anything. Thanks, operz. You were right.
@@ -129,8 +129,8 @@ tooling can't push anything at all. Every push is mine.
 
 We use AI assistance a lot more than we used to. On December 9th I said 60/40, meaning 60% by
 hand and 40% AI-assisted, counting the commits up to then that involved AI in some way, and that
-number overstates the AI share. None of those
-commits was written entirely by AI. I've also handed more of the committing itself to the tooling,
+number overstates the AI share. None of those commits was written entirely by AI. I've also handed
+more of the committing itself to the tooling,
 so a commit counts as "involved AI" even when the change was mine or steered by me line by line.
 
 The reason for that is the history, not the code. I used to land private work as one huge commit,
@@ -141,8 +141,9 @@ that touched AI says very little about who wrote what.
 
 There's no single number that describes it, because it differs from commit to commit.
 Historically, my commits have been somewhere between entirely by hand and about 70% by hand and
-30% AI-assisted, and never past that. The push for this release is different. Release tooling, infrastructure, docs and some
-new components, such as pdkey's firmware and the built-in browser, were largely AI-written under
+30% AI-assisted, and never past that. The push for this release is different. Release tooling,
+infrastructure, docs and some new components, such as pdkey's firmware and the built-in browser,
+were largely AI-written under
 my design, review and testing. For those recent commits I can only give a rough ballpark, not a
 figure I'd stand behind, so I won't pretend otherwise.
 
@@ -155,8 +156,8 @@ What doesn't vary is who is responsible. Every change still goes through review.
 rules apply to AI-assisted work exactly as they do to anyone else: no reading GPL sources or
 Apple's closed SDK headers to write our own code. Where AI-assisted code touches an area GPL code
 also covers, it has to show where it came from, such as public documentation, the hardware's own
-behaviour or permissively licensed sources. If it can't, it goes. The rule above about evidence applies most of
-all here. And signing, the keys and the final call on a release stay with a person.
+behaviour or permissively licensed sources. If it can't, it goes. The rule above about evidence
+applies most of all here. And signing, the keys and the final call on a release stay with a person.
 
 I'm disclosing all of this because I'm not going to be dishonest about how PureDarwin was built.
 It would have been easy to downplay our use of AI, deny it outright or simply never bring it up.
@@ -176,8 +177,8 @@ is how we shipped 2026.12, and I'm not going to pretend otherwise.
 
 ## How Releases Work From Now On
 
-* A release every month, maintenance releases every one to two weeks as needed, and emergency releases when
-  something can't wait.
+* A release every month, maintenance releases every one to two weeks as needed, and emergency
+  releases when something can't wait.
 * Releases are signed. Unstable builds of `main` are on Hydra as before, and they are not signed:
   pull requests are reviewed, but they don't get the full release testing.
 * Only I add keys to the release signers list. The CI rejects changes to it from anyone else.
@@ -210,8 +211,9 @@ release push he tested the X13s image on real hardware, wrote its booting instru
 his loader work onto the cleanup on short notice.
 
 Beyond the code, Joe helped shape how the project is run, and he has been something of a mentor to
-me: someone I can look to for help when I need it most. Thanks man, it means a lot. I know you're busy and
-have a life. You've been a huge help, and I don't think this release would've happened without
+me: someone I can look to for help when I need it most. Thanks man, it means a lot. I know
+you're busy and have a life. You've been a huge help, and I don't think this release would've
+happened without
 you and your help.
 
 2026.12.1 is next. Hardware video decode is planned as its headline, and native Ladybird and
