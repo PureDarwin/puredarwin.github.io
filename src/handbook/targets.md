@@ -19,8 +19,8 @@ of bringup, which means getting a system to start on a new machine for the first
 | NVIDIA Jetson TX1 | Tegra X1 (tegra210) | Has booted to the desktop on HDMI with nouveau. No Ethernet or Wi-Fi | `.#ramdisk-arm64-tegra210` | [Jetson TX1](targets/tegra210-tx1.md) |
 | Lenovo ThinkPad X13s | Snapdragon 8cx Gen 3 (SC8280XP) | Boots from a USB stick. Wi-Fi works. The GPU is in progress | `.#image-arm64-sc8280xp` | [ThinkPad X13s](targets/sc8280xp-x13s.md) |
 | UZ801 USB stick | Snapdragon 410 (MSM8916) | RAM boots over fastboot. Wi-Fi and the Adreno 306 work. No screen, the display goes over USB | `.#bootimg-msm8916-uz801-ram` | [MSM8916 stick](targets/msm8916-uz801.md) |
-| Orange Pi Zero 3 | Allwinner H618 (sun50i) | In bringup, not confirmed on hardware. No display or Wi-Fi | `.#ramdisk-arm64-sun50i` | [Orange Pi Zero 3](targets/sun50i-opi-zero3.md) |
-| Orange Pi Zero 4 | Allwinner A733 (sun60i) | In bringup. Display, PowerVR GPU and USB drivers are in. No SD card driver at the moment | `.#kc.arm64.virtamp.release` | [Orange Pi Zero 4](targets/sun60i-opi-zero4.md) |
+| Orange Pi Zero 3 | Allwinner H618 (sun50i) | In bringup. OpenGL runs on hardware, a desktop isn't tested yet. No display or Wi-Fi | `.#ramdisk-arm64-sun50i` | [Orange Pi Zero 3](targets/sun50i-opi-zero3.md) |
+| Orange Pi Zero 4 | Allwinner A733 (sun60i) | In bringup. Has booted to a desktop, not tested continuously. Display, PowerVR GPU and USB drivers are in. No SD card driver at the moment | `.#kc.arm64.virtamp.release` | [Orange Pi Zero 4](targets/sun60i-opi-zero4.md) |
 | Google Pixel 3a | Snapdragon 670 (SDM670) | Early bringup. RAM boots over fastboot | `.#bootimg-arm64-sdm670-sargo` | [Pixel 3a](targets/sdm670-pixel3a.md) |
 | Apple M1 | T8103 | Only run in an emulator. Not tested on hardware | `.#image-arm64-t8103` | [Apple M1](targets/t8103-m1.md) |
 | Apple A9 (iPhone 6s) | S8000 | Runs under the Inferno emulator | `.#ramdisk-arm64-s8000` | - |
@@ -31,7 +31,7 @@ of bringup, which means getting a system to start on a new machine for the first
 
 | Machine | State | What you build |
 | --- | --- | --- |
-| riscv64, QEMU virt | Builds, bringup in progress | `.#image-riscv64-virt-minimal`, run with `nix run .#runners.riscv64-virt-runner` |
+| riscv64, QEMU virt | Last tested a few months ago, when it booted to a shell in QEMU. It hasn't been checked since, and a build check is in progress | `.#image-riscv64-virt-minimal`, run with `nix run .#runners.riscv64-virt-runner` |
 
 ## Earlier Targets
 

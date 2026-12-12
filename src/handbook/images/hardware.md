@@ -83,6 +83,13 @@ If you change it and the guest stops booting, suspect the CPU model before your 
 
 ## Known Machine-Specific Issues
 
+**No sound on AMD machines.** The sound driver matches only three Intel HD Audio controllers, so
+AMD laptops such as the IdeaPad (Ryzen 7520U) have no audio, and neither does HDMI audio from AMD
+graphics. Planned for 2026.12.1.
+
+**The power button does nothing on the IdeaPad** (Ryzen 7520U). Use Shut Down in the system menu.
+Being investigated for 2026.12.1.
+
 **AMD Ryzen PFM64 window.** Boot-time PCI reallocation used to shrink the window that holds the EFI
 framebuffer, and the display disappeared. Old notes may mention `pci=0x4000000` as a workaround, but
 it's fixed now and the boot argument isn't needed.

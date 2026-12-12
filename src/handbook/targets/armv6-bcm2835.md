@@ -1,5 +1,8 @@
 # armv6 Raspberry Pi Zero
 
+This target isn't on `main` anymore and can't be built from it. It was part of the work on the
+older Darwin 20.5 tree, and nobody has revived it since. This page is kept for reference.
+
 This is our earliest target and the only 32-bit one. It boots as far as userspace but
 doesn't reach a shell yet.
 

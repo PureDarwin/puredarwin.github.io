@@ -22,8 +22,9 @@ bugs. **no** means it's not there yet, and **-** means it doesn't apply to this 
 
 The kernel is Darwin 25.5.0, built from Apple's XNU 12377 sources.
 
-On other arm64 hardware, the Jetson TX1 has booted to the desktop. The Orange Pi Zero 4 boots to a
-shell from USB on hardware, and the Zero 3 has board support but hasn't been tested on hardware yet.
+On other arm64 hardware, the Jetson TX1 has booted to the desktop. The Orange Pi Zero 4 has booted to a
+desktop on hardware, though it isn't tested continuously. The Zero 3 runs OpenGL on hardware, a
+spinning GL triangle, but a desktop hasn't been tested on it.
 Neither has release images yet, those come in 2026.12.1. Other boards are being brought up. See
 [Targets](targets.md). The Raspberry Pi 3 and the iPad 6 booted on PureDarwin's older Darwin 20.5
 tree only.
@@ -47,7 +48,7 @@ driver was taken out of the tree until the origin of its code is confirmed.
 | --- | --- |
 | ext4 | yes, with a journal. PureDarwin's own code, and in the past the source of subtle bugs |
 | HFS+ | yes. `image-hfs` uses it to narrow down filesystem bugs, and so Mac users can open the image |
-| APFS | yes, `image-apfs` boots with an APFS root |
+| APFS | partial, `image-apfs` boots with an APFS root. Not feature complete, and its tools are missing |
 | msdosfs | yes |
 
 ## Networking
@@ -89,7 +90,7 @@ Wi-Fi stack's tracing, see [Debugging](debugging.md#wi-fi).
 | Multiple displays | partial, extended desktop in VMs, real GPUs in progress |
 | USB display adapters (MacroSilicon MS9133) | driver in the tree, not yet tested |
 | Adreno 690 (ThinkPad X13s) | yes, the panel through the display controller, OpenGL through freedreno and Vulkan through turnip |
-| Xorg | yes |
+| Xorg | not on the desktop images. XWayland is planned for a maintenance release |
 | GTK3 | yes |
 | WebKitGTK | yes |
 
@@ -102,7 +103,7 @@ Wi-Fi stack's tracing, see [Debugging](debugging.md#wi-fi).
 | In-guest clang, cmake, ninja, meson | yes |
 | In-guest rustc | yes |
 | Nix inside PureDarwin | partial, a port builds derivations in the guest |
-| Audio (Intel HDA) | yes |
+| Audio (Intel HDA) | yes, on Intel controllers only. AMD and other HD Audio controllers have no sound yet, planned for 2026.12.1 |
 | Input (PS/2, USB) | yes |
 | MacBook SPI keyboard and trackpad (`PDAppleSPITopcase`) | driver in the tree, not yet tested on hardware |
 | USB cameras (`PDUSBVideo`) | in the tree, not yet tested for the release |
@@ -129,7 +130,7 @@ Wi-Fi stack's tracing, see [Debugging](debugging.md#wi-fi).
 | CoreGraphics, Onyx2D, CoreText | partial, started from Cocotron |
 | Swift | partial, with swift-foundation and the AppKit overlay |
 | Sandbox | yes, profiles are enforced |
-| Metal | partial, on Vulkan through `airjitd` |
+| Metal | partial, through `airjitd`: on Vulkan, or on the CPU when there's no Vulkan. OpenGL only when forced with `AIRJITD_OPENGL` |
 
 Per-machine detail, including which Intel and AMD platforms have been tried, is in
 [Running on Real Hardware](images/hardware.md).
@@ -140,5 +141,9 @@ Per-machine detail, including which Intel and AMD platforms have been tried, is 
   that aren't needed to mount root go into the auxiliary kernel collection.
 * Building on a Mac works, and a full image has been built on an Intel Mac Pro, but it's very
   slow and isn't tested regularly. Linux is the build host every release is tested on.
+* No sound on AMD machines or other HD Audio controllers that aren't Intel's.
+* Full screen doesn't work, and clicking a running app in the Dock doesn't bring it forward.
+* Sleep isn't there yet, and the power button does nothing on the IdeaPad.
+* Terminal opens at every login, on purpose, until 2027.1 at the latest.
 * The full list for the release is in the
   [2026.12 release notes](release-notes/2026.12.md#known-issues).

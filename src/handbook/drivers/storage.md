@@ -48,7 +48,7 @@ scheme on top, for the volumes inside an APFS container.
 | Kext | Filesystem | Source | Notes |
 | --- | --- | --- | --- |
 | `ext4` | ext2, ext3, ext4 | PureDarwin's own | Read-write. Extents, 32 and 64-bit block numbers, metadata checksums, and a JBD2 journal with replay on mount. The default root filesystem |
-| `apfs` | APFS | PureDarwin's own, on `libapfsrw` | Read-write on 4096-byte-block, unencrypted, single-volume containers |
+| `apfs` | APFS | PureDarwin's own, on `libapfsrw` | Read-write on 4096-byte-block, unencrypted, single-volume containers. Experimental, not feature complete |
 | `hfs`, `HFSEncodings` | HFS+ | Apple's. Closest release: hfs-556.100.11 | |
 | `msdosfs` | FAT12, FAT16, FAT32 | Apple's. Closest release: msdosfs-411.0.5 | The EFI system partition |
 | `cd9660` | ISO 9660 | Ported from xnu-1228 | x86_64 only |

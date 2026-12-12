@@ -70,7 +70,8 @@ The release number keeps counting months either way.
 
 ### Monthly Releases
 
-A monthly release is built from `main` once a month. The next one after 2026.12 is
+A monthly release is built from `main` once a month. It pins a commit on `main`, and
+cherry-picks whatever else makes sense onto it. The next one after 2026.12 is
 2027.1. It contains everything that landed on `main` since the last one: new drivers,
 framework work, new programs and fixes.
 
@@ -84,6 +85,9 @@ Between monthly releases come maintenance releases, usually every 1 to 2 weeks, 
 are fixes to ship. They are numbered in order, 2026.12.1, then 2026.12.2 and so on, and
 there is no set number of them. They are mostly fixes for bugs found in the monthly release,
 and sometimes carry small features, such as work that just missed the monthly release.
+
+Older releases get no backported fixes. There aren't enough maintainers to keep several
+releases patched, so to get a fix, move to the newest release.
 
 ### Emergency Releases
 

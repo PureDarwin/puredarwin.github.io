@@ -19,8 +19,9 @@ Where the targets stand:
   a port, it simply has fewer machines brought up so far.
 * The Lenovo ThinkPad X13s (arm64) boots from USB with Wi-Fi and the Argon desktop.
 * arm64 boots to a shell in QEMU, and that image is part of the release.
-* The Orange Pi Zero 3 and Zero 4 have board support but haven't been tested on hardware
-  yet, and they have no release images. The Jetson TX1 has booted to the desktop, and
+* The Orange Pi Zero 4 has booted to a desktop on hardware, though it isn't tested
+  continuously. The Zero 3 runs OpenGL on hardware, a spinning GL triangle, but a desktop
+  hasn't been tested on it. Neither has release images yet. The Jetson TX1 has booted to the desktop, and
   more boards are being brought up.
 * armv6 (the Raspberry Pi Zero) isn't part of the release.
 

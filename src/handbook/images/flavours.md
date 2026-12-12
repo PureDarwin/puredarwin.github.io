@@ -10,14 +10,14 @@ arguments, which change often.
 | --- | --- |
 | `image-minimal` | A small image that boots to a shell. Used for most boot testing |
 | `image-wayland` | The Argon desktop with the GPU and Wi-Fi drivers and the built-in apps. Also built as `image-argon`. This is the "Desktop" download |
-| `image-nvidia` | The same desktop with NVIDIA's 580 driver, for Maxwell, Pascal and Volta cards |
+| `image-nvidia` | The same desktop with NVIDIA's 580 driver. Tested on a Quadro K620 and a Tesla P100 only, and the desktop is drawn on the CPU |
 | `image` | The full image: every GPU and Wi-Fi driver, and both 64-bit and 32-bit UEFI and BIOS boot on one disk |
 | `image-sb` | The full image signed for Secure Boot. See [Secure Boot](secure-boot.md) |
 | `image-wayland-minimal` | The desktop session on a small base |
 | `image-debug` | Built against the debug kernel |
 | `image-amdgpu-debug` | The desktop with extra GPU driver logging, to find out why a driver gives up |
 | `image-hfs` | An HFS+ root instead of ext4 |
-| `image-apfs` | An APFS root |
+| `image-apfs` | An APFS root. Experimental: APFS isn't feature complete and its tools are missing |
 | `image-installer`, `iso-installer` | An install and rescue drive, with the disk tools and the installer |
 | `image-virtio-drm` | For virtual machines with a virtio GPU |
 
@@ -42,7 +42,7 @@ can't read ext4 without our driver, but it reads HFS+ without any help.
 | `image-arm64-t8103` | Apple M1 machines. Work in progress |
 | `ramdisk-arm64-*` | RAM disk images for boards that load the system into memory, such as the Allwinner, Tegra and Snapdragon boards |
 | `bootimg-arm64-*` | Android boot images, for phones |
-| `image-riscv64-virt-minimal` | QEMU's riscv64 virt machine |
+| `image-riscv64-virt-minimal` | QEMU's riscv64 virt machine. Last tested a few months ago, when it booted to a shell in QEMU. It hasn't been checked since, and a build check is in progress |
 
 ## Settings for a New Flavour
 
@@ -52,7 +52,7 @@ These are the `image.nix` settings you meet when you add a flavour:
 | --- | --- |
 | `espMB` | Size of the EFI system partition, the small FAT partition the firmware reads |
 | `rootMB` | Size of the root partition |
-| `rootFsType` | `ext4` or `hfs` |
+| `rootFsType` | `ext4`, `hfs` or `apfs` |
 | `efiBinary` | `BOOTX64.EFI`, or `BOOTAA64.EFI` on arm64 |
 | `useRamdisk`, `ramdiskMB` | Put the root filesystem in a RAM disk, and its size |
 | `ramdiskPrune` | Paths to leave out of the RAM disk |

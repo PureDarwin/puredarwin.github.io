@@ -27,7 +27,7 @@ and buses.
 | `PDRiscvPlatformExpert` | `riscv-virtio`, `qemu,virt`, `sophgo,sg2002` | QEMU's RISC-V virt machine and the Sophgo SG2002 |
 
 `nix/boards.nix` lists the arm64 kernels that are built, one per board: `virt`, `virtamp`,
-`virt4k`, `bcm2837`, `sun50i`, `t8010`, `s8000`, `t8103`, `sc8280xp` and `sdm670`. The
+`virt4k`, `bcm2837`, `sun50i`, `t8010`, `s8000`, `t8103` and `sc8280xp`. The Pixel 3a (SDM670) uses the `sc8280xp` kernel. The
 [Targets](../targets.md) section covers the boards themselves.
 
 ## Allwinner sun50i: H616 and H618
@@ -39,7 +39,7 @@ and buses.
 | `PDDRMpanfrost` | `allwinner,sun50i-h616-mali` | The Mali-G31 GPU, for Mesa's panfrost |
 
 The sun50i build carries a launchd job that runs DHCP on the EMAC at boot, and a RAM disk
-with Mesa and `pdgltri` for testing the GPU.
+with Mesa's panfrost and `panfrostprobe` for testing the GPU.
 
 ## Allwinner sun60i: A733
 

@@ -3,9 +3,9 @@
 The Orange Pi Zero 3 is a small board with an Allwinner H618, a 4-core Cortex-A53 SoC.
 The H616 is the same chip family, and PureDarwin treats both as the `sun50i` board.
 
-This port is in bringup. The board support is in the tree, but it hasn't been confirmed
-to reach a shell on hardware. Treat everything on this page as untested unless it says
-otherwise.
+This port is in bringup. OpenGL runs on hardware: a spinning GL triangle ran. A desktop
+hasn't been tested on it yet. Treat everything else on this page as untested unless it says
+otherwise. Images are planned for 2026.12.1.
 
 ## What's There
 

@@ -30,7 +30,7 @@ So in 2026.12, Secure Boot lets PureDarwin boot on machines where Secure Boot ha
 for example next to Windows, without turning it off. It does not yet protect the system from
 someone with physical access or write access to the EFI partition.
 
-The fix is planned for 2026.12.1 or the next release: a list of the files' SHA-256 hashes,
+The fix is planned, but not scheduled for a release yet: a list of the files' SHA-256 hashes,
 signed with the same key as the loader and checked by the loader through the shim, and under
 Secure Boot no lookups on other disks, no network fallback and no single-user key.
 
