@@ -89,7 +89,7 @@ Most services write to a file in `/var/log`. The ones you'll look at most:
 | `/var/log/crashreporterd.log` | The crash reporter |
 | `/var/log/pdappinstall.log` | Apps copied into or removed from `/Applications` (root only) |
 
-Not every file exists on every image; a log appears when its service first writes to it.
+Not every file exists on every image. A log appears when its service first writes to it.
 
 Read them with the Logs app, or from Terminal:
 

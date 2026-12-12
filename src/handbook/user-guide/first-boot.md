@@ -24,8 +24,8 @@ Assistant app that asks for a language, a time zone or a network. Set those late
 ## The Login Screen
 
 After the first boot, the login screen shows the picture, the full name and a password
-field for one account. If there are several accounts, the others sit to either side;
-click one to choose it. The bottom of the screen has **Sleep**, **Restart** and
+field for one account. If there are several accounts, the others sit to either side.
+Click one to choose it. The bottom of the screen has **Sleep**, **Restart** and
 **Shut Down** buttons. The top shows the system name, its version and the computer's
 host name.
 
@@ -118,7 +118,7 @@ sudo dsuser delete NAME
 ```
 
 `-a` makes the new account an administrator. `delete -r` also removes the home folder.
-`passwd` asks for the new password when you leave out `-p`; leave it out, so the password
+`passwd` asks for the new password when you leave out `-p`. Leave it out, so the password
 doesn't end up in your shell history.
 
 ## Fingerprint Login

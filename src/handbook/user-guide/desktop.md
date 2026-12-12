@@ -109,7 +109,7 @@ a shortcut. The View menu switches between icons and a list.
 
 **Move to Trash** keeps items in the Trash until you empty it, and **Put Back** returns
 them where they came from. **Delete Immediately...** removes items for good after you
-confirm. Items in `/Applications` can't go to the Trash; Finder deletes them for good,
+confirm. Items in `/Applications` can't go to the Trash. Finder deletes them for good,
 after it asks for confirmation and an administrator's password.
 
 ### Desktop Icons
@@ -127,7 +127,7 @@ administrator, so Finder asks for permission:
 
 1. Drag an app into Applications, or paste it there.
 2. A dialog asks for an administrator's name and password. Finder itself never sees
-   the password; a separate system service shows the dialog and checks it.
+   the password. A separate system service shows the dialog and checks it.
 3. A root helper copies the app in. A window with a progress bar shows while it copies.
 
 The helper only copies `.app` bundles directly into `/Applications`, and only removes
@@ -140,7 +140,7 @@ can read.
 
 ## Windows
 
-Apps draw their own window frames and title bars, as on macOS; the compositor adds no
+Apps draw their own window frames and title bars, as on macOS, and the compositor adds no
 border of its own. Most apps have **Minimize** (Command-M) and **Zoom** in their
 Window menu. The compositor starts with rounded, shadowed windows.
 

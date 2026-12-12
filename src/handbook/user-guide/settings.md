@@ -38,8 +38,8 @@ in `boot-args.txt` on the EFI partition. Edit them and click **Save**. The line 
 the field tells you whether the saved arguments match the running system or apply at
 the next start.
 
-Be careful here. Wrong boot arguments can stop the system from starting. If that
-happens, see [Troubleshooting](troubleshooting.md#the-system-doesnt-start-after-changing-boot-arguments).
+Be careful here. Wrong boot arguments can stop the system from starting. If that happens, see
+[Troubleshooting](troubleshooting.md#the-system-doesnt-start-after-changing-boot-arguments).
 
 The pane also shows the startup disk and the firmware type.
 
@@ -52,7 +52,7 @@ itself can't be turned off from here.
 ### Kernel Extensions
 
 The kernel extensions on the system, their family, and whether a driver of theirs is
-running. This pane only shows; it doesn't load or unload anything.
+running. This pane only shows. It doesn't load or unload anything.
 
 ### Session
 

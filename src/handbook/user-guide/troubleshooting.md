@@ -23,7 +23,7 @@ Like](../images/hardware.md#what-a-healthy-boot-looks-like).
 If the screen stays empty after login, or the menu bar or Dock is missing:
 
 1. Open **Settings > Session**. It shows whether the compositor, the menu bar and the
-   Dock are running. **Restart Session** restarts the compositor; open windows close.
+   Dock are running. **Restart Session** restarts the compositor, and open windows close.
 2. If you have a console, a serial port or SSH, read the session's log:
    ```
    tail -100 /var/log/argon.log
@@ -48,7 +48,7 @@ If the screen stays empty after login, or the menu bar or Dock is missing:
 
 The boot arguments are in `\EFI\BOOT\boot-args.txt` on the EFI partition. Mount that
 partition on another computer and fix or empty the file. Save it under its long name,
-`boot-args.txt`; see [Boot Chain](../images/boot-chain.md#2-loader-work) for why that
+`boot-args.txt`. See [Boot Chain](../images/boot-chain.md#2-loader-work) for why that
 matters.
 
 ## Kernel Panics
@@ -76,7 +76,7 @@ sudo tail -c +5 /sys/firmware/efi/efivars/PDPanicLog-0f1e4b6a-7c3d-4e2f-9a5b-504
 ```
 
 The first 4 bytes Linux shows are the variable's attributes, which `tail -c +5` skips.
-The rest is plain text. This hasn't been tested as a step-by-step recipe; if it fails,
+The rest is plain text. This hasn't been tested as a step-by-step recipe. If it fails,
 check that the file exists with `ls /sys/firmware/efi/efivars | grep PDPanicLog`.
 
 The kernel writes the variable only once per panic. It isn't written on arm64 boards.
@@ -84,7 +84,7 @@ The kernel writes the variable only once per panic. It isn't written on arm64 bo
 ### The Kernel Log on Disk
 
 The last kernel messages before a panic or a hang are usually in
-`/var/log/dmesg-boot.0.txt` or `/var/log/dmesg-boot.1.txt`; the saver writes them every
+`/var/log/dmesg-boot.0.txt` or `/var/log/dmesg-boot.1.txt`. The saver writes them every
 2 seconds, taking turns. After the crash, start PureDarwin again and read them, or mount
 the root partition from another computer. On most images it's ext4, which Linux reads.
 
