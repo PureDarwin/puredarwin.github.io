@@ -111,7 +111,7 @@ this release didn't forget where the project came from.
 
 ## What Landed
 
-The short version of four months, by area. [Trim this later]
+The short version of four months, by area.
 
 ### No More Apple SDK
 
