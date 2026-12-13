@@ -47,8 +47,9 @@ A compatibility stub in an archive can alias onto itself and recurse infinitely,
 the same time prevent the real libc implementation from being pulled in. The tell is a
 self-referential `bl` in the disassembly of the function.
 
-Related: an exported bootstrap `posix_memalign` that failed for alignments over 16
-silently poisoned libOSMesa and libc++abi. The result was a blank render with no error, and hidden visibility fixed it.
+Related: an exported bootstrap `posix_memalign` that failed for alignments over 16 silently poisoned
+libOSMesa and libc++abi. The result was a blank render with no error, and hidden visibility fixed
+it.
 
 ## Untracked Files Are Invisible to the Flake
 
@@ -90,7 +91,8 @@ that look like memory corruption.
 
 ## Do Not Guess at Include Guards
 
-When you add to a vendored header, read its guard instead of assuming the usual name. Getting it wrong produces a header that's included twice or not at all.
+When you add to a vendored header, read its guard instead of assuming the usual name. Getting it
+wrong produces a header that's included twice or not at all.
 
 ## dlerror Can Lie
 

@@ -2,7 +2,8 @@
 
 August 23, 2026 - [Vali](https://github.com/Vali0004)
 
-![PureDarwin running Xfce under Xwayland on sway, with the LunarG Vulkan cube on Mesa, Wine, and fastfetch reporting Darwin 20.5.0](/img/news/2026/news-cover-road-to-20-5-0-wide.jpg)
+![PureDarwin running Xfce under Xwayland on sway, with the LunarG Vulkan cube on Mesa, Wine, and
+fastfetch reporting Darwin 20.5.0](/img/news/2026/news-cover-road-to-20-5-0-wide.jpg)
 
 PureDarwin is preparing its first release in eight years, and the first one with a
 graphical desktop since PureDarwin Xmas in 2007. This post covers where the system
@@ -52,7 +53,7 @@ That archive was made from a full, non-shallow clone. I ran `git fsck` to recove
 objects that were otherwise unreferenced, then pushed every ref with `--mirror`,
 including pull request refs. The old history, branches and tags are all preserved, as
 are the now-archived wiki and the surrounding repositories. Nothing was deleted or
-purged; it was archived instead. Stale pull requests and issues in the main repository
+purged, it was archived instead. Stale pull requests and issues in the main repository
 were closed as part of the same cleanup.
 
 We owe that much to everyone who has worked on PureDarwin over the years. The history is
@@ -113,7 +114,7 @@ putting a version number on.
 After that, the work is grouped rather than scheduled:
 
 - Move Wine from the X11 driver to a proper Wayland driver.
-- Update WebKitGTK to land a modern browser. Most of the tree compiles; gettext is the
+- Update WebKitGTK to land a modern browser. Most of the tree compiles, and gettext is the
   current blocker.
 - Fix outstanding Xorg bugs, and move to better alternatives where they exist.
 - More drivers and better hardware support: further NetBSD drivers ported across, and
@@ -122,7 +123,7 @@ After that, the work is grouped rather than scheduled:
   thinnest part of the system, and they are the difference between a Unix that boots and
   a Darwin that can run Darwin software.
 - Move to later Darwin components where that is possible without the closed-source SDK.
-  Big Sur is what we target now; Tahoe is where we are heading.
+  Big Sur is what we target now, and Tahoe is where we are heading.
 - Describe a PureDarwin system with a NixOS-style `configuration.nix`, backed by a
   nixpkgs-compliant package set called pdpkgs that falls through to nixpkgs where it
   does not need to differ. The alternative is inventing a build system, and that means
@@ -158,7 +159,7 @@ read that one first.
 
 There is now a written contribution policy, in `CONTRIBUTING.md`. The short version:
 
-Development happens on `next`; each release is frozen onto `main`. New contributors
+Development happens on `next`, and each release is frozen onto `main`. New contributors
 should work on Nix packages, and changes to existing kernel or system-library
 implementations from first-time contributors are closed without review. That restriction
 is about blast radius rather than gatekeeping: these components all depend on each
@@ -180,7 +181,7 @@ got written.
 
 Grab an image and boot it. `nix build .#image-minimal` and `nix run .#vm` on a Linux
 host with Nix, and the Handbook has the full version. If it does not boot on your
-hardware, that is worth a bug report; real machines are where the interesting problems
+hardware, that is worth a bug report: real machines are where the interesting problems
 still live.
 
 If your skills are not in kernels, that is fine and possibly better. Packaging is the

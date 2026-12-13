@@ -2,6 +2,10 @@
 
 This category contains the latest news and an archive of old news.
 
+### [PureDarwin 2026.12: A Fresh Start](/news/PureDarwin-2026-12-A-Fresh-Start.md)
+December 13, 2026 - "Our first release in eight years, on Darwin 25.5."
+
+
 ### [The Road to 20.5.0](/news/The-Road-to-20-5-0.md)
 August 23, 2026 - "The first release in eight years, and the first graphical desktop since Xmas in 2007 - this time with no binary blobs."
 

@@ -20,8 +20,9 @@ which.
 
 The result today:
 
-* PureDarwin's kernel, based on Apple's current XNU release. The system reports itself as
-  Darwin 26.5, so programs built for that version find what they expect.
+* PureDarwin's kernel, based on Apple's current XNU release. The kernel reports
+  Darwin 25.5, and programs see macOS 26.5 (build 25F74), so programs built for that version
+  find what they expect.
 * On x86_64 PCs, a desktop called Argon, with drivers for AMD, Intel and NVIDIA
   graphics cards.
 * On arm64, a shell in QEMU and a desktop on the NVIDIA Jetson TX1, with more boards in

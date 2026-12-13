@@ -15,8 +15,9 @@ You won't need any files from Apple. The build makes its own SDK, the set
 of headers programs are compiled against, from open source headers. See
 [The SDK](building/apple-sdk.md).
 
-A Mac can build some parts, such as the kernel and libSystem, but not disk images. Only
-Linux builds a whole system today.
+Linux is the build host we test every release on. Macs work too: a full image has been
+built on an Intel Mac Pro, and PureDarwin has been built on Apple silicon, but Mac builds
+aren't tested as regularly and may need fixes along the way.
 
 ## Build an Image
 
@@ -42,8 +43,9 @@ have no effect, run `git status` first.
 nix run .#vm
 ```
 
-This starts QEMU, a machine emulator, with UEFI firmware, 4 GB of memory and the serial
-console in your terminal. If your computer has KVM, `nix run .#kvm` is much faster, and it also forwards port 2222 on your computer to the guest's SSH port.
+This starts QEMU, a machine emulator, with UEFI firmware, 4 GB of memory and the serial console in
+your terminal. If your computer has KVM, `nix run .#kvm` is much faster, and it also forwards port
+2222 on your computer to the guest's SSH port.
 
 A good boot prints kernel messages, starts every CPU, mounts the root filesystem, starts
 launchd and leaves you at a `#` prompt. [What a Healthy Boot Looks
@@ -61,7 +63,8 @@ If it doesn't get that far, [Debugging](debugging.md) explains how to read the b
 
 ## Building One Part
 
-You don't need to build a whole image to work on one part of the system. Disk images are the flake's packages, and everything else is grouped by kind:
+You don't need to build a whole image to work on one part of the system. Disk images are the flake's
+packages, and everything else is grouped by kind:
 
 ```
 nix build .#kernel.kernel          # the x86_64 kernel

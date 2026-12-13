@@ -10,7 +10,7 @@
 # The base URL is set by PDIMAGES_BASE_URL, and defaults to the one below.
 # Lines starting with # and blank lines are ignored.
 
-release.wayland	hydra	The Argon desktop on Wayland, with AMD, Intel and NVIDIA (nouveau) GPU drivers, Wi-Fi, the built-in apps and Wine. Boots from UEFI, including 32-bit UEFI.	Desktop (Argon, Wayland)
+release.wayland	hydra	The Argon desktop on Wayland, with AMD, Intel and NVIDIA (nouveau) GPU drivers, Wi-Fi, the built-in apps, the Web browser and Wine. Boots from 64-bit UEFI.	Desktop (Argon, Wayland)
 release.nvidia-580	hydra	The Argon desktop with NVIDIA's own 580 driver, for Maxwell, Pascal and Volta cards.	Desktop with NVIDIA driver
 release.minimal	hydra	A small x86_64 image that boots to a shell. No desktop, no GPU drivers and no Wine. We use it for boot testing.	Minimal (shell only, no desktop)
 release.arm64-virt-minimal	hydra	A small arm64 image for QEMU's virt machine that boots to a shell. No desktop.	arm64 VM (shell only)
