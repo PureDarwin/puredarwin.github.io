@@ -89,7 +89,8 @@ PCIe, nested buses in the arm64 platform expert, and most recently Wi-Fi, which 
 He also took the Adreno driver I first designed for the MSM8916 and extended it to the X13s's
 Adreno 690, so the X13s now runs OpenGL through freedreno and Vulkan through turnip, enough
 for SuperTuxKart on its Vulkan renderer.
-[Check the X Elite status at publication]. Thanks man, I know you're really busy with work, and
+On the X Elite, the kernel now starts and gets through its early memory setup, and the
+interrupt controller is next. Thanks man, I know you're really busy with work, and
 I really appreciate all the help.
 
 **Luiz Ribeiro** ([luizribeiro](https://github.com/luizribeiro)) filled in libSystem
