@@ -187,8 +187,9 @@ interface.
 
 The full `image` boots from 64-bit UEFI, BIOS, and, in QEMU so far, 32-bit UEFI, all
 from one disk. `image-sb` boots with Secure Boot turned on, through a shim signed by
-Microsoft and a loader signed with the PureDarwin key, which you enroll once. It's built
-locally for now, until the build server has a signing service. Besides ext4, the root can
+Microsoft and a loader signed with the PureDarwin key, which you enroll once. That key lives on
+a hardware key and never touches the build server: release images are signed by hand when they're
+published. Besides ext4, the root can
 be HFS+ or APFS, with `image-hfs` and `image-apfs`.
 
 There are now two ways to get images. Releases are signed and published on GitHub, heavily
@@ -213,23 +214,14 @@ kernel starts on one and gets through its early memory setup. The Qualcomm QCM22
 
 ## What's Next
 
-The [Roadmap](/handbook/roadmap.md) says the next release is about making what exists
-ready to hand to someone who isn't a developer, with x86_64 as the release target. Before
-2026.12 ships:
+2026.12 is out, for x86_64 PCs, QEMU and the Lenovo ThinkPad X13s. It ships as fully installed
+disk images rather than an installer. Until hardware drivers are sorted out across more machines,
+an image you write to a disk or boot in a virtual machine is the most reliable way to get a
+working system.
 
-* Everything that makes the system work lives in the repository and builds from it, with
-  no hand-made overlays and no binaries we can't rebuild.
-* Screenshot tests cover the desktop and the built-in apps, so a change that breaks how
-  something looks is caught before it lands.
-* A new user can get through the first boot on their own.
-* There's a list of which programs work, which work in part and which don't, and each
-  entry has a test behind it.
-* The licensing and clean-room audit is finished, and every component's origin is
-  written down.
-
-2026.12 will ship as fully installed disk images rather than an installer. Until hardware
-drivers are sorted out across more machines, an image you write to a disk or boot in a
-virtual machine is the most reliable way to get a working system.
+Next is 2026.12.1, a maintenance release with fixes for what people run into on real machines.
+After that, 2027.1 brings native ports of Firefox and Ladybird, and laptop sleep and battery
+support. The [Roadmap](/handbook/roadmap.md) lists what's planned for each.
 
 ## How to Help
 
@@ -238,9 +230,9 @@ desktop, and `nix run .#kvm` boots it with KVM, which is much faster than plain 
 Started](/handbook/getting-started.md) has the full version. If it doesn't boot on your hardware,
 that's worth a bug report. Real machines are where the interesting problems still live.
 
-If your skills aren't in kernels, that's fine. Packaging is still the most useful thing a
-new contributor can do, and [Contributing](/handbook/contributing.md) explains where to
-start. Testing on hardware we don't own, reports about programs that do or don't run, and
-artwork are all wide open, that last one especially.
+If your skills aren't in kernels, that's fine. Testing on hardware we don't own is the most
+useful thing right now, and so are reports about programs that do or don't run. Packaging and
+artwork are wide open too, artwork especially. [Contributing](/handbook/contributing.md)
+explains where to start.
 
 Come and say hello on [Discord](https://discord.gg/9kz8XXRRcT).
