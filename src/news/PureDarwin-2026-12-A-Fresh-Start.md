@@ -33,8 +33,7 @@ None of that would exist without other people's work. Thank you to the Haiku pro
 whose MIT-licensed FreeBSD compatibility code fbsdkpi is built on, to the FreeBSD
 project for LinuxKPI, libnv and the drivers themselves, to the drm-kmod maintainers for
 their port of the Linux GPU drivers, and to Daniil Tatianin for uACPI, which our ACPI
-platform driver is built on. [Name anyone else involved, for example people who helped
-directly or answered questions.]
+platform driver is built on.
 
 Meanwhile, small things kept stacking up on 20.5, and each one had to be done twice. Once 26.5
 reached parity with 20.5, maintaining both stopped being worthwhile, so the work moved to
@@ -231,9 +230,6 @@ ready to hand to someone who isn't a developer, with x86_64 as the release targe
 2026.12 will ship as fully installed disk images rather than an installer. Until hardware
 drivers are sorted out across more machines, an image you write to a disk or boot in a
 virtual machine is the most reliable way to get a working system.
-
-After that comes a request for comments on the release. [Say what it asks for and where
-to answer.]
 
 ## How to Help
 
