@@ -220,6 +220,7 @@ an image you write to a disk or boot in a virtual machine is the most reliable w
 working system.
 
 Next is 2026.12.1, a maintenance release with fixes for what people run into on real machines.
+The [tracker](/tracker/releases/2026.12.1.md) lists everything planned for it.
 After that, 2027.1 brings native ports of Firefox and Ladybird, and laptop sleep and battery
 support. The [Roadmap](/handbook/roadmap.md) lists what's planned for each.
 
