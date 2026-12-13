@@ -209,8 +209,8 @@ Wi-Fi, among other things. riscv64 builds and is being brought up in QEMU.
 
 The Lenovo ThinkPad X13s now has its own port, maintained by Joseph Diragi, with Wi-Fi working and
 GPU acceleration on its Adreno 690: OpenGL through freedreno and Vulkan through turnip. The driver
-grew out of the MSM8916 one, and Snapdragon X Elite machines are next. [Check the X Elite status at
-publication.] The Qualcomm QCM2290 is the newest port and boots to a serial shell.
+grew out of the MSM8916 one, and Snapdragon X Elite machines are next: the
+kernel starts on one and gets through its early memory setup. The Qualcomm QCM2290 is the newest port and boots to a serial shell.
 
 ## What's Next
 
