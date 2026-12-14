@@ -3,9 +3,50 @@
 The flake ships runners so you don't have to remember QEMU invocations. Each is a `nix
 run` app.
 
+On x86, use `nix run .#kvm` whenever your computer has KVM (`/dev/kvm` exists). `nix run
+.#vm` emulates the CPU with TCG. It works anywhere, but it's many times slower, so keep it
+for computers without KVM and for testing TCG itself.
+
+To run a release image you downloaded, see [Try a Release](../getting-started.md#try-a-release).
+The runners also run straight from a tag, without a checkout:
+`nix run github:PureDarwin/PureDarwin/v2026.12#kvm`.
+
+## nix run .#kvm
+
+The recommended runner on x86: the same system, accelerated, and set up for day-to-day use.
+
+```
+-machine q35,accel=kvm -cpu host -vga std
+virtio-net with hostfwd tcp::2222-:22
+```
+
+The disk controller is selectable with `PUREDARWIN_VM_DISK`: the default is AHCI
+(ich9-ahci with an ide-hd), or `virtio-blk-pci`. Being able to switch matters, because
+the two exercise completely different driver paths.
+
+With the network forward in place you can `ssh -p 2222 user@localhost` into the guest
+once sshd is running. The images log in as `user`, not root, with the password set on the
+first boot. `PUREDARWIN_VM_SSH_PORT` picks another port for a second machine.
+
+The CPU model is `host`. Set `PUREDARWIN_VM_CPU`, or `PUREDARWIN_KVM_CPU`, which wins when
+both are set, to change it, for example `host,-avx512f` to hide a CPU feature from the guest.
+
+### GPU Acceleration
+
+`PUREDARWIN_VM_VENUS=1` replaces the VGA device with a virtio-gpu that runs the guest's
+Vulkan, and through it Metal and OpenGL, on your own GPU with Venus:
+
+```
+PUREDARWIN_VM_VENUS=1 PUREDARWIN_VM_DISPLAY="sdl,gl=on" PUREDARWIN_VM_DISK=virtio nix run .#kvm
+```
+
+Without `PUREDARWIN_VM_DISPLAY` it renders headless (`egl-headless`), which is what automated
+tests use. The runner uses the Mesa from the flake for QEMU, so it doesn't depend on the
+host's drivers. `PUREDARWIN_VM_SYSTEMGL=1` uses the host's instead.
+
 ## nix run .#vm
 
-This is the default runner, and it works without KVM.
+The runner for computers without KVM. It emulates the CPU, so it's slow.
 
 ```
 qemu-system-x86_64 -M q35 -m 4096 -smp 4 -vga std \
@@ -26,22 +67,6 @@ Notes on the choices:
 * The extra PCI MMIO window, because the default is too small for what the firmware
   wants to map.
 * `-no-reboot -no-shutdown`, so a panic leaves the machine on screen for you to read.
-
-## nix run .#kvm
-
-Same system, accelerated, and set up for day-to-day use.
-
-```
--machine q35,accel=kvm -cpu host -vga std
-virtio-net with hostfwd tcp::2222-:22
-```
-
-The disk controller is selectable with `PUREDARWIN_VM_DISK`: the default is AHCI
-(ich9-ahci with an ide-hd), or `virtio-blk-pci`. Being able to switch matters, because
-the two exercise completely different driver paths.
-
-With the network forward in place you can `ssh -p 2222 root@localhost` into the guest
-once sshd is running.
 
 ## nix run .#arm64-virt
 
@@ -70,11 +95,20 @@ window, the other boots through U-Boot.
 
 | Variable | Effect |
 | --- | --- |
-| `PUREDARWIN_IMAGE` | Image to boot. Otherwise the runner looks for `./puredarwin.img` then `./result/puredarwin.img` |
+| `PUREDARWIN_IMAGE` | Image to boot. Otherwise the x86 runners look in `.` and then `./result/` for `puredarwin.img`, `puredarwin-minimal.img`, `puredarwin-wayland.img`, `puredarwin-wayland-minimal.img` and `puredarwin-wayland-dev.img`, in that order |
 | `PUREDARWIN_VM_MEMORY` | Guest RAM in MB |
 | `PUREDARWIN_VM_SMP` | CPU count |
 | `PUREDARWIN_VM_VGA` | VGA device |
 | `PUREDARWIN_VM_DISK` | `ahci` or `virtio` (kvm runner) |
+| `PUREDARWIN_VM_CPU`, `PUREDARWIN_KVM_CPU` | CPU model and features, `host` by default under KVM |
+| `PUREDARWIN_VM_VENUS` | `1` for the Venus virtio-gpu on the host GPU |
+| `PUREDARWIN_VM_DISPLAY` | QEMU display, such as `sdl,gl=on`, `gtk` or `none` |
+| `PUREDARWIN_VM_HOSTMEM` | Venus host memory window, `1G` by default |
+| `PUREDARWIN_VM_RENDERNODE` | Host GPU for headless Venus, `/dev/dri/renderD128` by default |
+| `PUREDARWIN_VM_SYSTEMGL` | `1` to use the host's GL and Vulkan drivers instead of the flake's Mesa |
+| `PUREDARWIN_VM_AUDIODEV` | QEMU audio backend for the HD Audio device, such as `pipewire` or `pa`, `none` by default |
+| `PUREDARWIN_VM_SSH_PORT` | Host port forwarded to the guest's SSH, `2222` by default |
+| `PUREDARWIN_VM_QEMU` | The QEMU binary to run |
 | `PUREDARWIN_VM_STATE_DIR` | Where OVMF variables are kept, default `./.puredarwin-vm` |
 | `PUREDARWIN_OVMF_CODE`, `PUREDARWIN_OVMF_VARS`, `PUREDARWIN_OVMF_VARS_TEMPLATE` | Override the firmware |
 
