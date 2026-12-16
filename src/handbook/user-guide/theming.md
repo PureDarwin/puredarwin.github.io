@@ -278,10 +278,11 @@ Keep a copy of the shipped theme first, so you can go back:
 sudo cp /System/Library/Themes/Default.plist /System/Library/Themes/Default.plist.orig
 ```
 
-Check your theme before you install it. `plutil` says `OK` when the file parses:
+Check your theme before you install it. This prints `OK` when the file parses, and the
+error with its line number when it doesn't:
 
 ```
-plutil -lint MyTheme.plist
+python3 -I -c 'import plistlib,sys; plistlib.load(open(sys.argv[1],"rb")); print("OK")' MyTheme.plist
 ```
 
 Then put it in place:
@@ -443,7 +444,7 @@ backgrounds.
 </plist>
 ```
 
-Save it as `Graphite.plist`, check it with `plutil -lint Graphite.plist`, and install it
+Save it as `Graphite.plist`, check it as shown above, and install it
 as described above.
 
 Some apps draw parts of their windows with their own fixed colours, Settings among them,
@@ -453,13 +454,13 @@ so a dark theme leaves light patches in those apps.
 
 * Start small. Set a few colours and metrics, install, log out and look, then add more.
   Everything you leave out keeps its usual look.
-* Any text editor works. Keep the file valid XML and run `plutil -lint` after each
-  change. A file that doesn't parse is ignored as a whole, and the built-in look is used.
+* Any text editor works. Keep the file valid XML and run the check above after
+  each change. A file that doesn't parse is ignored as a whole, and the built-in look is used.
 * To find the right numbers for a colour, divide each 0 to 255 value by 255. `#3A7BD5`
   is `"0.227 0.482 0.835"`.
 * A language model can write a theme for you. Give it this page, the look you want, and
   ask for a complete property list using only the keys listed here. Check what comes
-  back with `plutil -lint`, and look out for made-up keys: AppKit ignores any key it
+  back with the check above, and look out for made-up keys: AppKit ignores any key it
   doesn't know, so a wrong key does nothing rather than failing.
 * Give a part a `.dark` version when it should look different in dark mode, such as
   `dockBackground.dark`.
