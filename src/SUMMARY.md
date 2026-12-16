@@ -17,6 +17,7 @@
 	- [First Boot and Login](handbook/user-guide/first-boot.md)
 	- [The Desktop](handbook/user-guide/desktop.md)
 	- [Settings](handbook/user-guide/settings.md)
+	- [Themes](handbook/user-guide/theming.md)
 	- [Networking](handbook/user-guide/networking.md)
 	- [Apps](handbook/user-guide/apps.md)
 	- [The Command Line](handbook/user-guide/command-line.md)

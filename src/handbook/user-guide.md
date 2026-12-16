@@ -21,6 +21,8 @@ where it can. It isn't macOS, though. Where it differs, this guide says so.
 * [The Desktop](user-guide/desktop.md): the menu bar, About PureDarwin, the Dock,
   Finder, windows and keyboard shortcuts.
 * [Settings](user-guide/settings.md): every pane in the Settings app.
+* [Themes](user-guide/theming.md): writing and installing your own theme, and every
+  key a theme can set.
 * [Networking](user-guide/networking.md): Ethernet, Wi-Fi from the menu bar and from
   the command line with `wifiutil`.
 * [Apps](user-guide/apps.md): the apps that come with the system, and how to install

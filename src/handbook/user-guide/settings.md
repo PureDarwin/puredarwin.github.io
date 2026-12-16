@@ -17,6 +17,7 @@ administrator's name and password when you make the change.
 
 * **Theme**: Light, Dark or Auto, and an accent colour. Dark mode is saved, but apps
   draw it only once their toolkit supports a dark appearance, so many apps stay light.
+  To change more of the look, see [Themes](theming.md).
 * **Wallpaper**: Sunset, Lagoon, Dusk or Graphite.
 * **Dock**: its size, and **Magnify on hover**.
 
