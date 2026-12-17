@@ -191,6 +191,8 @@ The ones you'll most likely hit:
   setuid support, and clang can compile but there's no linker to finish the job.
 * Chrome 158 ran, Chrome 159 doesn't. Wine may have regressed since it was last tested, and the
   built-in browser was a late addition and it shows.
+* The built-in browser, Web, can freeze at launch: no window, one core at full use. A toolbar
+  update kept running forever, so the window never got drawn. That one is fixed in 2026.12.1.
 * Booting from a USB stick is slow, and a busy app writing to it could make the whole desktop
   stutter.
 * The MacPorts installer stops partway through.
