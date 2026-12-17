@@ -2,6 +2,10 @@
 
 This category contains the latest news and an archive of old news.
 
+### [How We Shipped PureDarwin 2026.12](/news/How-We-Shipped-PureDarwin-2026-12.md)
+December 16, 2026 - "How 2026.12 was built, signed and tested, what people found, and the hotfix."
+
+
 ### [PureDarwin 2026.12: A Fresh Start](/news/PureDarwin-2026-12-A-Fresh-Start.md)
 December 13, 2026 - "Our first release in eight years, on Darwin 25.5."
 

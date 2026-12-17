@@ -1,6 +1,7 @@
 # Summary
 
 - [News](news/_News.md)
+	- [How We Shipped PureDarwin 2026.12](news/How-We-Shipped-PureDarwin-2026-12.md)
 	- [PureDarwin 2026.12: A Fresh Start](news/PureDarwin-2026-12-A-Fresh-Start.md)
 	- [The Road to 20.5.0](news/The-Road-to-20-5-0.md)
 	- [Remembering Cliff Sekel](news/Remembering-Cliff-Sekel.md)
