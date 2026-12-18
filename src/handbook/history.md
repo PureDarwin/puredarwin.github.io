@@ -92,8 +92,17 @@ FreeBSD.
 ## Moving House
 
 The early project lived on Google Code and a Google Sites wiki. A SourceForge project followed
-at the end of 2009 and hosted prebuilt MacPorts packages for Darwin 9. When Google Code shut down,
-the project moved to GitHub: the [PureDarwin](https://github.com/PureDarwin/PureDarwin) repository
+at the end of 2009 and hosted prebuilt MacPorts packages for Darwin 9.
+
+In August 2012, with probono gone quiet, Daniel Bethe and Tyson Key tried to reboot the project.
+They asked for shared control of the website and code, proposed QEMU as the standard way to run
+PureDarwin ([qemu-discuss](https://lists.gnu.org/archive/html/qemu-discuss/2012-08/msg00054.html)),
+and worked out that Xmas boots on current QEMU with `-cpu core2duo`. probono resurfaced on 1
+September and opened up the site to the newcomers. In November 2012 rafirafi's Darwin 9.8 image,
+with rebuilt binary roots and working networking, was announced as "the first completely pure
+release of PureDarwin".
+
+When Google Code shut down, the project moved to GitHub: the [PureDarwin](https://github.com/PureDarwin/PureDarwin) repository
 dates from December 2014, and in July 2015 the old downloads, Xmas and Nano among them, were moved
 to [LegacyDownloads](https://github.com/PureDarwin/LegacyDownloads/releases) and the wiki was
 converted to Markdown. That wiki is the [Archive](../archive/_Archive.md) on this site.
