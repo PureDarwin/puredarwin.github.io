@@ -104,8 +104,12 @@ survives only in pieces. The state of things in July 2015 is set out in the very
 issue, [#1](https://github.com/PureDarwin/PureDarwin/issues/1). Adam Baxter (voltagex) asked
 whether the project was dead, and Tyson Key (vmlemon) explained that it wasn't, but that it was
 moving house for the second time after losing its Hetzner hosting, had no budget for build
-machines, and was struggling to keep up with Darwin releases Apple published only in part. Adam
-later found the project a build machine at MacStadium for a while. If you have old PureDarwin files, mail, IRC logs or builds, please get in touch, we
+machines, and was struggling to keep up with Darwin releases Apple published only in part. That
+same month Adam asked Rackspace's open source hosting program for space for the 300 to 500 MB
+images and a backup Git server, but the program wasn't taking new projects. Adam
+later found the project a build machine at MacStadium for a while.
+
+If you have old PureDarwin files, mail, IRC logs or builds, please get in touch, we
 are collecting what is left for an archive.
 
 ## Darwin 15 to 17
