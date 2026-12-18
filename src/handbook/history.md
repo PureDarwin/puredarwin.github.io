@@ -28,6 +28,16 @@ Core](../archive/developers/PureDarwin%20Core.md)), with
 2008 we released PureDarwin Xmas, a developer preview that ran as a virtual machine, with X11 and
 Window Maker on top of Darwin 9, and it got a warm welcome
 ([news](../archive/news/PureDarwin%20Xmas%20Developer%20Preview%20receives%20warm%20welcome.md)).
+
+![Darwin loading its kexts from HFS+ on a PC, photographed on 18 November 2008](/img/handbook/history/boot-2008-11-18.jpg)
+
+*Darwin loading its kexts on real hardware on 18 November 2008, a month before Xmas. Photo by
+Tyson Key (vmlemon).*
+
+![The PureDarwin Xmas desktop with Window Maker in QEMU](/img/handbook/history/xmas-2008-qemu.jpg)
+
+*PureDarwin Xmas in QEMU, with Window Maker and its dock. Screenshot by Tyson Key (vmlemon).*
+
 [PureDarwin Nano](../archive/users/PureDarwin-Nano.md), a minimal Darwin 9 system that boots to a
 shell, followed in December 2009
 ([news](../archive/news/PureDarwin%20Nano%2020091226%20available%20for%20download.md)). Along the
