@@ -65,7 +65,6 @@ is what they remember, so some details may not be exactly right.
   time on Darwin and to hack on FreeBSD instead.
 * Darwin then had only a closed source platform expert kext. Comparing its strings with Intel's
   ACPI reference implementation for FreeBSD, they found the strings matched almost completely.
-* People talked the project down so often that they came close to giving it up.
 
 They later left Darwin for about ten years on Linux, and went on to found helloSystem, a desktop on
 FreeBSD.
