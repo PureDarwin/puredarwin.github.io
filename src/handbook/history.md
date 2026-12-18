@@ -20,12 +20,13 @@ page).
 
 ## The First PureDarwin
 
-PureDarwin started out on Darwin 9 sources (see [PureDarwin
+Groundwork for PureDarwin started in 2006, led by Simon Peter (probonopd), and the project
+was formally founded in 2007. It started out on Darwin 9 sources (see [PureDarwin
 Core](../archive/developers/PureDarwin%20Core.md)), with
 [DarwinBuild](../archive/developers/Using%20DarwinBuild/DarwinBuild.md) and
 [MacPorts](../archive/developers/Using%20MacPorts/Using-MacPorts.md) as its main tools. In December
-2008 we released PureDarwin Xmas, a developer preview that ran as a virtual machine, and it got a
-warm welcome
+2008 we released PureDarwin Xmas, a developer preview that ran as a virtual machine, with X11 and
+Window Maker on top of Darwin 9, and it got a warm welcome
 ([news](../archive/news/PureDarwin%20Xmas%20Developer%20Preview%20receives%20warm%20welcome.md)).
 [PureDarwin Nano](../archive/users/PureDarwin-Nano.md), a minimal Darwin 9 system that boots to a
 shell, followed in December 2009
@@ -38,13 +39,63 @@ expert](../archive/news/Generic%20platform%20kext%20for%20PureDarwin.md)
 All of that work is kept in the [Archive](../archive/_Archive.md), along with the
 [old news posts](../archive/news/_News.md).
 
+## Moving House
+
+The early project lived on Google Code and a Google Sites wiki. A SourceForge project followed
+at the end of 2009 and hosted prebuilt MacPorts packages for Darwin 9. When Google Code shut down,
+the project moved to GitHub: the [PureDarwin](https://github.com/PureDarwin/PureDarwin) repository
+dates from December 2014, and in July 2015 the old downloads, Xmas and Nano among them, were moved
+to [LegacyDownloads](https://github.com/PureDarwin/LegacyDownloads/releases) and the wiki was
+converted to Markdown. That wiki is the [Archive](../archive/_Archive.md) on this site.
+
+## Darwin 15 to 17
+
+From 2016 the work moved to newer Darwin releases. Contributors published SDKs for Darwin 15.6,
+16.4 and 17 built only from Apple's open source releases, guides and scripts for building XNU
+on its own, and patched kexts for ATA, PS/2 and the platform expert. Between 2017 and 2020 the
+organisation gathered PureDarwin versions of the core libraries: libSystem, dyld, libobjc,
+libdispatch, CoreFoundation, PureFoundation, launchd and XPC, and more. William Kent (wjk)
+upgraded DarwinBuild, and his later CMake build work is the groundwork today's build still
+stands on.
+
+On July 1, 2018, Cliff Sekel (InSaneDarwin) released the [PureDarwin 17.4 test
+build](../news/PD17-4-released.md), a bootable Darwin 17 virtual machine for developers and the
+first bootable PureDarwin in years. Cliff led the project from then on, kept it alive through the
+quiet years, and pressed Apple directly to open source the pieces Darwin was missing. In November
+2024 he and KevDoy set out [a new direction](../news/A-New-Direction.md) with a graphical desktop
+as the goal. Cliff passed away in November 2025 ([Remembering Cliff
+Sekel](../news/Remembering-Cliff-Sekel.md)).
+
 ## PureDarwin Today
 
 The goal hasn't changed: make Darwin usable on its own. What has changed is how much is
-missing. Today's PureDarwin is built from Apple's current Darwin source, with our own
-bootloader and drivers in place of the binaries Apple used to ship, and a Nix build
-instead of DarwinBuild. The [Credits](credits.md) page lists what we've built on along
-the way.
+missing. In 2026 the project picked up again with a new bootloader,
+[xnu-loader](https://github.com/PureDarwin/xnu-loader), and a Nix build in place of DarwinBuild.
+A Darwin 20.5 development image came first ([The Road to 20.5.0](../news/The-Road-to-20-5-0.md)),
+then work moved to Apple's current XNU, and [PureDarwin
+2026.12](../news/PureDarwin-2026-12-A-Fresh-Start.md), based on Darwin 25.5, shipped on December
+13, 2026, the first release with a graphical desktop since Xmas. Today's PureDarwin is built from
+Apple's current Darwin source, with our own drivers in place of the binaries Apple used to ship.
+The [Credits](credits.md) page lists what we've built on along the way.
+
+## Timeline
+
+| Date | Event |
+|---|---|
+| 2006 | Groundwork for PureDarwin starts, led by Simon Peter (probonopd) |
+| 2007 | PureDarwin is formally founded |
+| 2008-12-26 | PureDarwin Xmas developer preview, Darwin 9 with X11 and Window Maker |
+| 2009-12-26 | PureDarwin Nano, a minimal Darwin 9 system |
+| 2009-12-28 | SourceForge project created, MacPorts packages for Darwin 9 follow |
+| 2014-12-07 | PureDarwin repository created on GitHub |
+| 2015-07-17 | Google Code downloads moved to GitHub LegacyDownloads |
+| 2016-2018 | SDKs for Darwin 15.6, 16.4 and 17, XNU build guides, core libraries |
+| 2018-07-01 | PureDarwin 17.4 test build, by Cliff Sekel |
+| 2024-11-03 | A New Direction, by KevDoy and Cliff Sekel |
+| 2025-11 | Cliff Sekel passes away |
+| 2026-03 | xnu-loader, the new bootloader |
+| 2026-10-17 | Darwin 20.5 development image tagged |
+| 2026-12-13 | PureDarwin 2026.12, based on Darwin 25.5 |
 
 ## Further Reading
 
