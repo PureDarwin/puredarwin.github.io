@@ -106,9 +106,11 @@ September and opened up the site to the newcomers. In November 2012 rafirafi's D
 with rebuilt binary roots and working networking, was announced as "the first completely pure
 release of PureDarwin".
 
-When Google Code shut down, the project moved to GitHub: the [PureDarwin](https://github.com/PureDarwin/PureDarwin) repository
-dates from December 2014, and in July 2015 the old downloads, Xmas and Nano among them, were moved
-to [LegacyDownloads](https://github.com/PureDarwin/LegacyDownloads/releases) and the wiki was
+In December 2014, with the Google Code repository idle since May, Tyson Key moved the code to a
+new [GitHub organisation](https://github.com/PureDarwin), crediting Daniel Bethe's push for change.
+When Google announced in March 2015 that Google Code would close, the old downloads, Xmas and Nano
+among them, followed in July 2015 to
+[LegacyDownloads](https://github.com/PureDarwin/LegacyDownloads/releases), and the wiki was
 converted to Markdown. That wiki is the [Archive](../archive/_Archive.md) on this site.
 
 Every move cost something. Problems with hosting providers, Google Code and Google Sites among
