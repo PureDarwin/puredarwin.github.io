@@ -98,13 +98,17 @@ FreeBSD.
 The early project lived on Google Code and a Google Sites wiki. A SourceForge project followed
 at the end of 2009 and hosted prebuilt MacPorts packages for Darwin 9.
 
-In August 2012, with probono gone quiet, Daniel Bethe and Tyson Key tried to reboot the project.
-They asked for shared control of the website and code, proposed QEMU as the standard way to run
-PureDarwin ([qemu-discuss](https://lists.gnu.org/archive/html/qemu-discuss/2012-08/msg00054.html)),
-and worked out that Xmas boots on current QEMU with `-cpu core2duo`. probono resurfaced on 1
-September and opened up the site to the newcomers. In November 2012 rafirafi's Darwin 9.8 image,
-with rebuilt binary roots and working networking, was announced as "the first completely pure
-release of PureDarwin".
+By 2012 probono was busy with work and had little time for the project, while the website, code
+and mailing list were still in probono's name alone. In August Daniel Bethe and Tyson Key set out to
+reboot PureDarwin. They posted a plan for an open leadership group, wrote to probono asking for
+shared access, and, when no answer came, asked Google to hand over the sites. They didn't want a
+fork, though newcomers kept suggesting one. Meanwhile Tyson got Xmas booting on current QEMU with
+`-cpu core2duo`, and Daniel announced on the QEMU mailing list that "we're rebooting the PureDarwin
+project" ([qemu-discuss](https://lists.gnu.org/archive/html/qemu-discuss/2012-08/msg00054.html)).
+On 1 September probono came back, gave the newcomers access to the site, and joined the discussion.
+By mid-September the group had agreed to update Darwin 9 in place, and in November rafirafi's
+Darwin 9.8 image, with rebuilt binary roots and working networking, was announced as "the first
+completely pure release of PureDarwin". Activity faded again during 2013.
 
 In December 2014, with the Google Code repository idle since May, Tyson Key moved the code to a
 new [GitHub organisation](https://github.com/PureDarwin), crediting Daniel Bethe's push for change.
