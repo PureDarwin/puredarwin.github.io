@@ -106,14 +106,14 @@
           to provide a bootloader, drivers, frameworks, a desktop and the build that puts them together.
         </p>
         <p class="mt-4 leading-relaxed">
-          PureDarwin 2026.12 is our first release in about 8 years. It's built on Darwin 25.5, the kernel
-          behind macOS 26.5, and runs on x86_64 PCs, in QEMU, and on the Lenovo ThinkPad X13s.
+          PureDarwin 2026.12 was our first release in about 8 years, and 2026.12.1 is its first update. It's built
+          on Darwin 25.5, the kernel behind macOS 26.5, and runs on x86_64 PCs, in QEMU, and on the Lenovo ThinkPad X13s.
         </p>
         <div class="mt-7 flex flex-wrap gap-3">
         <div class="relative inline-flex rounded-full shadow-card">
-          <a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="inline-flex items-center gap-2 rounded-l-full bg-pd-accent py-2 pr-4 pl-5 text-sm font-medium text-white hover:brightness-110">
+          <a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12.1" class="inline-flex items-center gap-2 rounded-l-full bg-pd-accent py-2 pr-4 pl-5 text-sm font-medium text-white hover:brightness-110">
             <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>
-            Download PureDarwin 2026.12
+            Download PureDarwin 2026.12.1
           </a>
           <details id="download-menu" class="group flex">
               <summary class="inline-flex h-full cursor-pointer list-none items-center rounded-r-full border-l border-white/30 bg-pd-accent py-2 pr-4 pl-3 text-white hover:brightness-110 marker:hidden [&::-webkit-details-marker]:hidden"
@@ -296,15 +296,15 @@
         </p>
         <p>
           <strong class="text-pd-ink">Other arm64 boards</strong> are further behind. The Orange Pi Zero 3 and
-          Zero 4 have board support, and their images are planned for 2026.12.1. The NVIDIA Jetson TX1 has booted to
+          Zero 4 have board support, and their images are planned for a later release. The NVIDIA Jetson TX1 has booted to
           the desktop, and more boards are in bring-up.
           The <a href="/handbook/roadmap.html" class="text-pd-blue hover:underline">roadmap</a> lists what is planned for each release.
         </p>
         <p>
           The desktop comes with Finder, Terminal, Settings, a text editor and a handful of other apps we wrote,
-          Web, a small browser on WebKitGTK, and Wine for Windows programs. clang and cmake run on
-          PureDarwin itself, and so does rustc, installed with Rust's own bootstrap. A select few unmodified macOS apps run, Firefox among them, so Web is
-          mostly there to download a full browser. Native ports of Ladybird and Firefox are planned for 2027.1.
+          Ladybird as the browser, and Wine for Windows programs. clang and cmake run on
+          PureDarwin itself, and so does rustc, installed with Rust's own bootstrap. A select few unmodified macOS apps run, Firefox among them.
+          Ladybird is an early native port with rough edges, and a native Firefox port is planned for 2027.1.
           The <a href="https://cdn.lab004.dev/compat/" class="text-pd-blue hover:underline">compatibility site</a>
           shows which apps our automated tests run. If a Mac app doesn't work,
           <a href="/handbook/user-guide/apps.html#reporting-an-app-that-doesnt-work" class="text-pd-blue hover:underline">tell us</a>.
@@ -312,16 +312,16 @@
         <p>
           What doesn't work yet: Secure Boot checks the loader but not yet the kernel and its files, so it
           isn't a security boundary yet (<a href="/handbook/images/secure-boot.html#what-secure-boot-checks-today" class="text-pd-blue hover:underline">details</a>).
-          Multiple displays work in virtual machines but not yet on real GPUs. 32-bit UEFI reaches the root mount in
-          QEMU only. Hardware video decoding is planned for 2026.12.1.
+          32-bit UEFI reaches the root mount in QEMU only. In QEMU, a USB mouse or tablet on UHCI does nothing, so use
+          xHCI (<a href="/handbook/release-notes/2026.12.html#still-open" class="text-pd-blue hover:underline">details</a>).
         </p>
       </div>
       <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
         <a href="/handbook/status.html" class="inline-block text-sm font-medium text-pd-blue hover:underline">
           Full status for each target
         </a>
-        <a href="/handbook/release-notes/2026.12.html#known-issues" class="inline-block text-sm font-medium text-pd-blue hover:underline">
-          Known issues in 2026.12
+        <a href="/handbook/release-notes/2026.12.html#still-open" class="inline-block text-sm font-medium text-pd-blue hover:underline">
+          Known issues in 2026.12.1
         </a>
       </div>
       </div>
@@ -331,7 +331,7 @@
       <div class="p-7 sm:p-9">
       <h2 class="flex items-center gap-2.5 text-2xl"><svg class="h-6 w-6 text-pd-ink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></svg>Download</h2>
 
-      <h3 class="mt-6 text-lg">PureDarwin 2026.12</h3>
+      <h3 class="mt-6 text-lg">PureDarwin 2026.12.1</h3>
       <p class="mt-2 max-w-3xl">
         Every image is a fully installed system, compressed with zstd. Unpack it with
         <code class="font-mono text-xs">zstd -d</code>, then write it to a disk or boot it in a virtual machine.
@@ -339,13 +339,13 @@
         help you pick one:
       </p>
       <ul class="mt-3 max-w-3xl list-disc space-y-1 pl-5 text-sm">
-        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">wayland</code></a>: the desktop, with the AMD, Intel and nouveau GPU drivers. Start here.</li>
-        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">nvidia-580</code></a>: the desktop on NVIDIA's 580 driver, for Maxwell, Pascal and Volta cards.</li>
-        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">full</code></a>: the full image, which also boots from BIOS, and from 32-bit UEFI in QEMU.</li>
-        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">sb</code></a>: the full image for machines that keep Secure Boot on. Read <a href="/handbook/images/secure-boot.html" class="text-pd-blue hover:underline">Secure Boot</a> first.</li>
-        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">minimal</code></a>: a small x86_64 image with a shell, for boot testing.</li>
-        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">arm64-x13s</code></a>: the Lenovo ThinkPad X13s.</li>
-        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="font-medium text-pd-blue hover:underline"><code class="font-mono">arm64-virt-minimal</code></a>: a small arm64 image for QEMU.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12.1" class="font-medium text-pd-blue hover:underline"><code class="font-mono">wayland</code></a>: the desktop, with the AMD, Intel and nouveau GPU drivers. Start here.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12.1" class="font-medium text-pd-blue hover:underline"><code class="font-mono">nvidia-580</code></a>: the desktop on NVIDIA's 580 driver, for Maxwell, Pascal and Volta cards.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12.1" class="font-medium text-pd-blue hover:underline"><code class="font-mono">full</code></a>: the full image, which also boots from BIOS, and from 32-bit UEFI in QEMU.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12.1" class="font-medium text-pd-blue hover:underline"><code class="font-mono">sb</code></a>: the full image for machines that keep Secure Boot on. Read <a href="/handbook/images/secure-boot.html" class="text-pd-blue hover:underline">Secure Boot</a> first.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12.1" class="font-medium text-pd-blue hover:underline"><code class="font-mono">minimal</code></a>: a small x86_64 image with a shell, for boot testing.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12.1" class="font-medium text-pd-blue hover:underline"><code class="font-mono">arm64-x13s</code></a>: the Lenovo ThinkPad X13s.</li>
+        <li><a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12.1" class="font-medium text-pd-blue hover:underline"><code class="font-mono">arm64-virt-minimal</code></a>: a small arm64 image for QEMU.</li>
       </ul>
       <p class="mt-3 max-w-3xl text-sm text-pd-muted">
         The release page also has the sources of every GPL and LGPL component on the images. Each file has a
@@ -356,9 +356,9 @@
         <a href="/handbook/release-notes/2026.12.html#verifying-the-images" class="text-pd-blue hover:underline">Verifying the Images</a>
         says how.
       </p>
-      <a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12" class="mt-4 inline-flex items-center gap-2 rounded-full bg-pd-accent px-5 py-2 text-sm font-medium text-white shadow-card hover:brightness-110">
+      <a href="https://github.com/PureDarwin/PureDarwin/releases/tag/v2026.12.1" class="mt-4 inline-flex items-center gap-2 rounded-full bg-pd-accent px-5 py-2 text-sm font-medium text-white shadow-card hover:brightness-110">
         <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>
-        The 2026.12 release page
+        The 2026.12.1 release page
       </a>
       <p class="mt-3 max-w-3xl text-sm text-pd-muted">
         We make a release every month, a maintenance release with fixes every 1 to 2 weeks, and an emergency
@@ -384,7 +384,7 @@
           <div class="min-w-0">
           <a href="https://hydra.lab004.dev/job/puredarwin/ci-hydra/release.wayland/latest/download/1"
             class="font-medium text-pd-blue hover:underline">Desktop (Argon, Wayland)</a>
-          <span class="block text-sm text-pd-muted">The Argon desktop on Wayland, with AMD, Intel and NVIDIA (nouveau) GPU drivers, Wi-Fi, the built-in apps, the Web browser and Wine. Boots from 64-bit UEFI.</span>
+          <span class="block text-sm text-pd-muted">The Argon desktop on Wayland, with AMD, Intel and NVIDIA (nouveau) GPU drivers, Wi-Fi, the built-in apps, the Ladybird browser and Wine. Boots from 64-bit UEFI.</span>
           <span class="mt-1 block font-mono text-xs text-pd-muted">latest build of release.wayland, .img.zst, <a href="https://hydra.lab004.dev/job/puredarwin/ci-hydra/release.wayland/latest/download/2" class="text-pd-blue hover:underline">sha256</a></span>
           </div>
         </li>
@@ -489,8 +489,8 @@ nix run .#vm</code></pre>
             <svg class="h-4 w-4 shrink-0 text-pd-muted transition-transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </summary>
           <div class="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed">
-            <p>It's a system for developers and the curious. With 2026.12 you can:</p>
-            <ul class="list-disc space-y-1 pl-5"><li>boot a real Darwin system on a PC, in QEMU or on a ThinkPad X13s</li><li>use the Argon desktop and its apps</li><li>get online with Web, and download Firefox for macOS from there</li><li>run Windows programs through Wine</li><li>compile software with clang, cmake and rustc on PureDarwin itself</li><li>explore how the XNU kernel works outside Apple's systems</li></ul>
+            <p>It's a system for developers and the curious. With 2026.12.1 you can:</p>
+            <ul class="list-disc space-y-1 pl-5"><li>boot a real Darwin system on a PC, in QEMU or on a ThinkPad X13s</li><li>use the Argon desktop and its apps</li><li>get online with Ladybird, or download Firefox for macOS with it</li><li>run Windows programs through Wine</li><li>compile software with clang, cmake and rustc on PureDarwin itself</li><li>explore how the XNU kernel works outside Apple's systems</li></ul>
             <p>See <a href="/handbook/status.html" class="text-pd-blue hover:underline">what works today</a> for the details, and the <a href="/handbook/release-notes/2026.12.html#known-issues" class="text-pd-blue hover:underline">known issues</a> before you start.</p>
           </div>
         </details>
