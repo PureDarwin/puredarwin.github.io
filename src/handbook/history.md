@@ -76,21 +76,21 @@ All of that work is kept in the [Archive](../archive/_Archive.md), along with th
 ### How It Started, as probonopd Remembers It
 
 In December 2026, nearly 20 years on, probonopd talked about the project's beginnings on IRC. This
-is what they remember, so some details may not be exactly right.
+is what he remembers, so some details may not be exactly right.
 
-* Their interest in Darwin started with Apple's move from PowerPC to Intel. At almost the same
-  moment OpenDarwin shut down. They thought the timing was bad, because they expected Intel to bring
-  more interest in Darwin, and they never learned whether Apple wanted it closed out of worry about
+* His interest in Darwin started with Apple's move from PowerPC to Intel. At almost the same
+  moment OpenDarwin shut down. He thought the timing was bad, because he expected Intel to bring
+  more interest in Darwin, and he never learned whether Apple wanted it closed out of worry about
   Hackintoshes, which happened anyway.
-* In the early days they documented more than they coded, and spent much of their time chasing Apple
+* In the early days he documented more than he coded, and spent much of his time chasing Apple
   people to find the missing pieces: Kevin Van Vechten (kvv) and William Siegrist (wms), who tried
-  to help, and bbraun, who told them again and again that PureDarwin was a waste of time.
-* Jordan Hubbard, FreeBSD co-founder and then Apple's director of UNIX, told them not to waste their
+  to help, and bbraun, who told him again and again that PureDarwin was a waste of time.
+* Jordan Hubbard, FreeBSD co-founder and then Apple's director of UNIX, told him not to waste his
   time on Darwin and to hack on FreeBSD instead.
 * Darwin then had only a closed source platform expert kext. Comparing its strings with Intel's
-  ACPI reference implementation for FreeBSD, they found the strings matched almost completely.
+  ACPI reference implementation for FreeBSD, he found the strings matched almost completely.
 
-They later left Darwin for about ten years on Linux, and went on to found helloSystem, a desktop on
+He later left Darwin for about ten years on Linux, and went on to found helloSystem, a desktop on
 FreeBSD.
 
 ## Moving House
@@ -99,7 +99,7 @@ The early project lived on Google Code and a Google Sites wiki. A SourceForge pr
 at the end of 2009 and hosted prebuilt MacPorts packages for Darwin 9.
 
 By 2012 probono was busy with work and had little time for the project, while the website, code
-and mailing list were still in probono's name alone. In August Daniel Bethe and Tyson Key set out to
+and mailing list were still in his name alone. In August Daniel Bethe and Tyson Key set out to
 reboot PureDarwin. They posted a plan for an open leadership group, wrote to probono asking for
 shared access, and, when no answer came, asked Google to hand over the sites. They didn't want a
 fork, though newcomers kept suggesting one. Meanwhile Tyson got Xmas booting on current QEMU with
