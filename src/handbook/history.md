@@ -13,7 +13,12 @@ Darwin as source code only.
 ## OpenDarwin
 
 OpenDarwin was a community project that built and distributed Darwin outside Apple. It
-closed down, and PureDarwin wouldn't exist if it hadn't. There's no formal link between
+announced its shutdown on 25 July 2006, saying it had "failed to achieve its goals in 4 years of
+operation" and had become "a mere hosting facility for Mac OS X related projects". It named the
+availability of sources, interaction with Apple, the difficulty of building and tracking the
+sources, and a lack of interest from the community
+([announcement](https://web.archive.org/web/20250421061049/https://docs.huihoo.com/darwin/opendarwin/)).
+PureDarwin wouldn't exist if it hadn't closed. There's no formal link between
 the two, but people have long called PureDarwin its informal successor, and we still
 benefit from work that started there (see the old [About](../archive/about/_About.md)
 page).
