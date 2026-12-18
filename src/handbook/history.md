@@ -29,6 +29,21 @@ Core](../archive/developers/PureDarwin%20Core.md)), with
 Window Maker on top of Darwin 9, and it got a warm welcome
 ([news](../archive/news/PureDarwin%20Xmas%20Developer%20Preview%20receives%20warm%20welcome.md)).
 
+The first PureDarwin systems were minimal ones. PureDarwin nano booted Darwin 9 to a shell, and in
+2008 it ran on the Voodoo xnu kernel, a build of Apple's kernel for more PC hardware.
+
+![A Dell PC showing Welcome to PureDarwin nano next to a text-art Hexley, June 2008](/img/handbook/history/nano-dell-2008-06-03.jpg)
+
+*PureDarwin nano on a Dell PC on 3 June 2008, the first machine Tyson Key booted Nano on. Photo by
+Tyson Key (vmlemon), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), from
+[Flickr](https://www.flickr.com/photos/vmlemon/2547964522/).*
+
+![PureDarwin nano in VMware with uname showing the Voodoo kernel, October 2008](/img/handbook/history/nano-voodoo-2008-10-06.jpg)
+
+*PureDarwin nano in VMware on 6 October 2008, on Darwin 9.5.0 with the Voodoo kernel. Screenshot
+by Tyson Key (vmlemon), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), from
+[Flickr](https://www.flickr.com/photos/vmlemon/2918383259/).*
+
 ![Darwin loading its kexts from HFS+ on a PC, photographed on 18 November 2008](/img/handbook/history/boot-2008-11-18.jpg)
 
 *Darwin loading its kexts on real hardware on 18 November 2008, a month before Xmas. Photo by
