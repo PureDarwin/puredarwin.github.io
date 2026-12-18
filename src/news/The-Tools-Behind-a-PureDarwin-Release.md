@@ -2,7 +2,7 @@
 
 December 18, 2026 - Jonathan McAvin ([Vali](https://github.com/Vali0004)) and PD-Team
 
-![Every built-in app opened and screenshotted by appsweep on the 2026.12 release images](/img/news/2026/how-we-shipped-2026-12/appsweep-collage-1.jpg)
+![Every built-in app opened and screenshotted by appsweep on the 2026.12.1 release images](/img/news/2026/tools-behind-a-release/appsweep-collage-1.jpg)
 
 A PureDarwin release is a handful of disk images and a signed checksum file. This post is about
 everything behind them: the tools that build, test, sign and announce a release, and how you can
@@ -100,10 +100,10 @@ checks provenance: the images it boots must be byte for byte the ones inside the
 The rule for a release is simple: no regressions against the last one. Every run is compared with
 the previous release's results, line by line.
 
-The picture at the top of this post is one page of an appsweep run on the 2026.12 release images. Here is the other:
+The picture at the top of this post is one page of an appsweep run on the 2026.12.1 release images. Here is the other:
 
-<a href="/img/news/2026/how-we-shipped-2026-12/appsweep-collage-2.jpg" target="_blank">
-    <img src="/img/news/2026/how-we-shipped-2026-12/appsweep-collage-2_thumb.jpg" width="300" class="border mb-1" alt>
+<a href="/img/news/2026/tools-behind-a-release/appsweep-collage-2.jpg" target="_blank">
+    <img src="/img/news/2026/tools-behind-a-release/appsweep-collage-2_thumb.jpg" width="300" class="border mb-1" alt>
 </a>
 
 ## Testing on Real Hardware
