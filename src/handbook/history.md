@@ -106,8 +106,9 @@ whether the project was dead, and Tyson Key (vmlemon) explained that it wasn't, 
 moving house for the second time after losing its Hetzner hosting, had no budget for build
 machines, and was struggling to keep up with Darwin releases Apple published only in part. That
 same month Adam asked Rackspace's open source hosting program for space for the 300 to 500 MB
-images and a backup Git server, but the program wasn't taking new projects. Adam
-later found the project a build machine at MacStadium for a while.
+images and a backup Git server, but the program wasn't taking new projects. Later
+that month MacStadium agreed to sponsor a build machine for a year, up to $100 a month, in
+return for a thank-you on the site.
 
 If you have old PureDarwin files, mail, IRC logs or builds, please get in touch, we
 are collecting what is left for an archive.
