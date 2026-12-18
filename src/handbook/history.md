@@ -39,6 +39,27 @@ expert](../archive/news/Generic%20platform%20kext%20for%20PureDarwin.md)
 All of that work is kept in the [Archive](../archive/_Archive.md), along with the
 [old news posts](../archive/news/_News.md).
 
+### How It Started, as probonopd Remembers It
+
+In December 2026, nearly 20 years on, probonopd talked about the project's beginnings on IRC. This
+is what they remember, so some details may not be exactly right.
+
+* Their interest in Darwin started with Apple's move from PowerPC to Intel. At almost the same
+  moment OpenDarwin shut down. They thought the timing was bad, because they expected Intel to bring
+  more interest in Darwin, and they never learned whether Apple wanted it closed out of worry about
+  Hackintoshes, which happened anyway.
+* In the early days they documented more than they coded, and spent much of their time chasing Apple
+  people to find the missing pieces: Kevin Van Vechten (kvv) and William Siegrist (wms), who tried
+  to help, and bbraun, who told them again and again that PureDarwin was a waste of time.
+* Jordan Hubbard, FreeBSD co-founder and then Apple's director of UNIX, told them not to waste their
+  time on Darwin and to hack on FreeBSD instead.
+* Darwin then had only a closed source platform expert kext. Comparing its strings with Intel's
+  ACPI reference implementation for FreeBSD, they found the strings matched almost completely.
+* People talked the project down so often that they came close to giving it up.
+
+They later left Darwin for about ten years on Linux, and went on to found helloSystem, a desktop on
+FreeBSD.
+
 ## Moving House
 
 The early project lived on Google Code and a Google Sites wiki. A SourceForge project followed
@@ -47,6 +68,12 @@ the project moved to GitHub: the [PureDarwin](https://github.com/PureDarwin/Pure
 dates from December 2014, and in July 2015 the old downloads, Xmas and Nano among them, were moved
 to [LegacyDownloads](https://github.com/PureDarwin/LegacyDownloads/releases) and the wiki was
 converted to Markdown. That wiki is the [Archive](../archive/_Archive.md) on this site.
+
+Every move cost something. Problems with hosting providers, Google Code and Google Sites among
+them, and a server at Hetzner, lost work more than once, and much of the project's early history
+survives only in pieces. For a while Adam Baxter (voltagex) found the project a build machine at
+MacStadium. If you have old PureDarwin files, mail, IRC logs or builds, please get in touch, we
+are collecting what is left for an archive.
 
 ## Darwin 15 to 17
 
