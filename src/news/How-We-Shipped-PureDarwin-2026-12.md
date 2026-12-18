@@ -100,7 +100,6 @@ On arm64:
 
 * the QEMU image booted in a VM,
 * the ThinkPad X13s image booted on the real machine, tested by hand.
-* [Anything else that ran on arm64.]
 
 App compatibility testing is x86_64 only for now, so an arm64 Mac app hasn't been through the
 same checks. On x86_64, every image booted, the Secure Boot image refused to start unsigned and started with
@@ -192,7 +191,7 @@ The ones you'll most likely hit:
 * Chrome 158 ran, Chrome 159 doesn't. Wine may have regressed since it was last tested, and the
   built-in browser was a late addition and it shows.
 * The built-in browser, Web, can freeze at launch: no window, one core at full use. A toolbar
-  update kept running forever, so the window never got drawn. That one is fixed in 2026.12.1.
+  update kept running forever, so the window never got drawn. In 2026.12.1, Ladybird replaces it.
 * Booting from a USB stick is slow, and a busy app writing to it could make the whole desktop
   stutter.
 * The MacPorts installer stops partway through.
