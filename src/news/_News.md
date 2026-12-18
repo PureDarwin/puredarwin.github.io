@@ -2,6 +2,10 @@
 
 This category contains the latest news and an archive of old news.
 
+### [The Tools Behind a PureDarwin Release](/news/The-Tools-Behind-a-PureDarwin-Release.md)
+December 18, 2026 - "How releases are built, tested, signed and announced, and how you can use the same tools."
+
+
 ### [How We Shipped PureDarwin 2026.12](/news/How-We-Shipped-PureDarwin-2026-12.md)
 December 16, 2026 - "How 2026.12 was built, signed and tested, what people found, and the hotfix."
 
