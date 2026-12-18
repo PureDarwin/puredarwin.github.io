@@ -60,7 +60,11 @@ Tyson Key (vmlemon).*
 
 [PureDarwin Nano](../archive/users/PureDarwin-Nano.md), a minimal Darwin 9 system that boots to a
 shell, followed in December 2009
-([news](../archive/news/PureDarwin%20Nano%2020091226%20available%20for%20download.md)). Along the
+([news](../archive/news/PureDarwin%20Nano%2020091226%20available%20for%20download.md)). Aladin
+Quet (wonknu) did much of the Darwin 9 work behind it: building Darwin 9 with DarwinBuild,
+[purity patches](../archive/news/Purity%20patches%20for%20IOKitUser,%20launchd,%20objc4.md) that
+removed closed dependencies from IOKitUser, launchd and objc4, and, with Stuart Crook, the
+[Darwin Package Manager](../archive/developers/The%20Darwin%20Package%20Manager.md) proposal. Along the
 way contributors such as Rafirafi replaced the remaining closed binaries of Darwin 9 with open ones,
 including a new [generic platform
 expert](../archive/news/Generic%20platform%20kext%20for%20PureDarwin.md)
