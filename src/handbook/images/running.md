@@ -115,6 +115,34 @@ window, the other boots through U-Boot.
 A read-only image (a `result` symlink into the Nix store) is opened with `snapshot=on`
 automatically, so you can boot a store path without copying it first.
 
+## bhyve on a Host with an Unreliable TSC
+
+PureDarwin's clock on x86 is the TSC, the CPU's own cycle counter, and both the kernel and
+`mach_absolute_time()` in apps read it directly. That needs every CPU's TSC to agree. Most
+machines keep them in step, but some don't, and bhyve passes the host's TSC straight through to
+the guest, so on such a host a vCPU that moves to another host core reads that core's TSC and
+time can jump backwards. 2026.12.1 and older then panic with `Non-monotonic time` in
+`sched_prim.c` a few seconds into boot.
+
+On FreeBSD, check the host first:
+
+```
+sysctl kern.timecounter.smp_tsc kern.timecounter.choice
+```
+
+`smp_tsc: 0`, or a negative quality next to `TSC` in the choice list, means the host doesn't trust
+its own TSC. On such a host, pin each vCPU to its own host CPU, so the TSC each one reads never
+changes under it:
+
+```
+bhyve -c 4 -p 0:0 -p 1:1 -p 2:2 -p 3:3 ...
+```
+
+A single vCPU pinned with `-c 1 -p 0:0` also works. Without pinning, newer kernels keep kernel time
+moving forward in software, but apps can still see time step back, which audio and other
+timing-sensitive programs notice. QEMU with KVM keeps the TSC in step itself, and PureDarwin lines
+up Hyper-V's vCPUs at boot, so neither needs anything here.
+
 ## Working with a Writable Image
 
 For anything that needs to persist, copy the image out of the store, or drive a qcow2
