@@ -46,6 +46,7 @@
 	- [Orange Pi Zero 3 (H616/H618)](handbook/targets/sun50i-opi-zero3.md)
 	- [Orange Pi Zero 4 (A733)](handbook/targets/sun60i-opi-zero4.md)
 	- [ThinkPad X13s (SC8280XP)](handbook/targets/sc8280xp-x13s.md)
+	- [Yoga Slim 7x (X1E80100)](handbook/targets/x1e80100-yoga-slim7x.md)
 	- [MSM8916 USB stick (UZ801)](handbook/targets/msm8916-uz801.md)
 	- [Jetson TX1 (Tegra X1)](handbook/targets/tegra210-tx1.md)
 	- [Pixel 3a (SDM670)](handbook/targets/sdm670-pixel3a.md)
