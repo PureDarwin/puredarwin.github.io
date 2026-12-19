@@ -80,7 +80,7 @@ Wi-Fi stack's tracing, see [Debugging](debugging.md#wi-fi).
 | | Status |
 | --- | --- |
 | Argon desktop | yes. The `neuswc` Wayland compositor with the menu bar, Dock, Files, Terminal, Settings and other built-in apps |
-| AMD GPUs (amdgpu through drm-kmod) | yes on the RX 7800 XT and RX 7900 XTX, with `radeonsi` OpenGL. Polaris (RX 400 and 500) starts without the PSP, not yet confirmed on hardware |
+| AMD GPUs (amdgpu through drm-kmod) | yes on the RX 7800 XT and RX 7900 XTX, with `radeonsi` OpenGL. Polaris (RX 400 and 500) starts without the PSP, confirmed on an RX 550 (Polaris 12) passed through to a Proxmox VM, see [#283](https://github.com/PureDarwin/PureDarwin/issues/283) |
 | Intel GPUs (i915 through drm-kmod) | partial. Gen9 and Gemini Lake work, newer generations vary |
 | NVIDIA GPUs (nouveau through drm-kmod) | yes on the Quadro 410, Quadro K620, GeForce 9500 GT and GeForce 7900 GS, with OpenGL |
 | NVIDIA GPUs (NVIDIA's 580 driver) | yes on a Quadro K620 (Maxwell) and a Tesla P100 (Pascal), with `image-nvidia`. GeForce cards need retesting, see [#241](https://github.com/PureDarwin/PureDarwin/issues/241) |
