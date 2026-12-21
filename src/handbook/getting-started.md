@@ -135,7 +135,6 @@ means if a boot stops there. Once you've a prompt, try:
 uname -a
 sw_vers
 ioreg -l | head
-fastfetch
 ```
 
 If it doesn't get that far, [Debugging](debugging.md) explains how to read the boot.
