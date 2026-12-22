@@ -2,7 +2,8 @@
 
 The Yoga Slim 7x has a Qualcomm Snapdragon X Elite (X1E80100): 12 Oryon cores in three
 clusters and an Adreno X1-85 GPU. PureDarwin boots it through the laptop's UEFI firmware
-and reaches the Argon desktop on the firmware framebuffer. All twelve cores come up.
+and reaches the Argon desktop on the internal panel at its native 2944x1840. All twelve
+cores come up, and it joins Wi-Fi networks.
 
 ## What's There
 
@@ -11,17 +12,17 @@ and reaches the Argon desktop on the firmware framebuffer. All twelve cores come
 | CPU | Its own kernel config, `X1E80100`. All 12 cores boot | `PDArmPlatformExpert` |
 | Keyboard and touchpad | I2C HID over the GENI I2C controller | `PDQcomGeniI2C`, `PDI2CHID`, `PDQcomTLMM` |
 | USB | The DWC3 xHCI controllers | `RavynXHCIPort` |
-| Storage | A USB disk or SD card reader. The internal NVMe is not used yet | - |
-| Firmware framebuffer | Yes. The desktop draws on the CPU with llvmpipe | `IOGOPFramebuffer` |
+| Storage | A USB disk or SD card reader. The internal NVMe shows up and reads, but PureDarwin does not install to it yet | `PDDesignWarePCI`, `IONVMEFamily` |
+| PCIe | Both host controllers, with MSI | `PDDesignWarePCI` |
 | ADSP | Boots from firmware the loader puts in memory | `PDQcomPAS`, `PDQcomGlink`, `PDQcomQRTR`, `PDQcomPDR` |
 | Battery | Charge and state in Settings > Power | `PDQcomBattMgr` |
 | USB-C | Connector and power delivery state over UCSI | `PDQcomUCSI` |
 | CPU clocks | SCMI performance levels, throttled by the on-die temperatures | `PDQcomSCMI`, `PDQcomTsens` |
 | CPU idle | PSCI retention and cluster idle | xnu |
 | PMIC | Voltages and temperatures from the PMIC ADC | `PDQcomSPMI` |
-| Display | None. The panel stays on the firmware framebuffer | - |
+| Display | Native scanout at 2944x1840, 60 or 90 Hz. Brightness in Settings, panel power with `displaymode`. The desktop draws on the CPU with llvmpipe | `PDDRMmsm`, `PDQcomSPMI` |
 | GPU | None yet | - |
-| Wi-Fi | None. The WCN7850 has no driver yet | - |
+| Wi-Fi | The WCN7850. Scan, WPA2, DHCP | `PDQwx` (OpenBSD qwz) |
 | Audio | None | - |
 | Bluetooth | None | - |
 
@@ -30,6 +31,9 @@ boots, it takes over the USB-C ports and every USB device drops for a few second
 ADSP has to start before the root disk is in use, and its firmware can't come from the
 root. xnu-loader loads the files in `\EFI\BOOT\firmware` into memory and gives them to the
 kernel, and `PDQcomPAS` boots the ADSP from there.
+
+**Wi-Fi.** `PDQwx` carries OpenBSD's qwz(4) driver for the WCN7850. The chip's firmware
+is in the image at `/Library/Firmware/qwz`. Pick a network in Settings.
 
 **Power.** The desktop idles at about 11 to 12 W on battery. `PDQcomSCMI` sets the core
 clocks and the cores go into PSCI retention when idle. With only the firmware clocks and
