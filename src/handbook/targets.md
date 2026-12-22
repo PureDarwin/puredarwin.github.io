@@ -18,7 +18,7 @@ of bringup, which means getting a system to start on a new machine for the first
 | --- | --- | --- | --- | --- |
 | NVIDIA Jetson TX1 | Tegra X1 (tegra210) | Has booted to the desktop on HDMI with nouveau. No Ethernet or Wi-Fi | `.#ramdisk-arm64-tegra210` | [Jetson TX1](targets/tegra210-tx1.md) |
 | Lenovo ThinkPad X13s | Snapdragon 8cx Gen 3 (SC8280XP) | Boots from a USB stick. Wi-Fi works. The GPU is in progress | `.#image-arm64-sc8280xp` | [ThinkPad X13s](targets/sc8280xp-x13s.md) |
-| Lenovo Yoga Slim 7x | Snapdragon X Elite (X1E80100) | Boots to the Argon desktop on the firmware framebuffer, all 12 cores. ADSP, battery and USB-C work. No GPU, Wi-Fi or audio yet | `.#image-arm64-yoga-slim7x-desktop` | [Yoga Slim 7x](targets/x1e80100-yoga-slim7x.md) |
+| Lenovo Yoga Slim 7x | Snapdragon X Elite (X1E80100) | Boots to the Argon desktop on the internal panel, all 12 cores. ADSP, battery, USB-C, NVMe and Wi-Fi work. No GPU or audio yet | `.#image-arm64-yoga-slim7x-desktop` | [Yoga Slim 7x](targets/x1e80100-yoga-slim7x.md) |
 | UZ801 USB stick | Snapdragon 410 (MSM8916) | RAM boots over fastboot. Wi-Fi and the Adreno 306 work. No screen, the display goes over USB | `.#bootimg-msm8916-uz801-ram` | [MSM8916 stick](targets/msm8916-uz801.md) |
 | Orange Pi Zero 3 | Allwinner H618 (sun50i) | In bringup. OpenGL runs on hardware, a desktop isn't tested yet. No display or Wi-Fi | `.#ramdisk-arm64-sun50i` | [Orange Pi Zero 3](targets/sun50i-opi-zero3.md) |
 | Orange Pi Zero 4 | Allwinner A733 (sun60i) | In bringup. Has booted to a desktop, not tested continuously. Display, PowerVR GPU and USB drivers are in. No SD card driver at the moment | `.#kc.arm64.virtamp.release` | [Orange Pi Zero 4](targets/sun60i-opi-zero4.md) |
