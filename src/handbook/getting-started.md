@@ -100,7 +100,7 @@ Get the code and build the minimal image. It's the quickest way to a prompt, and
 the image used for most boot testing.
 
 ```
-git clone https://github.com/PureDarwin/PureDarwin
+git clone --recurse-submodules https://github.com/PureDarwin/PureDarwin
 cd PureDarwin
 nix build .#image-minimal
 ```
