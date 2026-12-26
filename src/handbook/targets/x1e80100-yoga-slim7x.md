@@ -2,8 +2,8 @@
 
 The Yoga Slim 7x has a Qualcomm Snapdragon X Elite (X1E80100): 12 Oryon cores in three
 clusters and an Adreno X1-85 GPU. PureDarwin boots it through the laptop's UEFI firmware
-and reaches the Argon desktop on the internal panel at its native 2944x1840. All twelve
-cores come up, and it joins Wi-Fi networks.
+and reaches the Argon desktop on the internal panel at its native 2944x1840, drawn on the
+Adreno GPU. All twelve cores come up, and it joins Wi-Fi networks.
 
 ## What's There
 
@@ -20,8 +20,8 @@ cores come up, and it joins Wi-Fi networks.
 | CPU clocks | SCMI performance levels, throttled by the on-die temperatures | `PDQcomSCMI`, `PDQcomTsens` |
 | CPU idle | PSCI retention and cluster idle | xnu |
 | PMIC | Voltages and temperatures from the PMIC ADC | `PDQcomSPMI` |
-| Display | Native scanout at 2944x1840, 60 or 90 Hz. Brightness in Settings, panel power with `displaymode`. The desktop draws on the CPU with llvmpipe | `PDDRMmsm`, `PDQcomSPMI` |
-| GPU | None yet | - |
+| Display | Native scanout at 2944x1840, 60 or 90 Hz. Brightness in Settings, panel power with `displaymode` | `PDDRMmsm`, `PDQcomSPMI` |
+| GPU | The Adreno X1-85. Argon composites on it, and apps get OpenGL ES through Mesa's freedreno driver | `PDDRMmsm` |
 | Wi-Fi | The WCN7850. Scan, WPA2, DHCP | `PDQwx` (OpenBSD qwz) |
 | Audio | None | - |
 | Bluetooth | None | - |
@@ -34,6 +34,11 @@ kernel, and `PDQcomPAS` boots the ADSP from there.
 
 **Wi-Fi.** `PDQwx` carries OpenBSD's qwz(4) driver for the WCN7850. The chip's firmware
 is in the image at `/Library/Firmware/qwz`. Pick a network in Settings.
+
+**GPU.** `PDDRMmsm` powers up the Adreno X1-85, boots its GMU and loads the zap shader,
+then gives Mesa the same `msm` DRM interface that Linux has. The GPU firmware comes from
+linux-firmware, under its Qualcomm license, and is in the image at `/Library/Firmware/qcom`:
+the gen70500 SQE and GMU images and Lenovo's zap shader for this laptop.
 
 **Power.** The desktop idles at about 11 to 12 W on battery. `PDQcomSCMI` sets the core
 clocks and the cores go into PSCI retention when idle. With only the firmware clocks and
