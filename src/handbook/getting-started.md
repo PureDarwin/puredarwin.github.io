@@ -96,13 +96,13 @@ aren't tested as regularly and may need fixes along the way.
 
 ### Build an Image
 
-Get the code and build the minimal image. It's the quickest way to a prompt, and it's
-the image used for most boot testing.
+Get the code and build the wayland image. It's not the quickest way to a prompt, but  it
+will give you the closest to a full operating system.
 
 ```
 git clone --recurse-submodules https://github.com/PureDarwin/PureDarwin
 cd PureDarwin
-nix build .#image-minimal
+nix build .#image-wayland
 ```
 
 The result is a raw disk image under `result/`. The other images, such as the desktop,
